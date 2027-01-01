@@ -98,8 +98,13 @@
 	if(!QDELETED(brain))
 		brain.forceMove(landing)
 
+/// How long someone stays on their feet after a bullet tears their heart.
+#define TORN_HEART_BLACKOUT_DELAY (5 SECONDS)
+/// Blood that gushes out as they black out, on top of the regular bleeding.
+#define TORN_HEART_GUSH 60
+
 /// The regular aortic wound (bleeding, vomiting blood) with a failing heart behind it.
-/// Drops the victim, knocks them out for good within about half a minute, and kills in about a minute unless closed.
+/// The victim has a few seconds before the blood loss knocks them out. They stay out, and die in about a minute, unless someone closes the hole.
 /datum/wound/artery/chest/torn_heart
 	name = "torn heart"
 	check_name = span_artery("<B>TORN HEART</B>")
@@ -107,17 +112,40 @@
 		"The bullet tears through %VICTIM's heart!",
 		"Blood pumps from the hole over %VICTIM's heart!",
 	)
+	/// TRUE once the blood loss has knocked the victim out.
+	var/blacked_out = FALSE
 
 /datum/wound/artery/chest/torn_heart/on_mob_gain(mob/living/affected)
 	. = ..()
-	affected.Unconscious(5 SECONDS)
-	affected.Knockdown(8 SECONDS)
+	to_chat(affected, span_userdanger("Blood is pouring out of me! Everything is going dark..."))
+	affected.blur_eyes(10)
+	addtimer(CALLBACK(src, PROC_REF(black_out), affected), TORN_HEART_BLACKOUT_DELAY)
+
+/// Too much blood is gone to stay awake.
+/datum/wound/artery/chest/torn_heart/proc/black_out(mob/living/affected)
+	if(QDELETED(affected) || owner != affected || affected.stat == DEAD || is_closed_up())
+		return
+	if(HAS_TRAIT(affected, TRAIT_BLOODLOSS_IMMUNE) || HAS_TRAIT(affected, TRAIT_NO_BLOODLOSS_EFFECTS))
+		return
+	blacked_out = TRUE
+	affected.visible_message(
+		span_danger("Blood gushes from [affected]'s chest, and [affected.p_their()] eyes roll back!"),
+		span_userdanger("I've lost too much blood..."),
+	)
+	affected.bleed(TORN_HEART_GUSH)
+	affected.Unconscious(10 SECONDS)
 
 /datum/wound/artery/chest/torn_heart/on_life()
 	. = ..()
-	if(!owner || owner.stat == DEAD || is_closed_up() || HAS_TRAIT(owner, TRAIT_NOBREATH))
+	if(!owner || owner.stat == DEAD || is_closed_up())
 		return
-	owner.adjustOxyLoss(5)
+	if(blacked_out)
+		owner.Unconscious(6 SECONDS) // does not add up, so they come to soon after the hole is closed
+	if(!HAS_TRAIT(owner, TRAIT_NOBREATH))
+		owner.adjustOxyLoss(5)
+
+#undef TORN_HEART_BLACKOUT_DELAY
+#undef TORN_HEART_GUSH
 
 /// Sewing clears can_sew and cauterizing stops the bleeding. Either one closes the hole.
 /datum/wound/proc/is_closed_up()
