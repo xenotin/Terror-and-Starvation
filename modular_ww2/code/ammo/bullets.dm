@@ -107,7 +107,7 @@
 	damage = 90
 	armor_penetration = WW2_PEN_A762
 	caliber_name = "7.62mmR"
-	piercing = 35
+	piercing = 35 * WW2_PIERCING_MULT
 	full_power = TRUE
 	skull_burster = TRUE
 
@@ -116,7 +116,7 @@
 	damage = 140
 	armor_penetration = WW2_PEN_A577
 	caliber_name = ".577"
-	piercing = 30
+	piercing = 30 * WW2_PIERCING_MULT
 	armor_wear_mult = 1.5
 	full_power = TRUE
 	skull_burster = TRUE
@@ -137,14 +137,14 @@
 	damage = 45
 	armor_penetration = WW2_PEN_A9MM
 	caliber_name = "9mm"
-	piercing = 10
+	piercing = 10 * WW2_PIERCING_MULT
 
 /obj/projectile/bullet/modern/a44
 	name = ".44 bullet"
 	damage = 65
 	armor_penetration = WW2_PEN_A44
 	caliber_name = ".44"
-	piercing = 20
+	piercing = 20 * WW2_PIERCING_MULT
 	skull_burster = TRUE
 
 /obj/projectile/bullet/modern/a22lr
@@ -158,21 +158,21 @@
 	damage = 55
 	armor_penetration = WW2_PEN_A45ACP
 	caliber_name = ".45 ACP"
-	piercing = 5
+	piercing = 5 * WW2_PIERCING_MULT
 
 /obj/projectile/bullet/modern/a380
 	name = ".380 ACP bullet"
 	damage = 40
 	armor_penetration = WW2_PEN_A380
 	caliber_name = ".380 ACP"
-	piercing = 5
+	piercing = 5 * WW2_PIERCING_MULT
 
 /obj/projectile/bullet/modern/a45lc
 	name = ".45 Long Colt bullet"
 	damage = 65
 	armor_penetration = WW2_PEN_A45LC
 	caliber_name = ".45 Long Colt"
-	piercing = 15
+	piercing = 15 * WW2_PIERCING_MULT
 	skull_burster = TRUE
 
 /obj/projectile/bullet/modern/a30
@@ -180,14 +180,14 @@
 	damage = 55
 	armor_penetration = WW2_PEN_A30
 	caliber_name = ".30 light"
-	piercing = 25
+	piercing = 25 * WW2_PIERCING_MULT
 
 /obj/projectile/bullet/modern/a762lp
 	name = "LP 7.62mm bullet"
 	damage = 65
 	armor_penetration = WW2_PEN_A762LP
 	caliber_name = "7.62mm low powder"
-	piercing = 25
+	piercing = 25 * WW2_PIERCING_MULT
 	skull_burster = TRUE
 
 /obj/projectile/bullet/modern/shotgun_slug
@@ -196,7 +196,7 @@
 	spread = 2
 	armor_penetration = WW2_PEN_SHOTGUN_SLUG
 	caliber_name = "12 gauge slug"
-	piercing = 10
+	piercing = 10 * WW2_PIERCING_MULT
 	skull_burster = TRUE
 
 /obj/projectile/bullet/modern/pellet/shotgun_buckshot
@@ -204,5 +204,5 @@
 	damage = 18
 	armor_penetration = WW2_PEN_SHOTGUN_BUCKSHOT
 	caliber_name = "12 gauge buckshot"
-	piercing = 12
+	piercing = 12 * WW2_PIERCING_MULT
 	skull_burster = TRUE

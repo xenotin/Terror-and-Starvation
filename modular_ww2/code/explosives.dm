@@ -13,7 +13,7 @@
 	name = "grenade fragment"
 	caliber_name = "grenade fragment"
 	damage = 45
-	piercing = 10
+	piercing = 10 * WW2_PIERCING_MULT
 	armor_penetration = PEN_MEDIUM
 	tile_dropoff = 3
 	range = 7

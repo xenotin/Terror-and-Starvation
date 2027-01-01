@@ -19,7 +19,7 @@
 	for(var/obj/projectile/bullet/modern/bullet as anything in subtypesof(/obj/projectile/bullet/modern))
 		var/caliber_name = initial(bullet.caliber_name)
 		if(caliber_name)
-			parts += "[caliber_name]: <b>[initial(bullet.unstoppable) ? 0 : max(0, ballistic_rating - initial(bullet.piercing))]%</b>"
+			parts += "[caliber_name]: <b>[initial(bullet.unstoppable) ? 0 : round(max(0, ballistic_rating - initial(bullet.piercing)), 1)]%</b>"
 	return "<b>CHANCE TO BLOCK</b><br>[parts.Join("<br>")]"
 
 /obj/item/rogueweapon/shield/tower

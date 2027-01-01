@@ -115,7 +115,7 @@
 	var/static/list/examples = list("padded" = WW2_RATING_PADDED, "iron" = WW2_RATING_IRON, "steel plate" = WW2_RATING_STEEL_PLATE, "blacksteel" = WW2_RATING_BLACKSTEEL)
 	var/list/parts = list()
 	for(var/example in examples)
-		var/left = ww2_damage_after_armor(bullet, examples[example])
+		var/left = round(ww2_damage_after_armor(bullet, examples[example]), 1)
 		parts += "[example] ([examples[example]]): <b>[left || "bruise"]</b>"
 	return "<b>[initial(bullet.caliber_name)]</b> damage - unarmored: <b>[initial(bullet.damage)]</b> | [parts.Join(" | ")]"
 

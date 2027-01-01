@@ -58,6 +58,8 @@
 
 // BULLET LETHALITY
 // Each bullet's damage, piercing and armor_wear_mult are in modular_ww2/code/ammo/bullets.dm.
+/// Scales the armor penetration of every bullet and grenade fragment. The .50 is left out, because nothing stops it.
+#define WW2_PIERCING_MULT 0.9
 /// Percent chance of a critical wound per point of damage that gets past armor. At 1, 45 damage is a 45% chance.
 #define WW2_CRITICAL_CHANCE_MULT 1
 /// Minimum chance that a critical wound is the worst one for that spot: torn heart, spilled guts or a pierced skull.

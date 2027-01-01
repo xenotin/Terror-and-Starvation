@@ -8,6 +8,10 @@
 /// Armor pieces repair this share of their integrity every second: worn, and while folded away.
 #define CASKET_REPAIR_WORN 0.0002
 #define CASKET_REPAIR_FOLDED 0.01
+/// Healed every second while sealed: brute and burns each, and the same again off the worst wounds.
+#define CASKET_HEAL 5
+#define CASKET_HEAL_TOXIN 3
+#define CASKET_HEAL_BLOOD 6
 
 /obj/item/storage/backpack/rogue/ordinator_casket
 	name = "Ordinator Casket"
@@ -108,7 +112,7 @@
 	. = ..()
 	. += CASKET_SYON_TEXT
 	if(suit_state != CASKET_SEALED)
-		. += span_notice("Worn on the back, it unfolds into a suit of armor. Pieces it carries mend themselves, fastest while folded away.")
+		. += span_notice("Worn on the back, it unfolds into a suit of armor. Pieces it carries mend themselves, fastest while folded away. Sealed, it mends its wearer too.")
 
 /obj/item/storage/backpack/rogue/ordinator_casket/build_worn_icon(default_layer = 0, default_icon_file = null, isinhands = FALSE, femaleuniform = NO_FEMALE_UNIFORM, override_state = null, female = FALSE, customi = null, sleeveindex, boobed_overlay = FALSE, icon/clip_mask = null)
 	return mutable_appearance('modular_ww2/icons/casket/casket.dmi', "worn_casket", -default_layer)
@@ -365,7 +369,7 @@
 
 /atom/movable/screen/alert/status_effect/buff/exhumation
 	name = "EXHUMATION"
-	desc = "The shard burns, and I burn with it."
+	desc = "The shard burns, and I burn with it. My flesh knits itself shut."
 	icon_state = "buff"
 
 // ---------- Looks. The sealed suit replaces the whole body, so it fits every race and sex alike.
@@ -428,9 +432,24 @@
 	if(wearer.has_status_effect(/datum/status_effect/debuff/sleepytime) || wearer.has_status_effect(/datum/status_effect/debuff/sleepytime/t2) || wearer.has_status_effect(/datum/status_effect/debuff/sleepytime/t3))
 		to_chat(wearer, "<span style='color:[CASKET_COLOR]'><b>ADMINISTERING WAKE</b></span>")
 		wearer.remove_sleep_depravation(TRUE)
+	regenerate()
 	for(var/datum/action/casket/power as anything in powers)
 		power.tick()
 	update_hud()
+
+/// Mends the wearer: damage, open wounds and broken bones, lost blood. Does not bring back the dead or regrow limbs.
+/obj/item/storage/backpack/rogue/ordinator_casket/proc/regenerate()
+	if(wearer.stat == DEAD)
+		return
+	wearer.heal_wounds(CASKET_HEAL)
+	if(wearer.getBruteLoss() || wearer.getFireLoss())
+		wearer.heal_overall_damage(CASKET_HEAL, CASKET_HEAL)
+	if(wearer.getOxyLoss())
+		wearer.adjustOxyLoss(-CASKET_HEAL)
+	if(wearer.getToxLoss())
+		wearer.adjustToxLoss(-CASKET_HEAL_TOXIN, forced = TRUE)
+	if(wearer.blood_volume < BLOOD_VOLUME_NORMAL)
+		wearer.set_blood_volume(min(BLOOD_VOLUME_NORMAL, wearer.blood_volume + CASKET_HEAL_BLOOD))
 
 /// Integrity of the whole suit, from 0 to 100.
 /obj/item/storage/backpack/rogue/ordinator_casket/proc/get_armor_percent()
@@ -563,6 +582,9 @@
 #undef CASKET_MOVING
 #undef CASKET_REPAIR_WORN
 #undef CASKET_REPAIR_FOLDED
+#undef CASKET_HEAL
+#undef CASKET_HEAL_TOXIN
+#undef CASKET_HEAL_BLOOD
 #undef ARMOR_EXHUMATION
 #undef EXHUMATION_RATING
 #undef EXHUMATION_INTEGRITY
