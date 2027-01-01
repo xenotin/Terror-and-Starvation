@@ -70,6 +70,12 @@
 /// Armor never stops a bullet completely: this share of its damage always comes through as a bruise, never as a wound.
 #define WW2_BLUNT_TRAUMA_SHARE 0.05
 #define WW2_BLUNT_TRAUMA_MIN 1
+/// Share of that bruise soaked up by a gambeson or padded coif over the spot. See modular_ww2/code/armor/padding.dm.
+#define WW2_BRUISE_PADDING 0.75
+/// Padded gambesons and heavy padded coifs.
+#define WW2_BRUISE_PADDING_HEAVY 0.85
+/// Light gambesons and arming caps.
+#define WW2_BRUISE_PADDING_LIGHT 0.5
 /// Damage multiplier against simple animals and other mindless creatures.
 #define WW2_NPC_DAMAGE_MULT 1
 

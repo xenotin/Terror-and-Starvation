@@ -3961,6 +3961,7 @@
 #include "modular_ww2\code\ammo\suppression.dm"
 #include "modular_ww2\code\armor\ballistic.dm"
 #include "modular_ww2\code\armor\gasmasks.dm"
+#include "modular_ww2\code\armor\padding.dm"
 #include "modular_ww2\code\armor\ratings.dm"
 #include "modular_ww2\code\armor\sacrificial.dm"
 #include "modular_ww2\code\armor\shields.dm"

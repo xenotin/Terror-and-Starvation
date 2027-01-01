@@ -5,7 +5,8 @@
 /obj/projectile/bullet/modern/proc/inflict_blunt_trauma(mob/living/victim, base_damage)
 	if(victim.stat == DEAD || (victim.status_flags & GODMODE))
 		return
-	victim.apply_damage(max(WW2_BLUNT_TRAUMA_MIN, base_damage * WW2_BLUNT_TRAUMA_SHARE), BRUTE, def_zone)
+	var/bruise = max(WW2_BLUNT_TRAUMA_MIN, base_damage * WW2_BLUNT_TRAUMA_SHARE)
+	victim.apply_damage(bruise * (1 - victim.get_bruise_padding(def_zone)), BRUTE, def_zone) // gambesons, see code/armor/padding.dm
 
 /// Armor caught the bullet. It still knocks the wind out of the wearer, unless the armor is far too good for it.
 /obj/projectile/bullet/modern/proc/stopped_by_armor(mob/living/carbon/human/victim, base_damage, armor_rating)
@@ -17,7 +18,11 @@
 	victim.stamina_add(base_damage * WW2_STOPPED_STAMINA_MULT)
 	victim.Slowdown(1)
 	shake_camera(victim, 1, 1)
-	if(!pellet)
+	if(pellet)
+		return
+	if(victim.get_bruise_padding(def_zone))
+		to_chat(victim, span_warning("My armor stops the [caliber_name] round and my padding soaks up most of the blow, but it still knocks the wind out of me!"))
+	else
 		to_chat(victim, span_warning("My armor stops the [caliber_name] round, but the blow bruises me and knocks the wind out of me!"))
 
 /// Rolls for a critical wound. Unlike melee, this does not wait for the body part to be nearly destroyed.
