@@ -8,14 +8,14 @@
 /// Armor pieces repair this share of their integrity every second: worn, and while folded away.
 #define CASKET_REPAIR_WORN 0.0002
 #define CASKET_REPAIR_FOLDED 0.01
-/// Healed every second while sealed. Every body part mends at once: this share of what it can take, so 0.05 is 20 seconds from ruined to whole.
-#define CASKET_HEAL_SHARE 0.05
+/// Healed every second while sealed. Every body part mends at once: this share of what it can take, so 0.025 is 40 seconds from ruined to whole.
+#define CASKET_HEAL_SHARE 0.025
 /// Taken off the worst wounds of every body part. A torn heart has 100.
-#define CASKET_HEAL_WOUNDS 10
-#define CASKET_HEAL_OXYGEN 10
-#define CASKET_HEAL_TOXIN 5
+#define CASKET_HEAL_WOUNDS 5
+#define CASKET_HEAL_OXYGEN 5
+#define CASKET_HEAL_TOXIN 2.5
 /// Out of 560.
-#define CASKET_HEAL_BLOOD 12
+#define CASKET_HEAL_BLOOD 6
 
 /obj/item/storage/backpack/rogue/ordinator_casket
 	name = "Ordinator Casket"
@@ -486,7 +486,8 @@
 /// Better than blacksteel at everything. Slash, stab and piercing block one tier more than any weapon can penetrate.
 #define ARMOR_EXHUMATION list("blunt" = DR_ULTRA, "slash" = 5, "stab" = 5, "piercing" = 5, "fire" = DR_ULTRA, "acid" = DR_ULTRA, "bullet" = DR_ULTRA)
 #define EXHUMATION_RATING 95
-#define EXHUMATION_INTEGRITY 9000
+/// Each piece has this many times the integrity of its blacksteel counterpart.
+#define EXHUMATION_INTEGRITY_MULT 5
 
 /obj/item/clothing/head/roguetown/helmet/exhumation
 	name = "EXHUMATION helm"
@@ -501,7 +502,7 @@
 	clothing_flags = BLOCK_GAS_SMOKE_EFFECT
 	armor = ARMOR_EXHUMATION
 	ballistic_rating = EXHUMATION_RATING
-	max_integrity = EXHUMATION_INTEGRITY
+	max_integrity = ARMOR_INT_HELMET_BLACKSTEEL * EXHUMATION_INTEGRITY_MULT
 	resistance_flags = FIRE_PROOF|ACID_PROOF
 	allowed_race = null
 	smeltresult = null
@@ -520,7 +521,7 @@
 	ballistic_rating = EXHUMATION_RATING
 	armor_class = ARMOR_CLASS_NONE // it carries itself, so no training is needed
 	blocking_behavior = null
-	max_integrity = EXHUMATION_INTEGRITY
+	max_integrity = ARMOR_INT_CHEST_PLATE_BLACKSTEEL * EXHUMATION_INTEGRITY_MULT
 	resistance_flags = FIRE_PROOF|ACID_PROOF
 	allowed_race = null
 	sleeved = null
@@ -539,7 +540,7 @@
 	item_state = "gauntlets"
 	armor = ARMOR_EXHUMATION
 	ballistic_rating = EXHUMATION_RATING
-	max_integrity = EXHUMATION_INTEGRITY
+	max_integrity = ARMOR_INT_SIDE_BLACKSTEEL * EXHUMATION_INTEGRITY_MULT
 	resistance_flags = FIRE_PROOF|ACID_PROOF
 	blocksound = PLATEHIT
 	allowed_race = null
@@ -557,7 +558,7 @@
 	item_state = "sabatons"
 	armor = ARMOR_EXHUMATION
 	ballistic_rating = EXHUMATION_RATING
-	max_integrity = EXHUMATION_INTEGRITY
+	max_integrity = ARMOR_INT_SIDE_BLACKSTEEL * EXHUMATION_INTEGRITY_MULT
 	resistance_flags = FIRE_PROOF|ACID_PROOF
 	blocksound = PLATEHIT
 	allowed_race = null
@@ -610,4 +611,4 @@
 #undef CASKET_HEAL_BLOOD
 #undef ARMOR_EXHUMATION
 #undef EXHUMATION_RATING
-#undef EXHUMATION_INTEGRITY
+#undef EXHUMATION_INTEGRITY_MULT
