@@ -73,6 +73,15 @@
 /// Damage multiplier against simple animals and other mindless creatures.
 #define WW2_NPC_DAMAGE_MULT 1
 
+// EXPERT DODGERS, in light armor or none. Used by modular_ww2/code/expert_dodger.dm.
+/// Percent chance for a gunshot to miss them, at 10 Speed or less. Nothing dodges a .50.
+#define WW2_DODGER_MISS_CHANCE 25
+/// Added for every point of Speed above 10, up to the maximum.
+#define WW2_DODGER_MISS_PER_SPEED 3
+#define WW2_DODGER_MISS_MAX 45
+/// Taken off the delay between steps. Running is 2 and walking is 3, before the Speed stat.
+#define WW2_DODGER_SPEED 0.25
+
 // HEALING, to keep up with gunshots
 /// Healing per second of the acolytes' miracles. They last as long as before, so they also heal this much more in all.
 #define MIRACLE_HEALING_MULT 3

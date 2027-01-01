@@ -527,7 +527,7 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_BARBARICFIGHTER = span_info("\"I AM NO COWARD - COME AND MAKE YOUR END, NOBLE WHORESONS! TO BLEED IS TO AWAKEN, AND MORE MUST FALL BEFORE I AM SATISFIED. \" - I am able to fight with the unrelenting fury and offensive savagery of a true barbarian when I wield my favored weapon, SAIGASPLITTER - although any poleaxe will do in a pinch."),
 	TRAIT_MEDIUMARMOR = span_info("I can move freely in medium armor."),
 	TRAIT_HEAVYARMOR = span_info("I can move freely in heavy armor."),
-	TRAIT_DODGEEXPERT = span_info("I am much better at dodging incoming strikes, when dressed in either light armor or nothing at all. Heavier armor, such as maille or plate, is too burdensome for me to quickly maneuver in."),
+	TRAIT_DODGEEXPERT = span_info("I am much better at dodging incoming strikes, when dressed in either light armor or nothing at all. I also move faster, and gunshots are likelier to miss me. Heavier armor, such as maille or plate, is too burdensome for me to quickly maneuver in."),
 	TRAIT_BOMBER_EXPERT = span_greentext("I know explosives inside and out. I can draw grenades from a bombdolier instantly, and I've learned how to squeeze an extra bomb out of my supply runs."),
 	TRAIT_EXPLOSIVE_SUPPLY = span_greentext("I've a supplier of bombs. I can request one delivered to my mailbox once a day."),
 	TRAIT_DRUG_SUPPLY = span_greentext("I've a supplier of drugs. I can request one delivered to my mailbox once a day."),

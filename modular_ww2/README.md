@@ -12,8 +12,10 @@ Code is AGPL-3.0; Temperance's licence text and copyright notice are kept in LIC
 - `code/casket`: the Ordinator Casket and the EXHUMATION suit. Spawn `/obj/item/storage/backpack/rogue/ordinator_casket`.
 - `code/changeling`: tgstation's changeling, playable as a Wretch class. Its Cellular Emporium window is `tgui/packages/tgui/interfaces/CellularEmporium.tsx`.
 - `code/hoard.dm`: what bandits buy from the Hoardmaster: every firearm, its ammunition at the merchant's prices, and explosives.
-- `code/merchant_*.dm`: GOLDFACE stock, in the "Firearms" and "Ammunition" categories. Prices go up by tier: revolvers, pistols, rifles and shotguns, submachine guns, light machine guns. Each rolls up to 10% either way every round.
+- `code/merchant_*.dm`: GOLDFACE stock, in the "Firearms" and "Ammunition" categories. Guns firing rounds weaker than 9mm are cheap, 9mm pistols cost a bit more, and everything stronger starts at 475. Each rolls up to 10% either way every round.
 - `code/robots.dm`: machines with guns. An ambush is 10% likely to be one to three of them instead of the usual locals (`GLOB.robot_ambush_pct` in `code/modules/mob/living/ambush.dm`).
+- `code/armed_ambushers.dm`: one in ten of the people who ambush travellers carries a gun of 9mm or less (`GLOB.armed_ambusher_pct`, same file). It is filthy, and empty once they drop it.
+- `code/expert_dodger.dm`: in light armor or none, Expert Dodgers run faster and some gunshots miss them.
 - `code/blockhouse.dm`: the PILLBOX, a boss that is 1% of all ambushes (`GLOB.pillbox_ambush_pct`, same file). Its shell, horn and loot are tuned at the top of the file.
 - `code/tax_stamp.dm`: the GOLDFACE sells guns and ammunition with a Crown serial number for 35% more; the BRASSFACE sells them without one for 10% more. Guns people arrive with carry the serial number too, except the Bathmaster's. The bandits' hoard has none.
 - `code/role_arms.dm`: each role's firearms skill, and the gun and ammunition it starts with. Edit the lists there, not the job files.
