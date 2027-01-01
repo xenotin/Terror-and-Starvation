@@ -26,6 +26,11 @@ if [ -d ".git" ]; then
 fi
 
 cp roguetown.dmb roguetown.rsc $1/
+
+#hosts with a ready-made SS13 setup (Physgun) start tgstation.dmb, so give them that name too
+for ext in dmb rsc; do
+	ln -f "$1/roguetown.$ext" "$1/tgstation.$ext" || cp -f "$1/roguetown.$ext" "$1/tgstation.$ext"
+done
 cp -r _maps/* $1/_maps/
 cp -r icons/effects/* $1/icons/effects/
 cp -r icons/mob/clothing/* $1/icons/mob/clothing/
