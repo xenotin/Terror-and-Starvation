@@ -89,8 +89,10 @@
 /obj/item/ammo_casing/caseless/bullet/throw_proj(atom/target, turf/targloc, mob/living/user, params, spread)
 	return ..(target, targloc, user, params, spread + aim_error)
 
-/// Somebody down or unconscious within arm's reach can't be missed.
+/// Somebody down or unconscious within arm's reach can't be missed. Neither can the shooter's own mouth, the only part they can aim at on themselves.
 /obj/item/ammo_casing/proc/is_helpless_target(mob/living/target, mob/living/user)
+	if(target == user)
+		return TRUE
 	return isliving(target) && user.Adjacent(target) && (target.stat || !(target.mobility_flags & MOBILITY_STAND))
 
 /// Small errors are likelier than big ones. Finishing shots, which pick their own spot, never stray.
