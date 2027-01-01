@@ -129,17 +129,18 @@
 		)
 	H.merctype = 7
 
-//crossbow and axe class. Rearguard. Utility skills, no medium armor, no dodge expert. This is NOT a go-face-first-into-war class.
+//rifle and axe class. Rearguard. Utility skills, no medium armor, no dodge expert. This is NOT a go-face-first-into-war class.
 /datum/advclass/mercenary/grenzelhoft/crossbowman
-	name = "Armbrustschütze"
-	tutorial = "You're a proved marksman with a crossbow, and learned how to set up camp and defenses in the wild. The guild needs you."
+	name = "Scharfschütze"
+	extra_context = "This subclass starts with a 'Springer' bolt-action rifle (7.62mmR) and a full ammo pouch."
+	tutorial = "You're a proved marksman with a rifle, and learned how to set up camp and defenses in the wild. The guild needs you."
 	outfit = /datum/outfit/job/roguetown/mercenary/grenzelhoft_crossbowman
 	traits_applied = list( TRAIT_STEELHEARTED)
 	subclass_stats = list(
 		STATKEY_SPD = 2,
 		STATKEY_WIL = 2,
 		STATKEY_PER = 2,
-		STATKEY_STR = 1,// 1 STR for the axe and crossbow reload. END for chopping trees, a bit of SPD for running, PER for shooting. -1 CON bc you aint a frontliner
+		STATKEY_STR = 1,// 1 STR for the axe. END for chopping trees, a bit of SPD for running, PER for shooting. -1 CON bc you aint a frontliner
 		STATKEY_CON = -1
 	)
 	subclass_skills = list(
@@ -147,7 +148,7 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,		// gotta get to a vantage point
 		/datum/skill/misc/sneaking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/axes = SKILL_LEVEL_EXPERT,		// this is not only a tool!
-		/datum/skill/combat/crossbows = SKILL_LEVEL_MASTER,		//every combat class with a ranged weapon gets this . eat my jorts. They have no dodge expert.
+		/datum/skill/combat/firearms = SKILL_LEVEL_EXPERT,		// Their rifle comes from modular_ww2/code/role_arms.dm
 		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_NOVICE,
 		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,  // as a treat? so they can go pick one up bc axes are dookie?
@@ -165,10 +166,8 @@
 
 /datum/outfit/job/roguetown/mercenary/grenzelhoft_crossbowman/pre_equip(mob/living/carbon/human/H)
 	..()
-	to_chat(H, span_warning("You're a proved marksman with a crossbow, and learned how to set up camp and defenses in the wild. The guild needs you."))
-	beltr = /obj/item/quiver/bolts
+	to_chat(H, span_warning("You're a proved marksman with a rifle, and learned how to set up camp and defenses in the wild. The guild needs you."))
 	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
-	r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
 	if(H.mind)
 		var/armor_options = list("Light Brigandine", "Studded Leather Vest")
 		var/armor_choice = input(H, "Choose your armor.", "DRESS UP") as anything in armor_options

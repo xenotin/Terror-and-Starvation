@@ -88,6 +88,16 @@
 /// How fast wounds close, from any kind of healing: miracles, potions, sleep, food and so on.
 #define WOUND_HEALING_MULT 2
 
+// CROSSBOW BOLTS: share of the damage that gets through armor. Arrows get 0.8, 0.2 and nothing. Used by modular_ww2/code/crossbow_bolts.dm.
+/// Bare plate or mail.
+#define WW2_BOLT_PASS_ABOVE 0.7
+/// Padding, alone or under plate.
+#define WW2_BOLT_PASS_EQUAL 0.5
+/// Blacksteel.
+#define WW2_BOLT_PASS_BELOW 0.2
+/// Blacksteel bolts against blacksteel.
+#define WW2_BOLT_PASS_BLACKSTEEL 0.3
+
 // MARKSMANSHIP, from 0 to 100: Firearms skill (0 to 6) and Perception added together. Used by modular_ww2/code/guns/marksmanship.dm.
 #define WW2_MARKSMANSHIP_PER_SKILL 14
 #define WW2_MARKSMANSHIP_PER_PERCEPTION 3

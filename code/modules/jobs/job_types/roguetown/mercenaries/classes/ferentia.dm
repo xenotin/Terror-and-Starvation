@@ -364,11 +364,12 @@
 	H.merctype = 17
 
 /datum/advclass/mercenary/ferentia/crossbowman
-	name = "Light Crossbowman"
-	tutorial = "Once a member of a guard mayhaps - you recieved training in bludgeons and crossbows, providing a simple yet effective ranged service to the mercenary guild."
+	name = "Light Rifleman"
+	extra_context = "This subclass starts with an 'Order' bolt-action rifle (7.62mmR) and an ammo pouch."
+	tutorial = "Once a member of a guard mayhaps - you recieved training in bludgeons and rifles, providing a simple yet effective ranged service to the mercenary guild."
 	outfit = /datum/outfit/job/roguetown/mercenary/ferentia_crossbowman
 	traits_applied = list(TRAIT_KEENEARS) //Guardmaxing
-	subclass_stats = list( //You're a little bit more tailored to the crossbowman identity than the Grenzelhoft crossbowman which is more of a utility role
+	subclass_stats = list( //You're a little bit more tailored to the rifleman identity than the Grenzelhoft rifleman which is more of a utility role
 		STATKEY_PER = 3,
 		STATKEY_WIL = 2,
 		STATKEY_STR = 1,
@@ -380,7 +381,7 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/sneaking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/maces = SKILL_LEVEL_EXPERT,
-		/datum/skill/combat/crossbows = SKILL_LEVEL_MASTER,
+		/datum/skill/combat/firearms = SKILL_LEVEL_EXPERT, // Their rifle comes from modular_ww2/code/role_arms.dm
 		/datum/skill/combat/wrestling = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_NOVICE,
 		/datum/skill/combat/swords = SKILL_LEVEL_NOVICE,
@@ -391,7 +392,7 @@
 
 /datum/outfit/job/roguetown/mercenary/ferentia_crossbowman/pre_equip(mob/living/carbon/human/H)
 	..()
-	to_chat(H, span_warning("Once a member of a guard, mayhaps - you recieved training in bludgeons and crossbows, serving as a ferentia yet numerous and effective ranged service to the mercenary guild."))
+	to_chat(H, span_warning("Once a member of a guard, mayhaps - you recieved training in bludgeons and rifles, serving as a ferentia yet numerous and effective ranged service to the mercenary guild."))
 	if(H.mind)
 		var/armor_options = list("Light Brigandine", "Studded Leather Vest")
 		var/armor_choice = input(H, "Choose your armor.", "DRESS UP") as anything in armor_options
@@ -420,8 +421,6 @@
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
 	gloves = /obj/item/clothing/gloves/roguetown/chain
 	backr = /obj/item/storage/backpack/rogue/satchel
-	backl = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-	beltr = /obj/item/quiver/bolts
 	beltl = /obj/item/rogueweapon/mace/cudgel
 	backpack_contents = list(
 		/obj/item/roguekey/mercenary = 1,

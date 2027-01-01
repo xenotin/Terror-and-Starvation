@@ -14,6 +14,7 @@ Code is AGPL-3.0; Temperance's licence text and copyright notice are kept in LIC
 - `code/hoard.dm`: what bandits buy from the Hoardmaster: every firearm, its ammunition at the merchant's prices, and explosives.
 - `code/merchant_*.dm`: GOLDFACE stock, in the "Firearms" and "Ammunition" categories. Guns firing rounds weaker than 9mm are cheap, 9mm pistols cost a bit more, and everything stronger starts at 475. Each rolls up to 10% either way every round.
 - `code/robots.dm`: machines with guns. An ambush is 10% likely to be one to three of them instead of the usual locals (`GLOB.robot_ambush_pct` in `code/modules/mob/living/ambush.dm`).
+- `code/crossbow_bolts.dm`: crossbow bolts get through more armor than arrows do, but always less than a 7.62mmR. Mercenaries no longer start with crossbows; those who did have a rifle or carbine and an ammo pouch (`code/role_arms.dm`).
 - `code/armed_ambushers.dm`: one in ten of the people who ambush travellers carries a gun of 9mm or less (`GLOB.armed_ambusher_pct`, same file). It is filthy, and empty once they drop it. The same goes for raiders in blockade contracts, with .22 and .380 guns only (`GLOB.armed_blockader_pct`).
 - `code/expert_dodger.dm`: in light armor or none, Expert Dodgers run faster and some gunshots miss them.
 - `code/blockhouse.dm`: the PILLBOX, a boss that is 1% of all ambushes (`GLOB.pillbox_ambush_pct`, same file). Its shell, horn and loot are tuned at the top of the file.

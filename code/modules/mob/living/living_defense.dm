@@ -66,16 +66,19 @@
 		else	// Unfortunate special behaviour for projectiles because they are absent most data pen_info wants (attacker mob ref, weapon sharpness, intent, etc)
 			if(armor_tier > 0)
 				var/obj/projectile/bullet/modern/modern_bullet = used_weapon
+				var/obj/projectile/shot = istype(used_weapon, /obj/projectile) ? used_weapon : null // crossbow bolts set their own shares
 				if(istype(modern_bullet)) // modular_ww2 firearms subtract armor from damage instead of comparing tiers
 					blocked = modern_bullet.get_blocked_damage(armor_tier)
 				else if(armor_penetration == armor_tier)
-					blocked = block_damage * (1 - PEN_PASSTHROUGH_PROJ_EQUAL) // We block 80% of the damage, letting 20% through to body / into integ.
+					blocked = block_damage * (1 - (shot ? shot.armor_pass_equal : PEN_PASSTHROUGH_PROJ_EQUAL)) // We block 80% of the damage, letting 20% through to body / into integ.
 					if(penetrated_text)
 						to_chat(src, span_danger("[penetrated_text]"))
 				else if(armor_penetration > armor_tier)
-					blocked = block_damage * (1 - PEN_PASSTHROUGH_PROJ_MORE) // We block 20% of the damage, letting 80% through to body / into integ.
+					blocked = block_damage * (1 - (shot ? shot.armor_pass_above : PEN_PASSTHROUGH_PROJ_MORE)) // We block 20% of the damage, letting 80% through to body / into integ.
 					if(penetrated_text)
 						to_chat(src, span_danger("[penetrated_text]"))
+				else if(shot?.armor_pass_below)
+					blocked = block_damage * (1 - shot.armor_pass_below)
 				else
 					// Fully blocked
 					blocked = block_damage * 10

@@ -206,26 +206,24 @@
 		/datum/skill/misc/sneaking = SKILL_LEVEL_MASTER,
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/bows = SKILL_LEVEL_JOURNEYMAN,
-		/datum/skill/combat/crossbows = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/swords = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/knives = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/sewing = SKILL_LEVEL_NOVICE,
 		/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 	)
-	
+	extra_context = "This subclass starts with a 'Jackal' pistol (.22). Choosing the suppressed rifle replaces it with a 'Dragoon' semi-automatic rifle (7.62 LP) and an ammo pouch."
+
 /datum/outfit/job/roguetown/mercenary/crocsass/pre_equip(mob/living/carbon/human/H)
 	..()
 	if(H.mind)
-		var/weapons = list("Slurbow","Shortbow","Dual Daggers","Dual Hookswords","Dual Falx","Dual Sabers","Dual Shotel","Dual Whips - 10 STR Min", "Dual Urumi - 10 STR Min")
+		var/weapons = list("Suppressed Rifle","Shortbow","Dual Daggers","Dual Hookswords","Dual Falx","Dual Sabers","Dual Shotel","Dual Whips - 10 STR Min", "Dual Urumi - 10 STR Min")
 		var/weapon_choice = input(H, "Choose your weapon.", "How do you kill?") as anything in weapons
 		switch(weapon_choice)
-			if("Slurbow")
-				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_EXPERT, TRUE)
+			if("Suppressed Rifle")
+				H.ww2_issue_choice = /datum/ww2_issue/choice/crocs_rifleman
 				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)
-				r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow/stalker
 				beltl = /obj/item/rogueweapon/sword/falx/stalker//backup
-				beltr =  /obj/item/quiver/bolts/
 			if("Shortbow")
 				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_EXPERT, TRUE)
 				H.adjust_skillrank_up_to(/datum/skill/combat/knives, SKILL_LEVEL_EXPERT, TRUE)

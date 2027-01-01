@@ -3939,6 +3939,7 @@
 #include "modular_twilight_axis\code\modules\structures\cannon.dm"
 #include "modular_ww2\code\armed_ambushers.dm"
 #include "modular_ww2\code\blockhouse.dm"
+#include "modular_ww2\code\crossbow_bolts.dm"
 #include "modular_ww2\code\expert_dodger.dm"
 #include "modular_ww2\code\explosion_sounds.dm"
 #include "modular_ww2\code\explosives.dm"

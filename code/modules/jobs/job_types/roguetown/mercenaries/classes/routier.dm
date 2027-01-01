@@ -34,7 +34,7 @@
 		/datum/skill/misc/riding = SKILL_LEVEL_JOURNEYMAN,
 	)
 	subclass_stashed_items = list("Caparison (Saiga)" = /obj/item/caparison, "Caparison (Fogbeast)" = /obj/item/caparison/fogbeast)
-	extra_context = "All archetypes except the Arbalester receive Plate Training. This subclass receives a caparison in its stash; use the Saiga or Fogbeast version depending on your mount."
+	extra_context = "All archetypes except the Fusilier receive Plate Training. The Fusilier starts with a 'Regal' bolt-action rifle (7.62mmR), everyone else with an 'Eternal' shotgun (12 gauge), and all of them with an ammo pouch. This subclass receives a caparison in its stash; use the Saiga or Fogbeast version depending on your mount."
 
 /datum/outfit/job/roguetown/mercenary/routier/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -59,7 +59,7 @@
 		/obj/item/rogueweapon/scabbard/sheath/noble = 1,
 		/obj/item/storage/belt/rogue/pouch/coins/poor = 1
 	)
-	var/classes = list("Swordsman","Macebearer","Flailman", "Lancer", "Arbalester", "Fencer")
+	var/classes = list("Swordsman","Macebearer","Flailman", "Lancer", "Fusilier", "Fencer")
 	if(H.mind)
 		var/classchoice = input(H, "Choose your archetypes", "Available archetypes") as anything in classes
 		H.set_blindness(0)
@@ -85,13 +85,12 @@
 				l_hand = /obj/item/rogueweapon/sword/short
 				beltl = /obj/item/rogueweapon/scabbard/sword/noble
 				r_hand = /obj/item/rogueweapon/spear/lance
-			if("Arbalester")
-				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, 4, TRUE)
+			if("Fusilier")
+				H.ww2_issue_choice = /datum/ww2_issue/choice/routier_fusilier
 				H.adjust_skillrank_up_to(/datum/skill/combat/swords, 4, TRUE)
 				H.change_stat(STATKEY_STR, -1)
 				H.change_stat(STATKEY_PER, 2)
-				backl = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-				beltr = /obj/item/quiver/bolts
+				backl = null // no shield, this is where the rifle goes
 				beltl = /obj/item/rogueweapon/scabbard/sword/noble
 				l_hand = /obj/item/rogueweapon/sword/short/falchion
 				var/armor_options = list("Light Brigandine", "Studded Leather Vest")
@@ -101,7 +100,7 @@
 						armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light
 					if("Studded Leather Vest")
 						armor = /obj/item/clothing/suit/roguetown/armor/leather/studded
-		if(classchoice != "Arbalester" && !(TRAIT_HEAVYARMOR in H.dna.species.banned_traits))
+		if(classchoice != "Fusilier" && !(TRAIT_HEAVYARMOR in H.dna.species.banned_traits))
 			ADD_TRAIT(H, TRAIT_HEAVYARMOR, ADVENTURER_TRAIT)
 		H.AddSpell(new /obj/effect/proc_holder/spell/self/choose_riding_virtue_mount)
 	H.merctype = 10

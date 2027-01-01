@@ -377,12 +377,11 @@ GLOBAL_LIST_INIT(ww2_unstamped_classes, list(
 	classes = list(
 		/datum/advclass/mercenary/condottiero,
 	)
-	pouch = FALSE
 	arms = list(
-		"Harland (pistol, 9mm)" = /obj/item/gun/ballistic/modern/action/pistol/harland,
+		"Marland (pistol carbine, 9mm)" = /obj/item/gun/ballistic/modern/action/pistol/risvocarb,
 	)
 	ammunition = list(
-		/obj/item/gun/ballistic/modern/action/pistol/harland = list(/obj/item/ammo_box/modern/clip/pistol = 2),
+		/obj/item/gun/ballistic/modern/action/pistol/risvocarb = list(/obj/item/ammo_box/modern/clip/pistol = 4),
 	)
 
 /datum/ww2_issue/mercenary_crocs
@@ -416,7 +415,6 @@ GLOBAL_LIST_INIT(ww2_unstamped_classes, list(
 		/datum/advclass/mercenary/ferentia/sellspear,
 		/datum/advclass/mercenary/ferentia/sellblade,
 		/datum/advclass/mercenary/ferentia/thug,
-		/datum/advclass/mercenary/ferentia/crossbowman,
 		/datum/advclass/mercenary/ferentia/longbowman,
 	)
 	arms = list(
@@ -455,7 +453,6 @@ GLOBAL_LIST_INIT(ww2_unstamped_classes, list(
 	classes = list(
 		/datum/advclass/mercenary/grenzelhoft,
 		/datum/advclass/mercenary/grenzelhoft/halberdier,
-		/datum/advclass/mercenary/grenzelhoft/crossbowman,
 	)
 	arms = list(
 		"Springer (bolt-action rifle, 7.62mmR)" = /obj/item/gun/ballistic/modern/action/rifle/springfield,
@@ -548,7 +545,58 @@ GLOBAL_LIST_INIT(ww2_unstamped_classes, list(
 		/obj/item/gun/ballistic/modern/revolver/pace = list(/obj/item/ammo_box/modern/speedloader/magnum = 2),
 	)
 
+/datum/ww2_issue/mercenary_grenzel_marksman
+	classes = list(
+		/datum/advclass/mercenary/grenzelhoft/crossbowman,
+	)
+	arms = list(
+		"Springer (bolt-action rifle, 7.62mmR)" = /obj/item/gun/ballistic/modern/action/rifle/springfield,
+	)
+	ammunition = list(
+		/obj/item/gun/ballistic/modern/action/rifle/springfield = list(/obj/item/ammo_box/modern/handful/rifle = 5),
+	)
+
+/datum/ww2_issue/mercenary_ferentian_rifleman
+	classes = list(
+		/datum/advclass/mercenary/ferentia/crossbowman,
+	)
+	arms = list(
+		"Order (bolt-action rifle, 7.62mmR)" = /obj/item/gun/ballistic/modern/action/rifle/perserdun,
+	)
+	ammunition = list(
+		/obj/item/gun/ballistic/modern/action/rifle/perserdun = list(/obj/item/ammo_box/modern/handful/rifle = 4),
+	)
+
+/// Only for those who pick it in their class's own weapon menu, which sets ww2_issue_choice. Takes the place of their company's gun.
+/datum/ww2_issue/choice
+
+/datum/ww2_issue/choice/forlorn_rifleman
+	arms = list(
+		"Regal (bolt-action rifle, 7.62mmR)" = /obj/item/gun/ballistic/modern/action/rifle/lebel,
+	)
+	ammunition = list(
+		/obj/item/gun/ballistic/modern/action/rifle/lebel = list(/obj/item/ammo_box/modern/handful/rifle = 5),
+	)
+
+/datum/ww2_issue/choice/routier_fusilier
+	arms = list(
+		"Regal (bolt-action rifle, 7.62mmR)" = /obj/item/gun/ballistic/modern/action/rifle/lebel,
+	)
+	ammunition = list(
+		/obj/item/gun/ballistic/modern/action/rifle/lebel = list(/obj/item/ammo_box/modern/handful/rifle = 4),
+	)
+
+/datum/ww2_issue/choice/crocs_rifleman
+	arms = list(
+		"Dragoon (suppressed semi-automatic rifle, 7.62 LP)" = /obj/item/gun/ballistic/modern/action/rifle/mondragon,
+	)
+	ammunition = list(
+		/obj/item/gun/ballistic/modern/action/rifle/mondragon = list(/obj/item/ammo_box/modern/clip/mondragon = 3),
+	)
+
 /mob/living/carbon/human
+	/// A /datum/ww2_issue picked in the class's own weapon menu, in place of the usual one.
+	var/ww2_issue_choice
 	/// Set once this person has been handed their role's gun.
 	var/ww2_issued = FALSE
 	/// TRUE until the class's own weapon menu has been answered. Set in /datum/outfit/job/roguetown/post_equip().
@@ -582,6 +630,8 @@ GLOBAL_LIST_INIT(ww2_unstamped_classes, list(
 		if(QDELETED(src))
 			return
 	ww2_teach_firearms() // that menu can teach archery too
+	if(ww2_issue_choice)
+		chosen = new ww2_issue_choice
 	chosen.hand_over(src, stamped)
 
 /// The black powder guns some classes come with are handed out by their own job files. Marks those too.

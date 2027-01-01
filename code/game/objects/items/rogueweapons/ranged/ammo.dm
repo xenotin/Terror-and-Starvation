@@ -64,7 +64,7 @@
 
 /obj/projectile/bullet/reusable/bolt
 	name = "bolt"
-	damage = 70
+	damage = 73 // 87.6 from a steel crossbow, a 7.62mmR does 90. See modular_ww2/code/crossbow_bolts.dm
 	damage_type = BRUTE
 	armor_penetration = PEN_HEAVY
 	icon = 'icons/roguetown/weapons/ammo.dmi'
@@ -80,7 +80,7 @@
 
 //more speed and damage vs NPCs but less pen
 /obj/projectile/bullet/reusable/bolt/bronze
-	damage = 70
+	damage = 73
 	armor_penetration = PEN_MEDIUM
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt/bronze
 	icon_state = "bronzebolt_proj"
@@ -105,7 +105,7 @@
 	speed = 0.3
 
 /obj/projectile/bullet/reusable/bolt/heavyblunt
-	damage = 70
+	damage = 73
 	armor_penetration = PEN_HEAVY
 	embedchance = 2//freak accident
 	woundclass = BCLASS_BLUNT
@@ -124,12 +124,12 @@
 
 /obj/projectile/bullet/reusable/bolt/blacksteel
 	name = "blacksteel bolt"
-	damage = 70
+	damage = 73
 	armor_penetration = PEN_BSTEEL
 	icon_state = "blacksteelbolt_proj"
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt/blacksteel
 	embedchance = 80
-	npc_simple_damage_mult = 6 //..or 420 damage against a mindless mob.
+	npc_simple_damage_mult = 6 //..or 438 damage against a mindless mob.
 
 /obj/projectile/bullet/reusable/bolt/on_hit(atom/target)
 	. = ..()
