@@ -58,6 +58,7 @@
 		return
 	icon_state = next_list_item(icon_state, faceplates)
 	item_state = icon_state
+	update_icon()
 	playsound(src, 'sound/foley/equip/equip_armor_plate.ogg', 50, TRUE)
 	to_chat(user, span_notice("I swap the faceplate of [src]."))
 	user.update_inv_hands()
@@ -75,11 +76,15 @@
 	max_integrity = ARMOR_INT_SACRIFICIAL_SIDE
 	ballistic_rating = WW2_RATING_SACRIFICIAL
 	ballistic_wear_mult = WW2_SACRIFICIAL_WEAR
+	detail_tag = "_detail"
+	detail_color = "#8a4753"
 
 /obj/item/clothing/gloves/roguetown/plate/sacrificial/blue
 	desc = "Blued gauntlets with copper rivets, broad over the knuckles. Sacrificial armor: it stops bullets far better than steel, but thrusts go through it."
 	icon_state = "blue_gloves"
 	item_state = "blue_gloves"
+	detail_tag = null
+	detail_color = null
 
 /obj/item/clothing/shoes/roguetown/boots/armor/sacrificial
 	name = "sacrificial boots"
@@ -94,11 +99,73 @@
 	max_integrity = ARMOR_INT_SACRIFICIAL_SIDE
 	ballistic_rating = WW2_RATING_SACRIFICIAL
 	ballistic_wear_mult = WW2_SACRIFICIAL_WEAR
+	detail_tag = "_detail"
+	detail_color = "#8a4753"
 
 /obj/item/clothing/shoes/roguetown/boots/armor/sacrificial/blue
 	desc = "Blued plated boots with copper buckles, heavy enough to keep a door open. Sacrificial armor: it stops bullets far better than steel, but thrusts go through it."
 	icon_state = "blue_boots"
 	item_state = "blue_boots"
+	detail_tag = null
+	detail_color = null
+
+// ---------- Cloth that the Dye Station can recolor. The detail color is the coat or scarf, the alternate one its lining or sleeves
+
+/obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/warden
+	detail_tag = "_detail"
+	detail_color = "#714739"
+	altdetail_tag = "_detailalt"
+	altdetail_color = "#8a4753"
+
+/obj/item/clothing/head/roguetown/helmet/heavy/sacrificial/warden
+	detail_tag = "_detail"
+	detail_color = "#8a4753"
+
+/obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/watch
+	detail_tag = "_detail"
+	detail_color = "#4a6571"
+
+/// Draws the dyed cloth over the item's own icon. Worn sprites do this by themselves.
+/obj/item/clothing/proc/draw_dyed_cloth()
+	cut_overlays()
+	if(get_detail_tag())
+		var/mutable_appearance/cloth = mutable_appearance(icon, "[icon_state][get_detail_tag()]")
+		cloth.appearance_flags = RESET_COLOR
+		cloth.color = get_detail_color()
+		add_overlay(cloth)
+	if(get_altdetail_tag())
+		var/mutable_appearance/lining = mutable_appearance(icon, "[icon_state][get_altdetail_tag()]")
+		lining.appearance_flags = RESET_COLOR
+		lining.color = get_altdetail_color()
+		add_overlay(lining)
+
+/obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/Initialize(mapload)
+	. = ..()
+	update_icon()
+
+/obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/update_icon()
+	draw_dyed_cloth()
+
+/obj/item/clothing/head/roguetown/helmet/heavy/sacrificial/Initialize(mapload)
+	. = ..()
+	update_icon()
+
+/obj/item/clothing/head/roguetown/helmet/heavy/sacrificial/update_icon()
+	draw_dyed_cloth()
+
+/obj/item/clothing/gloves/roguetown/plate/sacrificial/Initialize(mapload)
+	. = ..()
+	update_icon()
+
+/obj/item/clothing/gloves/roguetown/plate/sacrificial/update_icon()
+	draw_dyed_cloth()
+
+/obj/item/clothing/shoes/roguetown/boots/armor/sacrificial/Initialize(mapload)
+	. = ..()
+	update_icon()
+
+/obj/item/clothing/shoes/roguetown/boots/armor/sacrificial/update_icon()
+	draw_dyed_cloth()
 
 // ---------- The sets
 
@@ -166,6 +233,8 @@
 	desc = "A tall visored helm of blued plate with a mustard aventail. The visor slit is narrow, on purpose. Sacrificial armor: it stops bullets far better than steel, but thrusts go through it."
 	icon_state = "watch_b_helm"
 	item_state = "watch_b_helm"
+	detail_tag = "_detail"
+	detail_color = "#a1732b"
 
 /obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/watch/bulwark
 	name = "watchman's bulwark plate"
@@ -173,12 +242,16 @@
 	icon_state = "watch_c"
 	item_state = "watch_c"
 	body_parts_covered = COVERAGE_ALL_BUT_HANDLEGS
+	altdetail_tag = "_detailalt"
+	altdetail_color = "#a1732b"
 
 /obj/item/clothing/head/roguetown/helmet/heavy/sacrificial/watch/bulwark
 	name = "watchman's bulwark helm"
 	desc = "A flared burgonet with a beaked visor and a padded skirt. Shot tends to skip off its slopes, which is good news for the wearer and poor news for his neighbours. Sacrificial armor: it stops bullets far better than steel, but thrusts go through it."
 	icon_state = "watch_c_helm"
 	item_state = "watch_c_helm"
+	detail_tag = "_detail"
+	detail_color = "#a1732b"
 
 /obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/temple
 	name = "templar's martyr plate"
@@ -186,6 +259,8 @@
 	icon_state = "temple"
 	item_state = "temple"
 	body_parts_covered = COVERAGE_ALL_BUT_HANDLEGS
+	detail_tag = "_detail"
+	detail_color = "#624c25"
 
 /obj/item/clothing/head/roguetown/helmet/heavy/sacrificial/temple
 	name = "templar's martyr helm"
@@ -199,12 +274,16 @@
 	icon_state = "inquisition"
 	item_state = "inquisition"
 	body_parts_covered = COVERAGE_ALL_BUT_HANDLEGS
+	detail_tag = "_detail"
+	detail_color = "#8a4753"
 
 /obj/item/clothing/head/roguetown/helmet/heavy/sacrificial/inquisition
 	name = "inquisitor's penitent helm"
 	desc = "An Otavan close helm, drawn to a point and pierced with a cross for the eyes. Its collar sits over a steel gorget, which is worn separately. Sacrificial armor: it stops bullets far better than steel, but thrusts go through it."
 	icon_state = "inquisition_helm"
 	item_state = "inquisition_helm"
+	detail_tag = "_detail"
+	detail_color = "#8a4753"
 
 // ---------- Stands that hold one full set
 
