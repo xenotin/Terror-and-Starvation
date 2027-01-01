@@ -106,8 +106,19 @@
 		var/datum/triumph_buy/thing = SStriumphs.post_equip_calls[list_key]
 		thing.on_activate(H)
 	if(has_loadout && H.mind)
-		addtimer(CALLBACK(src, PROC_REF(choose_loadout), H), 50)
+		H.ww2_loadout_pending = TRUE
+		addtimer(CALLBACK(src, PROC_REF(run_loadout), H), 50)
 	return
+
+/// Waits for the player, lets them choose, then lets modular_ww2/code/role_arms.dm hand over their firearm.
+/datum/outfit/job/roguetown/proc/run_loadout(mob/living/carbon/human/H)
+	if(QDELETED(H))
+		return
+	if(!H.client)
+		addtimer(CALLBACK(src, PROC_REF(run_loadout), H), 50)
+		return
+	choose_loadout(H)
+	H.ww2_loadout_pending = FALSE
 
 /datum/outfit/job/roguetown/proc/choose_loadout(mob/living/carbon/human/H)
 	if(!has_loadout)

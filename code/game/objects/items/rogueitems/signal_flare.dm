@@ -392,7 +392,7 @@ GLOBAL_LIST_EMPTY(signal_flare_codebook)
 
 	QDEL_IN(glow, glow_duration)
 
-	playsound(origin, pick('sound/misc/explode/explosionfar (1).ogg', 'sound/misc/explode/explosionfar (2).ogg', 'sound/misc/explode/explosionfar (3).ogg'), 40, TRUE)
+	playsound(origin, pick(WW2_SOUND_EXPLOSION_FAR_SMALL), 40, TRUE)
 
 	var/list/scatter_turfs = list()
 	var/area/turf_area

@@ -20,10 +20,14 @@
 	if(isbodypart(def_zone))
 		var/obj/item/bodypart/CBP = def_zone
 		def_zone = CBP.body_zone
+	if(istype(used_weapon, /obj/projectile/bullet/modern)) // modular_ww2 firearms use ballistic ratings
+		return check_ballistic_armor(def_zone, used_weapon)
 	var/obj/item/clothing/used
 	var/protection = 0
 	var/dr_armor_present = FALSE
 	var/intdamage = damage
+	if(isitem(used_weapon))
+		intdamfactor *= MELEE_ARMOR_WEAR_MULT
 	// Only melee weapon should be able to cash in on Exposed / Vulnerable
 	var/consume_debuff = !no_debuff && !istype(used_weapon, /obj/projectile)
 	if(!(d_type in ARMOR_DR_TYPES))
@@ -180,6 +184,10 @@
 
 
 /mob/living/carbon/human/bullet_act(obj/projectile/P, def_zone = BODY_ZONE_CHEST)
+	if(P.unstoppable) // modular_ww2: no shield, parry or reflection stops a .50
+		retaliate(P.firer)
+		return ..(P, def_zone)
+
 	if(dna && dna.species)
 		var/spec_return = dna.species.bullet_act(P, src, def_zone)
 		if(spec_return)

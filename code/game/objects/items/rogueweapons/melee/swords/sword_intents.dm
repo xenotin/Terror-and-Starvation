@@ -46,7 +46,7 @@
 	animname = "stab"
 	blade_class = BCLASS_STAB
 	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
-	penfactor = PEN_LIGHT
+	penfactor = PEN_MEDIUM
 	chargetime = 0
 	swingdelay = 0
 	item_d_type = "stab"
@@ -58,7 +58,7 @@
 
 /datum/intent/sword/thrust/arming
 	clickcd = CLICK_CD_QUICK // Less than rapier
-	penfactor = PEN_LIGHT
+	penfactor = PEN_MEDIUM
 
 /datum/intent/sword/thrust/heavy
 	name = "heavy thrust"
@@ -69,7 +69,7 @@
 	swingdelay_type = SWINGDELAY_PENALTY
 
 /datum/intent/sword/thrust/long
-	penfactor = PEN_LIGHT // Longsword thrust — same pen tier, higher base damage
+	penfactor = PEN_MEDIUM // Longsword thrust — same pen tier, higher base damage
 
 /datum/intent/sword/thrust/long/deep
 	name = "deep lunge"

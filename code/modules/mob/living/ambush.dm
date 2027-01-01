@@ -1,5 +1,7 @@
 GLOBAL_VAR_INIT(ambush_chance_pct, 20) // Please don't raise this over 100 admins :')
 GLOBAL_VAR_INIT(ambush_mobconsider_cooldown, 2 MINUTES) // Cooldown for each individual mob being considered for an ambush
+GLOBAL_VAR_INIT(pillbox_ambush_pct, 1) // Chance for an ambush to be the PILLBOX, alone. See modular_ww2/code/blockhouse.dm
+GLOBAL_VAR_INIT(robot_ambush_pct, 10) // Chance for an ambush to be a squad of machines instead of the area's usual mobs, see modular_ww2/code/robots.dm
 // Instead of setting it on area and hoping no one forgets it on area we're just doing this
 
 /mob/living/proc/ambushable()
@@ -88,7 +90,14 @@ GLOBAL_VAR_INIT(ambush_mobconsider_cooldown, 2 MINUTES) // Cooldown for each ind
 		// Previous ambush system is 2 mobs, unless there's 3 victims, in which 3 mobs
 		// And Ambush Config number is fixed
 
-		if(ispath(spawnedtype, /mob/living))
+		if(prob(GLOB.pillbox_ambush_pct))
+			mobs_to_spawn = list(/mob/living/simple_animal/hostile/rogue/pillbox)
+			max_spawns = 1
+			silent = TRUE // its foghorn is the jumpscare
+		else if(prob(GLOB.robot_ambush_pct))
+			mobs_to_spawn = get_robot_ambush_squad() // Always 1 to 3, whatever the danger level
+			max_spawns = length(mobs_to_spawn)
+		else if(ispath(spawnedtype, /mob/living))
 			switch(danger_level)
 				if(DANGER_LEVEL_SAFE) // Induced Ambush
 					max_spawns = 1
@@ -142,6 +151,8 @@ GLOBAL_VAR_INIT(ambush_mobconsider_cooldown, 2 MINUTES) // Cooldown for each ind
 						M.del_on_deaggro = 44 SECONDS
 					M.faction += "ambush"
 					M.GiveTarget(src)
+					if(M.ranged && istype(M, /mob/living/simple_animal/hostile/rogue/robot))
+						M.ranged_cooldown = world.time + rand(1 SECONDS, 2 SECONDS) // A moment to find cover
 				if(istype(spawnedmob, /mob/living/carbon/human))
 					var/mob/living/carbon/human/H = spawnedmob
 					H.del_on_deaggro = 44 SECONDS

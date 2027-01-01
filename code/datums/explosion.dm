@@ -125,20 +125,17 @@ GLOBAL_VAR(explosion_origin)
 	// Play sounds; we want sounds to be different depending on distance so we will manually do it ourselves.
 	// Stereo users will also hear the direction of the explosion!
 
-	// Calculate far explosion sound range. Only allow the sound effect for heavy/devastating explosions.
-	// 3/7/14 will calculate to 80 + 35
-
-	var/far_dist = 0
-	far_dist += heavy_impact_range * 5
-	far_dist += devastation_range * 209
+	var/far_dist = ww2_explosion_far_range(devastation_range, heavy_impact_range, light_impact_range) // see modular_ww2/code/explosion_sounds.dm
+	var/near_dist = ww2_explosion_near_range(max_range)
 
 	if(!silent)
 		var/frequency = get_rand_frequency()
 		if(islist(soundin))
 			var/list/shitty = soundin
 			soundin = pick(shitty)
+		soundin = ww2_explosion_sound(soundin, devastation_range, heavy_impact_range, light_impact_range) // see modular_ww2/code/explosion_sounds.dm
 		var/sound/explosion_sound = sound(soundin)
-		var/sound/far_explosion_sound = sound(pick('sound/misc/explode/explosionfar (1).ogg','sound/misc/explode/explosionfar (2).ogg','sound/misc/explode/explosionfar (3).ogg'))
+		var/sound/far_explosion_sound = sound(ww2_far_explosion_sound(devastation_range))
 
 		for(var/mob/M in GLOB.player_list)
 			// Double check for client
@@ -151,9 +148,8 @@ GLOBAL_VAR(explosion_origin)
 				var/baseshakeamount
 				if(orig_max_distance - dist > 0)
 					baseshakeamount = sqrt((orig_max_distance - dist)*0.1)
-				// If inside the blast radius + world.view - 2
-				if(dist <= round(max_range + world.view - 2, 1))
-					M.playsound_local(epicenter, null, 100, 1, frequency, S = explosion_sound, max_distance = round(max_range + world.view - 2, 1))
+				if(dist <= near_dist)
+					M.playsound_local(epicenter, null, 100, 1, frequency, WW2_EXPLOSION_FALLOFF, S = explosion_sound, max_distance = near_dist * 1.5, falloff_distance = max_range) // still clear at the edge, where the distant rumble takes over
 					if(baseshakeamount > 0)
 						shake_camera(M, 25, CLAMP(baseshakeamount, 0, 10))
 				// You hear a far explosion if you're outside the blast radius. Small bombs shouldn't be heard all over the station.
@@ -161,7 +157,7 @@ GLOBAL_VAR(explosion_origin)
 					var/far_volume = CLAMP(far_dist, 50, 100) // Volume is based on explosion size and dist
 					far_volume += (dist <= far_dist * 0.5 ? 50 : 0) // add 50 volume if the mob is pretty close to the explosion
 					far_volume = CLAMP(far_volume, 50, 100)
-					M.playsound_local(epicenter, null, far_volume, 1, frequency, S = far_explosion_sound, max_distance = far_dist)
+					M.playsound_local(epicenter, null, far_volume, 1, frequency, WW2_EXPLOSION_FALLOFF, S = far_explosion_sound, max_distance = far_dist)
 					if(baseshakeamount > 0)
 						shake_camera(M, 10, CLAMP(baseshakeamount*0.25, 0, 2.5))
 			EX_PREPROCESS_CHECK_TICK

@@ -17,6 +17,7 @@
 		/datum/job/roguetown/azeb,
 		/datum/job/roguetown/azebagha,
 		/datum/job/roguetown/slavemaster,
+		/datum/job/roguetown/slave, // Palace Slave
 		/datum/job/roguetown/dtchaplain,
 		/datum/job/roguetown/guardsman,
 		/datum/job/roguetown/watchcaptain,

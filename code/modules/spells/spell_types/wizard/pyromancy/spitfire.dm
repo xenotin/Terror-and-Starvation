@@ -59,7 +59,7 @@
 	var/turf/epicenter = get_turf(target)
 	if(epicenter)
 		new /obj/effect/temp_visual/explosion(epicenter)
-		playsound(epicenter, pick('sound/magic/fireball.ogg', 'sound/misc/explode/bottlebomb (2).ogg'), 120, TRUE, 8)
+		playsound(epicenter, pick('sound/magic/fireball.ogg', 'modular_ww2/sound/is12/explosion_Small2.ogg'), 120, TRUE, 8)
 		playsound(epicenter, pick('sound/misc/explode/incendiary (1).ogg', 'sound/misc/explode/incendiary (2).ogg'), 100, TRUE, 4)
 	if(ismob(target))
 		var/mob/living/M = target

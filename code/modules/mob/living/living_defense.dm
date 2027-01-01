@@ -34,6 +34,8 @@
 		// Blunt/Fire: armor absorbs all HP damage. DR reduces integrity damage to armor (in checkarmor).
 		if(armor_tier > 0)
 			blocked = block_damage
+			if(attack_flag == "blunt" && isitem(used_weapon)) // The shock of a melee weapon is felt inside the armor, less so under padding
+				blocked *= 1 - MELEE_BLUNT_PASSTHROUGH / (1 + BLUNT_DR_COEFFICIENT * armor_tier)
 	else
 		// Penetration: tier comparison
 		if(attack_flag != "piercing")
@@ -49,13 +51,24 @@
 					if(penetrated_text)
 						to_chat(src, span_danger("[penetrated_text]"))
 				else
-					// Fully blocked
-					blocked = block_damage * 10
+					var/tiers_short = armor_tier - armor_penetration
+					if(isitem(used_weapon) && tiers_short <= 2)
+						var/passthrough = MELEE_BLOCKED_PASSTHROUGH / tiers_short
+						if(wears_plate_on(def_zone, attack_flag))
+							var/obj/item/blade = used_weapon
+							passthrough *= (blade.associated_skill == /datum/skill/combat/swords) ? 0 : 0.5
+						blocked = passthrough ? block_damage * (1 - passthrough) : block_damage * 10
+					else
+						// Fully blocked
+						blocked = block_damage * 10
 					if(absorb_text)
 						to_chat(src, span_notice("[absorb_text]"))
 		else	// Unfortunate special behaviour for projectiles because they are absent most data pen_info wants (attacker mob ref, weapon sharpness, intent, etc)
 			if(armor_tier > 0)
-				if(armor_penetration == armor_tier)
+				var/obj/projectile/bullet/modern/modern_bullet = used_weapon
+				if(istype(modern_bullet)) // modular_ww2 firearms subtract armor from damage instead of comparing tiers
+					blocked = modern_bullet.get_blocked_damage(armor_tier)
+				else if(armor_penetration == armor_tier)
 					blocked = block_damage * (1 - PEN_PASSTHROUGH_PROJ_EQUAL) // We block 80% of the damage, letting 20% through to body / into integ.
 					if(penetrated_text)
 						to_chat(src, span_danger("[penetrated_text]"))
@@ -81,6 +94,14 @@
 		mob_timers[MT_INVISIBILITY] = world.time
 		update_sneak_invis(reset = TRUE)
 	return blocked
+
+/// Whether the armor that stops this kind of attack there is made of plates. Told apart from mail by how it handles arrows, as few pieces set their material.
+/mob/living/proc/wears_plate_on(def_zone, attack_flag)
+	return FALSE
+
+/mob/living/carbon/human/wears_plate_on(def_zone, attack_flag)
+	var/obj/item/clothing/worn = get_best_worn_armor(def_zone, attack_flag)
+	return worn && worn.armor.getRating("slash") >= DBLOCK_HEAVY && worn.armor.getRating("piercing") >= DBLOCK_MEDIUM
 
 /proc/get_pen_info(mob/living/carbon/human/target, mob/living/attacker, obj/item/clothing/used_armor, def_zone, d_type, armor_pen, obj/item/I)
 	if(!target || !def_zone || !d_type || !armor_pen || !ishuman(target))
@@ -160,7 +181,7 @@
 	return BULLET_ACT_HIT
 
 /mob/living/bullet_act(obj/projectile/P, def_zone = BODY_ZONE_CHEST)
-	if(SEND_SIGNAL(src, COMSIG_ATOM_BULLET_ACT, P, def_zone) & COMPONENT_ATOM_BLOCK_BULLET)
+	if((SEND_SIGNAL(src, COMSIG_ATOM_BULLET_ACT, P, def_zone) & COMPONENT_ATOM_BLOCK_BULLET) && !P.unstoppable) // modular_ww2: nothing stops a .50
 		return
 	if(!P.true_aim || !def_zone)
 		def_zone = bullet_hit_accuracy_check(P.accuracy + P.bonus_accuracy, def_zone)

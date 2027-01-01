@@ -48,11 +48,7 @@ GLOBAL_VAR(command_name)
 /proc/set_station_name(newname)
 	GLOB.station_name = newname
 
-#ifdef ROGUEWORLD
-	world.name = "RATWOOD KEEP"
-#else
-	world.name = "RATWOOD KEEP"
-#endif
+	world.name = CONFIG_GET(string/servername) || "RATWOOD KEEP"
 #ifdef TESTSERVER
 	world.name = "RATWOOD KEEP (TESTING)"
 #endif

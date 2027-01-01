@@ -80,6 +80,8 @@
 		"Armor (Bronze)",
 		"Armor (Steel)",
 		"Armor (Exotic)",
+		"Ammunition",
+		"Firearms",
 		"Potions",
 		"Weapons (Ranged)",
 		"Weapons (Iron and Shields)",
@@ -209,16 +211,18 @@
 
 /obj/structure/roguemachine/goldface/proc/compute_pack_price(datum/supply_pack/PA)
 	var/cost = PA.cost + PA.cost * get_effective_fee()
-	if(!(upgrade_flags & UPGRADE_NOTAX) && !bypass_tax)
+	if((!(upgrade_flags & UPGRADE_NOTAX) && !bypass_tax) || PA.needs_crown_stamp)
 		cost += compute_pack_tax(PA)
 	return round(cost)
 
 /obj/structure/roguemachine/goldface/proc/compute_pack_tax(datum/supply_pack/PA)
+	if(PA.needs_crown_stamp) // replaces the import tariff, see modular_ww2/code/tax_stamp.dm
+		return PA.get_crown_stamp_duty()
 	return round(SStreasury.get_tax_rate(TAX_CATEGORY_IMPORT_TARIFF) * PA.cost)
 
 /obj/structure/roguemachine/goldface/proc/serialize_pack(datum/supply_pack/PA, tariff_active)
 	var/base = round(PA.cost + PA.cost * get_effective_fee())
-	var/tariff = tariff_active ? compute_pack_tax(PA) : 0
+	var/tariff = (tariff_active || PA.needs_crown_stamp) ? compute_pack_tax(PA) : 0
 	return list(
 		"ref" = "[PA.type]",
 		"name" = PA.name,
@@ -758,8 +762,8 @@
 			record_round_statistic(value_record_key, cost)
 			record_round_statistic(STATS_TRADE_VALUE_IMPORTED, cost)
 			playsound(loc, 'sound/misc/gold_misc.ogg', 70, FALSE, -1)
-			if(!(upgrade_flags & UPGRADE_NOTAX) && !bypass_tax)
-				SStreasury.mint(SStreasury.discretionary_fund, tax_amt, "[TAX_CATEGORY_IMPORT_TARIFF] ([src.name])")
+			if((!(upgrade_flags & UPGRADE_NOTAX) && !bypass_tax) || PA.needs_crown_stamp)
+				SStreasury.mint(SStreasury.discretionary_fund, tax_amt, "[PA.needs_crown_stamp ? "Crown Tax Stamp" : TAX_CATEGORY_IMPORT_TARIFF] ([src.name])")
 				SStreasury.apply_concordat_tithe(cost, TAX_CATEGORY_IMPORT_TARIFF, "[src.name]")
 				record_featured_stat(FEATURED_STATS_TAX_PAYERS, H, tax_amt)
 				record_round_statistic(STATS_TAXES_COLLECTED, tax_amt)
@@ -785,6 +789,7 @@
 				var/obj/item/spawned = new pathi(get_turf(usr))
 				if(istype(spawned))
 					spawned.atc_sealed = TRUE
+					spawned.set_crown_stamp(TRUE)
 			return TRUE
 		if("hail")
 			if(!is_command_center || !can_view_harbor(H) || !SSmerchant_trade)

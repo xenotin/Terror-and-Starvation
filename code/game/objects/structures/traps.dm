@@ -592,7 +592,7 @@
 /obj/structure/trap/bogtrap/bomb/trap_effect(mob/living/L)
 	to_chat(L, span_danger("<B>A buried charge detonates!</B>"))
 	explosion(src, light_impact_range = 1, flame_range = 3, smoke = TRUE)
-	playsound(src, 'sound/misc/explode/bottlebomb (1).ogg', 200, TRUE)
+	playsound(src, pick(WW2_SOUND_EXPLOSION_SMALL), 200, TRUE)
 
 //kneestingers
 

@@ -18,27 +18,17 @@
 
 // fragmentation
 
+// flies, wounds and meets armor like the fragments in modular_ww2/code/explosives.dm, but hits harder.
 /obj/projectile/bullet/timesoldier_shrapnel
+	parent_type = /obj/projectile/bullet/modern/pellet/shrapnel
 	name = "shrapnel fragment"
 	desc = "A jagged piece of violently propelled metal."
+	caliber_name = null // left out of the armor tooltips
 
 	damage = 55
-	damage_type = BRUTE
-	armor_penetration = 20
-
-	hitscan = FALSE
-	range = 7
-
-	// use piercing armor protection, but produce cutting wounds.
-	flag = "piercing"
-	woundclass = BCLASS_CUT
 
 	// makes already badly damaged limbs much easier to sever.
 	dismemberment = 20
-
-	// da fragment originates on top of da grenade,
-	// so don't let its source interfere with collision.
-	ignore_source_check = TRUE
 
 
 // shrapnel burst pretty much copy pasted from temp13

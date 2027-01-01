@@ -27,9 +27,11 @@
 	var/tariff_evaded_here = 0
 	var/list/categories = list(
 		"Alcohols",
+		"Ammunition",
 		"Discreet Zads",
 		"Drugs",
 		"Exotic Apparel",
+		"Firearms",
 		"Instruments",
 		"Perfumes",
 		"Roguery",
@@ -115,6 +117,9 @@
 /obj/structure/roguemachine/bathvend/proc/serialize_pack(datum/supply_pack/PA, tariff_active)
 	var/base = PA.cost
 	var/tariff = tariff_active ? round(SStreasury.get_tax_rate(TAX_CATEGORY_IMPORT_TARIFF) * PA.cost) : 0
+	if(PA.needs_crown_stamp) // smuggled, so never taxed. See modular_ww2/code/tax_stamp.dm
+		base = PA.get_unstamped_price()
+		tariff = 0
 	return list(
 		"ref" = "[PA.type]",
 		"name" = PA.name,
@@ -242,7 +247,10 @@
 				return TRUE
 			var/tax_amt = round(SStreasury.get_tax_rate(TAX_CATEGORY_IMPORT_TARIFF) * PA.cost)
 			var/cost = PA.cost
-			if(!(upgrade_flags & UPGRADE_NOTAX))
+			if(PA.needs_crown_stamp)
+				tax_amt = PA.get_crown_stamp_duty() // only to count what the Crown lost
+				cost = PA.get_unstamped_price()
+			else if(!(upgrade_flags & UPGRADE_NOTAX))
 				cost += tax_amt
 			if(budget < cost)
 				say("Not enough!")
@@ -251,7 +259,7 @@
 			playsound(loc, 'sound/misc/gold_misc.ogg', 70, FALSE, -1)
 			// AP tariff routing: under the Ordinance of the Baths the tariff diverts to the
 			// Church as a tithe; broken, it flows to the Crown as standard import duty.
-			if(upgrade_flags & UPGRADE_NOTAX)
+			if((upgrade_flags & UPGRADE_NOTAX) || PA.needs_crown_stamp)
 				record_round_statistic(STATS_TAXES_EVADED, tax_amt)
 				tariff_evaded_here += tax_amt
 			else if(SStreasury.bathhouse_ordinance_active)
@@ -272,7 +280,9 @@
 			var/shoplength = PA.contains.len
 			for(var/l in 1 to shoplength)
 				var/pathi = pick(PA.contains)
-				new pathi(get_turf(H))
+				var/obj/item/spawned = new pathi(get_turf(H))
+				if(istype(spawned))
+					spawned.set_crown_stamp(FALSE)
 			return TRUE
 
 /obj/structure/roguemachine/bathvend/obj_break(damage_flag)

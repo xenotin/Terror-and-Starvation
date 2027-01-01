@@ -53,6 +53,7 @@ GLOBAL_VAR(restart_counter)
 	GLOB.revdata = new
 
 	config.Load(params[OVERRIDE_CONFIG_DIRECTORY_PARAMETER])
+	SSmapping.use_default_map()
 
 	load_admins()
 

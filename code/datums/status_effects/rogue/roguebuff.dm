@@ -2153,6 +2153,10 @@
 
 //Projectile struck our protected limb. Unlike regular Riposte, this will deflect the projectile at no cost.
 /datum/status_effect/buff/clash/limbguard/guard_struck_by_projectile(mob/living/target, obj/P, hit_zone)
+	var/obj/projectile/shot = P
+	if(istype(shot) && shot.unstoppable) // modular_ww2: a .50 goes through the guard
+		guard_disrupted()
+		return
 	var/obj/IP = P
 	if(istype(P, /obj/projectile/bullet/reusable))
 		var/obj/projectile/bullet/reusable/RP = P	//This will ensure it gets dropped as an item first. Otherwise a non-reusable projectile will get poofed in a cloud of sparks.

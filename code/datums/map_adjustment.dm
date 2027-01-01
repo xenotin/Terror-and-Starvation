@@ -70,6 +70,8 @@
 		change_job_position(job, slot_adjust[job])
 	for(var/job as anything in blacklist)
 		change_job_position(job, 0)
+		var/datum/job/disabled_job = SSjob.GetJobType(job)
+		disabled_job?.always_show_on_latechoices = FALSE // or it stays in the late join menu as 0/0
 	for(var/job as anything in title_adjust)
 		var/datum/job/J = SSjob.GetJobType(job)
 		J.display_title = title_adjust[job]["display_title"]

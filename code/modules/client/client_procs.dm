@@ -1264,7 +1264,7 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 	if(whitelisted != 2)
 		return whitelisted
 	else
-		if(BC_IsKeyWhitelisted(ckey))
+		if(check_whitelist(ckey) || BC_IsKeyWhitelisted(ckey)) // being on config/roguetown/wl_mat.txt is enough
 			whitelisted = 1
 		else
 			whitelisted = 0

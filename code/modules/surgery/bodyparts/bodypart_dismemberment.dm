@@ -20,7 +20,8 @@
 	)
 
 //Dismember a limb
-/obj/item/bodypart/proc/dismember(dam_type = BRUTE, bclass = BCLASS_CUT, mob/living/user, zone_precise = src.body_zone, damage = 0, vorpal = FALSE)
+/// pierced_armor: the blow already went through to the limb, so light armor, hands and feet don't save it
+/obj/item/bodypart/proc/dismember(dam_type = BRUTE, bclass = BCLASS_CUT, mob/living/user, zone_precise = src.body_zone, damage = 0, vorpal = FALSE, pierced_armor = FALSE)
 	if(!owner)
 		return FALSE
 	var/mob/living/carbon/C = owner
@@ -36,7 +37,11 @@
 	if(body_zone != BODY_ZONE_HEAD)
 		var/mob/living/carbon/human/victim = owner
 		var/d_type = "slash"
-		if(victim.run_armor_check(zone_precise, d_type, armor_penetration = PEN_NONE, damage = damage))
+		var/light_armor_pierced = FALSE
+		if(pierced_armor && ishuman(victim))
+			var/obj/item/clothing/worn_armor = victim.get_best_worn_armor(zone_precise, d_type)
+			light_armor_pierced = worn_armor && worn_armor.armor.getRating(d_type) <= DBLOCK_MEDIUM
+		if(!light_armor_pierced && victim.run_armor_check(zone_precise, d_type, armor_penetration = PEN_NONE, damage = damage))
 			to_chat(victim, span_warning("My armour just saved me from losing my [C.get_bodypart(body_zone).name]!"))
 			return FALSE
 
@@ -44,7 +49,7 @@
 		return FALSE
 	if(HAS_TRAIT(C, TRAIT_NODISMEMBER) && !two_stage_death)
 		return FALSE
-	if(user)
+	if(user && !pierced_armor)
 		if(zone_precise in list(BODY_ZONE_PRECISE_L_FOOT, BODY_ZONE_PRECISE_R_FOOT, BODY_ZONE_PRECISE_R_HAND, BODY_ZONE_PRECISE_L_HAND))
 			return FALSE //No dismemberment on hand/feet.
 
@@ -293,7 +298,7 @@
 	throw_at(target_turf, throw_range, throw_speed)
 	return TRUE
 
-/obj/item/bodypart/chest/dismember(dam_type = BRUTE, bclass = BCLASS_CUT, mob/living/user, zone_precise = src.body_zone, damage = 0, vorpal = FALSE)
+/obj/item/bodypart/chest/dismember(dam_type = BRUTE, bclass = BCLASS_CUT, mob/living/user, zone_precise = src.body_zone, damage = 0, vorpal = FALSE, pierced_armor = FALSE)
 	if(!owner)
 		return FALSE
 	var/mob/living/carbon/C = owner

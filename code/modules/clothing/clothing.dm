@@ -859,8 +859,10 @@ BLIND     // can't see anything
 	str += "<b>BLOCK:</b> "
 	str += "[colorgrade_rating("🪓 SLASH", armor.slash, elaborate = TRUE)] | "
 	str += "[colorgrade_rating("🗡️ STAB", armor.stab, elaborate = TRUE)] | "
-	str += "[colorgrade_rating("🏹 PIERCE", armor.piercing, elaborate = TRUE)]"
+	str += "[colorgrade_rating("🏹 PIERCE", armor.piercing, elaborate = TRUE)] | "
+	str += get_ballistic_dots("💥 BALLISTIC")
 	str += "<br><b>RESIST:</b> [colorgrade_rating("🔥 FIRE", armor.fire, elaborate = TRUE)]"
+	str += "<br>[get_ballistic_details()]"
 	examine_text = "<font color = '#ffffff'>[examine_text]</font>"
 	return SPAN_TOOLTIP_DANGEROUS_HTML(str, examine_text)
 

@@ -91,7 +91,7 @@
 		return 0
 	var/armorval = 0
 	if(bbarding && !bbarding.obj_broken)
-		armorval = bbarding.armor.getRating(type)
+		armorval = istype(used_weapon, /obj/projectile/bullet/modern) ? bbarding.get_ballistic_rating() : bbarding.armor.getRating(type)
 		var/intdamage = damage
 		if(type != "blunt")
 			if((damage + armor_penetration) > armorval)

@@ -27,6 +27,12 @@
 		return initial(reagent.name)
 	return "[path]"
 
+/// Same as get_effective_force(), for when there is only a type path.
+/proc/book_weapon_force(item_path, base_force)
+	if(base_force < 10 || !ispath(item_path, /obj/item/rogueweapon) || ispath(item_path, /obj/item/rogueweapon/shield))
+		return base_force
+	return base_force + MELEE_FORCE_BONUS
+
 /// Returns the combat or armour properties of a crafted or forged item type, as HTML.
 /// Vars are read off the type path itself; only the alternate grip names need a real item.
 /proc/book_item_stats_html(obj/item_path)
@@ -54,10 +60,10 @@
 		if(bookweapon.minstr)
 			html += "\n<b>MIN.STR:</b> [bookweapon.minstr]<br>"
 		if(bookweapon.force)
-			html += "\n<b>FORCE:</b> [bookweapon.force]<br>"
+			html += "\n<b>FORCE:</b> [book_weapon_force(item_path, bookweapon.force)]<br>"
 		if(bookweapon.gripped_intents && !bookweapon.wielded)
 			if(bookweapon.force_wielded)
-				html += "\n<b>WIELDED FORCE:</b> [bookweapon.force_wielded]<br>"
+				html += "\n<b>WIELDED FORCE:</b> [book_weapon_force(item_path, bookweapon.force_wielded)]<br>"
 		if(bookweapon.wbalance)
 			html += "\n<b>BALANCE: </b>"
 			if(bookweapon.wbalance == WBALANCE_HEAVY)

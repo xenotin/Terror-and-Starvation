@@ -99,7 +99,7 @@
 
 	if(epicenter)
 		new /obj/effect/temp_visual/explosion(epicenter)
-		playsound(epicenter, pick('sound/misc/explode/bomb.ogg', 'sound/misc/explode/explosionclose (1).ogg', 'sound/misc/explode/explosionclose (2).ogg', 'sound/misc/explode/explosionclose (3).ogg'), 120, TRUE, 8)
+		playsound(epicenter, pick(WW2_SOUND_EXPLOSION_BIG), 120, TRUE, 8)
 		playsound(epicenter, pick('sound/misc/explode/incendiary (1).ogg', 'sound/misc/explode/incendiary (2).ogg'), 100, TRUE, 4)
 
 	if(arcyne_aoe_radius > 0 && isliving(firer))
@@ -426,7 +426,7 @@
 	S.start()
 	new /obj/effect/temp_visual/explosion(epicenter)
 	new /obj/effect/temp_visual/fire_pillar(epicenter)
-	playsound(epicenter, pick('sound/misc/explode/bomb.ogg', 'sound/misc/explode/explosionclose (1).ogg', 'sound/misc/explode/explosionclose (2).ogg'), 120, TRUE, 10)
+	playsound(epicenter, pick(WW2_SOUND_EXPLOSION_BIG), 120, TRUE, 10)
 	var/max_shake_dist = blast_radius + world.view
 	for(var/mob/M in GLOB.player_list)
 		if(M == caster)

@@ -16,10 +16,10 @@ $include sound.txt
 # There are various options which are hard-locked for security reasons.
 
 ## Server name: This appears at the top of the screen in-game and in the BYOND hub. Uncomment and replace 'tgstation' with the name of your choice.
-SERVERNAME AZURE PEAK
+SERVERNAME Terror and Starvation
 
 ## Server tagline: This will appear right below the server's title.
-# SERVERTAGLINE 18+ HRP Fantasy Server.
+SERVERTAGLINE Aeon's Grasp is upon Roguetown.
 
 ## Server SQL name: This is the name used to identify the server to the SQL DB, distinct from SERVERNAME as it must be at most 32 characters.
 # SERVERSQLNAME tgstation
@@ -250,7 +250,7 @@ USEBLACKLIST
 # SERVER ss13.example.com:2506
 
 ## Discod address
-DISCORDURL https://discord.gg/bx9c7ha5Qk
+DISCORDURL https://discord.gg/bdDTaAVzSD
 
 ## Wiki address
 WIKIURL https://wiki.moviesfreepremium.xyz/blackstone

@@ -75,7 +75,13 @@
 			return FALSE
 		if(obj_broken) // No blocking with a broken shield you fool
 			return FALSE
-		if((owner.client?.chargedprog == 100 && owner.used_intent?.tranged) || prob(coverage))
+		var/obj/projectile/bullet/modern/bullet = hitby
+		var/blocked
+		if(istype(bullet)) // modular_ww2 firearms go by the shield's material
+			blocked = prob(get_bullet_block_chance(bullet))
+		else
+			blocked = (owner.client?.chargedprog == 100 && owner.used_intent?.tranged) || prob(coverage)
+		if(blocked)
 			owner.visible_message(span_danger("[owner] expertly blocks [hitby] with [src]!"))
 			src.take_damage(floor(damage / 4))
 			return TRUE

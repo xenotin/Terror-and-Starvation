@@ -163,6 +163,8 @@
 			apply_character_post_equipment(H)
 	// equipme can sleep on class choices; start at its actual end, not in its caller.
 	H.mind?.start_spawn_triumph_refund()
+	// Firearms skill and starting gun. See modular_ww2/code/role_arms.dm.
+	H.ww2_equip_role(src)
 
 /datum/advclass/proc/post_equip(mob/living/carbon/human/H)
 	SScrediticons.queue_capture(H)

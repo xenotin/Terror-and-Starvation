@@ -501,13 +501,13 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	Both multiplication are applied to the base number, and does not multiply each other. Reduced sharpness decrease the contribution of strength\n\
 	Force, combined with armor penetration on an intent determines whether an attack penetrate the target's armor. Armor penetrating attack deals less damage to the armor itself."
 	if(href_list["showforce"])
-		var/output = span_info("Actual Force: ([force]). [additional_explanation]")
+		var/output = span_info("Actual Force: ([get_effective_force(force)]). [additional_explanation]")
 		if(!usr.client.prefs.no_examine_blocks)
 			output = examine_block(output)
 		to_chat(usr, output)
 
 	if(href_list["showforcewield"])
-		var/output = span_info("Wielded Force: ([force_wielded]). [additional_explanation]")
+		var/output = span_info("Wielded Force: ([get_effective_force(force_wielded)]). [additional_explanation]")
 		if(!usr.client.prefs.no_examine_blocks)
 			output = examine_block(output)
 		to_chat(usr, output)
@@ -583,9 +583,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			inspec += "\n<b>NO HALVING ON WIELD</b>"
 
 		if(force)
-			inspec += "\n<b>FORCE:</b> [get_force_string(force)] <span class='info'><a href='?src=[REF(src)];showforce=1'>{?}</a></span>"
+			inspec += "\n<b>FORCE:</b> [get_force_string(get_effective_force(force))] <span class='info'><a href='?src=[REF(src)];showforce=1'>{?}</a></span>"
 		if(gripped_intents && force_wielded)
-			inspec += "\n<b>WIELDED FORCE:</b> [get_force_string(force_wielded)] <span class='info'><a href='?src=[REF(src)];showforcewield=1'>{?}</a></span>"
+			inspec += "\n<b>WIELDED FORCE:</b> [get_force_string(get_effective_force(force_wielded))] <span class='info'><a href='?src=[REF(src)];showforcewield=1'>{?}</a></span>"
 
 		if(wbalance)
 			inspec += "\n<b>BALANCE: </b>"
@@ -643,6 +643,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		if(istype(src, /obj/item/rogueweapon/shield))
 			var/obj/item/rogueweapon/shield/S = src
 			inspec += "\n<b>PASSIVE PROJECTILE BLOCK:</b> [S.coverage]% <span class='info'><a href='?src=[REF(src)];explainshieldcoverage=1'>{?}</a></span>"
+			inspec += "\n<b>BULLET BLOCK:</b> [S.ballistic_rating]% [SPAN_TOOLTIP_DANGEROUS_HTML(S.get_ballistic_details(), S.get_ballistic_dots())]"
 
 		if(intdamage_factor != 1 && force >= 5)
 			inspec += "\n<b>INTEGRITY DAMAGE:</b> [intdamage_factor * 100]% <span class='info'><a href='?src=[REF(src)];explainintdamage=1'>{?}</a></span>"
@@ -748,9 +749,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	if(minstr_req)
 		lines += "<b>NO HALVING ON WIELD</b>"
 	if(force)
-		lines += "<b>FORCE:</b> [get_force_string(force)]"
+		lines += "<b>FORCE:</b> [get_force_string(get_effective_force(force))]"
 	if(gripped_intents && force_wielded)
-		lines += "<b>WIELDED FORCE:</b> [get_force_string(force_wielded)]"
+		lines += "<b>WIELDED FORCE:</b> [get_force_string(get_effective_force(force_wielded))]"
 	if(wbalance)
 		var/balance_text = ""
 		if(wbalance == WBALANCE_HEAVY)
@@ -1278,6 +1279,12 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		return 0
 
 	var/total_dam = affecting.get_damage()
+	var/dismember_threshold = MELEE_LIMB_DISMEMBER_THRESHOLD
+	switch(affecting.body_zone)
+		if(BODY_ZONE_HEAD)
+			dismember_threshold = MELEE_DECAPITATION_THRESHOLD
+		if(BODY_ZONE_CHEST)
+			dismember_threshold = CRIT_DISMEMBER_DAMAGE_THRESHOLD
 	var/nuforce = get_complex_damage(src, user)
 	var/pristine_blade = TRUE
 	if(max_blade_int && dismember_blade_int)
@@ -1297,7 +1304,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		if(user.used_intent.blade_class == BCLASS_CHOP) //chopping attacks always attempt dismembering
 			nuforce *= 1.1
 		else if(user.used_intent.blade_class == BCLASS_CUT)
-			if(!pristine_blade && (total_dam < affecting.max_damage * 0.8))
+			if(!pristine_blade && (total_dam < affecting.max_damage * min(dismember_threshold, 0.8)))
 				return 0
 		else
 			return 0
@@ -1316,8 +1323,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			easy_dismember = HAS_TRAIT(affecting.owner, TRAIT_EASYDISMEMBER)
 		if(!easy_decapitation)
 			easy_decapitation = HAS_TRAIT(affecting.owner, TRAIT_EASYDECAPITATION)
-	// If you don't have easy dismember, then you must hit 90% damage or more to dismember a limb.
-	if((affecting.get_damage() <= (affecting.max_damage * CRIT_DISMEMBER_DAMAGE_THRESHOLD)) && !easy_dismember)
+	// If you don't have easy dismember, then the limb must be past the damage threshold to come off.
+	if((total_dam <= (affecting.max_damage * dismember_threshold)) && !easy_dismember)
 		return FALSE
 	if(easy_decapitation && zone_sel == BODY_ZONE_PRECISE_NECK)
 		// May want to include hard dismember compatibility.
@@ -1742,7 +1749,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 				defense += "[SPAN_TOOLTIP("Blocks attacks below this tier (Armor takes all damage). Same tier penetrates 20% (80% goes to armor). Exceeding tier penetrates fully.", "<u><b>BLOCK:</b></u>")] "
 				defense += "[colorgrade_rating("SLASH", def_armor.slash, elaborate = TRUE)] | "
 				defense += "[colorgrade_rating("STAB", def_armor.stab, elaborate = TRUE)] | "
-				defense += "[colorgrade_rating("PIERCING", def_armor.piercing, elaborate = TRUE)]"
+				defense += "[colorgrade_rating("PIERCING", def_armor.piercing, elaborate = TRUE)] | "
+				defense += SPAN_TOOLTIP_DANGEROUS_HTML(C.get_ballistic_details(), C.get_ballistic_dots())
 				str += "[defense]<br>"
 		else
 			str += "<b>NO ARMOR!</b>"
@@ -1986,7 +1994,11 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	name = replacetext(name, "[ITEM_QUALITY_PREFIX_LOOTED] ", "")
 
 /obj/item/proc/update_force_dynamic()
-	force_dynamic = (wielded ? force_wielded : force)
+	force_dynamic = get_effective_force(wielded ? force_wielded : force)
+
+/// What a force value is worth in the hand.
+/obj/item/proc/get_effective_force(base_force)
+	return base_force
 
 /obj/item/proc/has_customized_identity()
 	if(renamedByPlayer)

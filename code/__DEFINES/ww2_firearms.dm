@@ -1,0 +1,148 @@
+// Tuning and sounds for the firearms in modular_ww2.
+
+// Penetration against objects and structures, on Ratwood's PEN_NONE to PEN_BSTEEL tiers (see armor_defines.dm).
+// Temperance used 0-100 percentages, which must never be copied here: any value over 4 ignores all armor.
+// Worn armor uses each bullet's "piercing" value instead, see bullets.dm.
+
+/// Firearms skill of roles not listed in modular_ww2/code/role_arms.dm.
+#define WW2_DEFAULT_FIREARMS SKILL_LEVEL_NOVICE
+#define WW2_PEN_A22LR PEN_MEDIUM // .22 LR
+#define WW2_PEN_A9MM PEN_HEAVY // 9mm
+#define WW2_PEN_A45ACP PEN_HEAVY // .45 ACP
+#define WW2_PEN_A380 PEN_HEAVY // .380 ACP
+#define WW2_PEN_A30 PEN_HEAVY // .30 light
+#define WW2_PEN_A44 PEN_HEAVY // .44
+#define WW2_PEN_A45LC PEN_HEAVY // .45 Long Colt
+#define WW2_PEN_A762LP PEN_BSTEEL // 7.62mm low powder
+#define WW2_PEN_A762 PEN_BSTEEL // 7.62mmR
+#define WW2_PEN_A577 PEN_BSTEEL // .577
+#define WW2_PEN_A50 PEN_BSTEEL // .50
+#define WW2_PEN_SHOTGUN_SLUG PEN_HEAVY // 12 gauge slug
+#define WW2_PEN_SHOTGUN_BUCKSHOT PEN_MEDIUM // 12 gauge buckshot
+
+// BALLISTIC ARMOR
+// A bullet loses a flat amount of damage: the armor's rating minus the bullet's own "piercing".
+// These are only the examples shown when inspecting ammunition. Each piece's rating is in modular_ww2/code/armor/ratings.dm.
+#define WW2_RATING_PADDED 20
+#define WW2_RATING_IRON 40
+#define WW2_RATING_STEEL_PLATE 60
+#define WW2_RATING_BLACKSTEEL 90
+/// Armor rated this high (steel mail) or higher clangs when shot.
+#define WW2_RATING_CLANG 50
+/// Armor is not even scratched when it blocks this many times the bullet's damage.
+#define WW2_OUTCLASSED_MULT 2
+
+// BULLET FLIGHT AND SUPPRESSION
+/// Deciseconds per tile, as in IS12-Warfare: 50 tiles per second.
+#define WW2_BULLET_SPEED 0.2
+/// Highest suppression level. It drops by one a second once the shooting stops.
+#define WW2_SUPPRESSION_MAX 5
+#define WW2_SUPPRESSION_PER_NEAR_MISS 1
+#define WW2_SUPPRESSION_PER_HIT 2
+/// How much further the victim's own shots can stray per level, in degrees to either side.
+#define WW2_SUPPRESSION_SPREAD 3
+
+// RINGING EARS
+/// Sound channel of the ringing. Must not be used in code/__DEFINES/sound.dm.
+#define CHANNEL_WW2_TINNITUS 1016
+/// Noise at which ears start to ring. A pistol shot adds 1, a rifle 1.5, a shotgun 2. See muzzle_blast in gun_effects.dm.
+#define WW2_TINNITUS_START 12
+/// Most noise ears can hold. One point wears off per second.
+#define WW2_TINNITUS_MAX 36
+/// How long the shooting must stop before noise wears off.
+#define WW2_TINNITUS_GRACE (4 SECONDS)
+/// Volume of the ringing at its worst, out of 100.
+#define WW2_TINNITUS_VOLUME 12
+/// People this close to a shooter take half the noise.
+#define WW2_TINNITUS_BYSTANDER_RANGE 2
+
+// BULLET LETHALITY
+// Each bullet's damage, piercing and armor_wear_mult are in modular_ww2/code/ammo/bullets.dm.
+/// Percent chance of a critical wound per point of damage that gets past armor. At 1, 45 damage is a 45% chance.
+#define WW2_CRITICAL_CHANCE_MULT 1
+/// Minimum chance that a critical wound is the worst one for that spot: torn heart, spilled guts or a pierced skull.
+/// Bullets with more damage than this left use their damage as the chance instead. Otherwise it is broken ribs, a lung and so on.
+#define WW2_WORST_WOUND_MIN_CHANCE 40
+/// Stamina lost per point of damage when armor stops the bullet dead.
+#define WW2_STOPPED_STAMINA_MULT 0.25
+/// Armor never stops a bullet completely: this share of its damage always comes through as a bruise, never as a wound.
+#define WW2_BLUNT_TRAUMA_SHARE 0.05
+#define WW2_BLUNT_TRAUMA_MIN 1
+/// Damage multiplier against simple animals and other mindless creatures.
+#define WW2_NPC_DAMAGE_MULT 1
+
+// MARKSMANSHIP, from 0 to 100: Firearms skill (0 to 6) and Perception added together. Used by modular_ww2/code/guns/marksmanship.dm.
+#define WW2_MARKSMANSHIP_PER_SKILL 14
+#define WW2_MARKSMANSHIP_PER_PERCEPTION 3
+/// Perception at or below this is worth nothing.
+#define WW2_MARKSMANSHIP_PER_FLOOR 5
+#define WW2_MARKSMANSHIP_MOUNTED_PENALTY 20
+
+// HOW FAR SHOTS STRAY, in degrees to either side. All of these add up. At 5 tiles a person is about 6 degrees to either side.
+/// An aimed shot at 0 marksmanship. Falls to zero at 100.
+#define WW2_MAX_SKILL_ERROR 30
+/// Firing without aiming at all. Falls to zero as the aim settles.
+#define WW2_MAX_UNAIMED_ERROR 25
+/// Sustained fire: each round adds this much, the first few degrees are free, and it stops climbing at the maximum.
+#define WW2_SUSTAINED_PER_ROUND 1
+#define WW2_SUSTAINED_FREE 3
+#define WW2_SUSTAINED_MAX 15
+/// Deciseconds after the last round before the aim recovers, and how much comes back per decisecond.
+#define WW2_SUSTAINED_GRACE 4
+#define WW2_SUSTAINED_RECOVERY 0.5
+
+// HITTING THE RIGHT BODY PART
+/// Percent chance at 0 marksmanship. 100 at full marksmanship.
+#define WW2_ZONE_CHANCE_MIN 10
+/// Lost per tile past 5, less so for better shots.
+#define WW2_ZONE_CHANCE_PER_TILE 4
+/// Eyes, skull, ears, nose and mouth are harder. A near miss hits the head instead.
+#define WW2_ZONE_FACE_MULT 0.6
+
+// Aim time in deciseconds = max(floor, base) * WW2_AIM_TIME_MULT * weapon multiplier * between slowest and fastest, by marksmanship.
+#define WW2_AIM_BASE 30
+#define WW2_AIM_TIME_MULT 0.2
+#define WW2_AIM_SLOWEST 2.5
+#define WW2_AIM_FASTEST 0.5
+
+#define WW2_SOUND_RIFLE list('modular_ww2/sound/la_fire.ogg', 'modular_ww2/sound/la_fire2.ogg', 'modular_ww2/sound/la_fire3.ogg', 'modular_ww2/sound/la_fire4.ogg')
+#define WW2_SOUND_PISTOL list('modular_ww2/sound/pistol1.ogg', 'modular_ww2/sound/pistol2.ogg', 'modular_ww2/sound/pistol3.ogg', 'modular_ww2/sound/pistol4.ogg', 'modular_ww2/sound/pistol5.ogg')
+#define WW2_SOUND_SHOTGUN list('modular_ww2/sound/shotgun1.ogg')
+#define WW2_SOUND_RATTLESNAKE list('modular_ww2/sound/newrifle1.ogg', 'modular_ww2/sound/newrifle2.ogg', 'modular_ww2/sound/newrifle3.ogg', 'modular_ww2/sound/rattlesnake_fire.ogg')
+#define WW2_SOUND_REVOLVER list('modular_ww2/sound/revolverfire1.ogg', 'modular_ww2/sound/webleyfire.ogg', 'modular_ww2/sound/garlandfire.ogg', 'modular_ww2/sound/revolverfire2.ogg', 'modular_ww2/sound/revolverfire3.ogg')
+#define WW2_SOUND_CARBINE list('modular_ww2/sound/mauser_fire.ogg', 'modular_ww2/sound/mauser_fire2.ogg')
+#define WW2_SOUND_LEWIS list('modular_ww2/sound/lewisfire.ogg', 'modular_ww2/sound/lewisfire2.ogg', 'modular_ww2/sound/lewisfire3.ogg')
+#define WW2_SOUND_DP47 list('modular_ww2/sound/dp47fire.ogg', 'modular_ww2/sound/dp47fire2.ogg', 'modular_ww2/sound/dp47fire3.ogg')
+#define WW2_SOUND_COLT list('modular_ww2/sound/colt_fire.ogg', 'modular_ww2/sound/colt_fire2.ogg', 'modular_ww2/sound/colt_fire3.ogg')
+#define WW2_SOUND_LEVER list('modular_ww2/sound/leveractionfire.ogg', 'modular_ww2/sound/leveractionfire2.ogg', 'modular_ww2/sound/leveractionfire3.ogg', 'modular_ww2/sound/leveractionfire4.ogg')
+#define WW2_SOUND_AUTOSHOTGUN list('modular_ww2/sound/autosgfire.ogg', 'modular_ww2/sound/autosg2fire.ogg')
+#define WW2_SOUND_DISTANT_LIGHT list('modular_ww2/sound/light_distant2.ogg', 'modular_ww2/sound/light_distant3.ogg')
+#define WW2_SOUND_DISTANT_MEDIUM list('modular_ww2/sound/distant_generic1.ogg', 'modular_ww2/sound/distant_generic2.ogg', 'modular_ww2/sound/distant_generic3.ogg', 'modular_ww2/sound/distant_generic4.ogg', 'modular_ww2/sound/distant_generic5.ogg')
+#define WW2_SOUND_DISTANT_HEAVY list('modular_ww2/sound/heavy_distant1.ogg', 'modular_ww2/sound/heavy_distant2.ogg', 'modular_ww2/sound/heavy_distant3.ogg')
+#define WW2_SOUND_SHELL_INSERT list('modular_ww2/sound/shell_insert1.ogg', 'modular_ww2/sound/shell_insert2.ogg')
+#define WW2_SOUND_REVOLVER_INSERT list('modular_ww2/sound/revolverload1.ogg', 'modular_ww2/sound/revolverload2.ogg', 'modular_ww2/sound/revolverload3.ogg')
+#define WW2_SOUND_CASING_FALL list('modular_ww2/sound/casingfall1.ogg', 'modular_ww2/sound/casingfall2.ogg', 'modular_ww2/sound/casingfall3.ogg')
+#define WW2_SOUND_SHELL_FALL list('modular_ww2/sound/shotgun_fall.ogg')
+// HOW FAR EXPLOSIONS CARRY, in tiles. Used by modular_ww2/code/explosion_sounds.dm.
+/// The blast itself is heard at least this far.
+#define WW2_EXPLOSION_NEAR_RANGE 18
+/// Beyond that, the distant rumble: of small blasts, and of grenades and everything bigger.
+#define WW2_EXPLOSION_FAR_RANGE_SMALL 40
+#define WW2_EXPLOSION_FAR_RANGE_BIG 70
+/// Lower keeps explosions loud for longer before they fade. 1 is an even fade.
+#define WW2_EXPLOSION_FALLOFF 0.7
+
+/// Explosions, by size. See modular_ww2/code/explosion_sounds.dm.
+#define WW2_SOUND_EXPLOSION_SMALL list('modular_ww2/sound/is12/explosion_Small1.ogg', 'modular_ww2/sound/is12/explosion_Small2.ogg', 'modular_ww2/sound/is12/explosion_Small3.ogg', 'modular_ww2/sound/is12/grenade_exp.ogg')
+#define WW2_SOUND_EXPLOSION_BIG list('modular_ww2/sound/explosives/arty1.ogg', 'modular_ww2/sound/explosives/arty2.ogg', 'modular_ww2/sound/explosives/arty3.ogg', 'modular_ww2/sound/explosives/arty4.ogg', 'modular_ww2/sound/explosives/arty5.ogg', 'modular_ww2/sound/explosives/arty6.ogg')
+#define WW2_SOUND_EXPLOSION_HUGE list('modular_ww2/sound/explosives/mortarexplo1.ogg', 'modular_ww2/sound/explosives/mortarexplo2.ogg', 'modular_ww2/sound/explosives/mortarexplo3.ogg')
+#define WW2_SOUND_EXPLOSION_FAR_BIG list('modular_ww2/sound/is12/explosionfarnew.ogg', 'modular_ww2/sound/is12/explosionfar.ogg')
+#define WW2_SOUND_EXPLOSION_FAR_SMALL list('modular_ww2/sound/is12/explosionsmallfarnew.ogg')
+/// Bullets striking steel or better on the head, and only there.
+#define WW2_SOUND_HELMET_HIT list('modular_ww2/sound/is12/helmhit1.ogg', 'modular_ww2/sound/is12/helmhit2.ogg', 'modular_ww2/sound/is12/helmhit3.ogg', 'modular_ww2/sound/is12/helmhit4.ogg', 'modular_ww2/sound/is12/helmhit5.ogg')
+/// Bullets striking steel or better anywhere else.
+#define WW2_SOUND_BODY_ARMOR_HIT list('modular_ww2/sound/is12/armorhit1.ogg', 'modular_ww2/sound/is12/armorhit2.ogg', 'modular_ww2/sound/is12/armorhit3.ogg', 'modular_ww2/sound/is12/armorhit4.ogg', 'sound/combat/hits/armor/plate_blunt (1).ogg', 'sound/combat/hits/armor/plate_blunt (2).ogg', 'sound/combat/hits/armor/plate_blunt (3).ogg')
+/// Bullets passing close to a player.
+#define WW2_SOUND_NEAR_MISS list('modular_ww2/sound/is12/miss1.ogg', 'modular_ww2/sound/is12/miss2.ogg', 'modular_ww2/sound/is12/miss3.ogg', 'modular_ww2/sound/is12/miss4.ogg')
+/// Bullets striking a body, or anything softer than steel.
+#define WW2_SOUND_FLESH_HIT list('modular_ww2/sound/is12/bullethit2.ogg', 'modular_ww2/sound/is12/bullethit3.ogg')

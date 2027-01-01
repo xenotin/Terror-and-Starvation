@@ -130,6 +130,9 @@
 
 	var/datum/weather_effect/weather_special_effect
 
+	/// Time until the next lightning volley
+	COOLDOWN_DECLARE(thunder)
+
 /datum/particle_weather/proc/severityMod()
 	return max(0.3, severity / maxSeverity)
 /*
@@ -138,6 +141,64 @@
 */
 /datum/particle_weather/proc/tick()
 	return
+
+/// Bolts in a volley with nobody on. Each living player adds one more, up to the storm's maximum
+#define LIGHTNING_BASE_STRIKES 2
+/// The bolts of one volley land at random moments within this long
+#define LIGHTNING_VOLLEY_SPREAD (4 SECONDS)
+
+/**
+ * Lightning for storms. Call it from tick(), it keeps its own cooldown.
+ *
+ * Fewer bolts fall when few players are on, and they land over a few seconds instead of all at once.
+ * Each volley risks a direct hit on a player at most once, and on no more players than it has bolts.
+ */
+/datum/particle_weather/proc/lightning_volley(max_strikes)
+	if(!COOLDOWN_FINISHED(src, thunder))
+		return
+
+	var/list/viable_players = list()
+	for(var/client/client as anything in GLOB.clients)
+		if(isliving(client?.mob))
+			viable_players += client.mob
+	if(!length(viable_players))
+		return
+
+	COOLDOWN_START(src, thunder, rand(5, 40) * 1 SECONDS)
+
+	var/strikes = min(max_strikes, LIGHTNING_BASE_STRIKES + length(viable_players))
+	var/list/at_risk = viable_players.Copy()
+	for(var/i in 1 to strikes)
+		addtimer(CALLBACK(src, PROC_REF(lightning_strike_near), pick(viable_players)), rand(1, LIGHTNING_VOLLEY_SPREAD))
+		if(length(at_risk))
+			addtimer(CALLBACK(src, PROC_REF(lightning_strike_player), pick_n_take(at_risk)), rand(1, LIGHTNING_VOLLEY_SPREAD))
+
+/// A harmless bolt on a random open-air turf near the target
+/datum/particle_weather/proc/lightning_strike_near(mob/living/target)
+	if(!running || QDELETED(target))
+		return
+	var/list/turfs = list()
+	for(var/turf/open/nearby in range(7, get_turf(target)))
+		if(!nearby.outdoor_effect || nearby.outdoor_effect.weatherproof)
+			continue
+		turfs += nearby
+	if(length(turfs))
+		new /obj/effect/temp_visual/lightning/storm(pick(turfs))
+
+/// Hits the target directly if they're outdoors and unlucky
+/datum/particle_weather/proc/lightning_strike_player(mob/living/target)
+	if(!running || QDELETED(target))
+		return
+	if(!istype(get_area(target), /area/rogue/outdoors) || !target.badluck(4))
+		return
+	target.Immobilize(0.5 SECONDS)
+	target.apply_status_effect(/datum/status_effect/debuff/clickcd, 6 SECONDS)
+	target.electrocute_act(1, src, 1, SHOCK_NOSTUN)
+	target.apply_status_effect(/datum/status_effect/buff/lightningstruck, 6 SECONDS)
+	new /obj/effect/temp_visual/lightning/storm(get_turf(target))
+
+#undef LIGHTNING_BASE_STRIKES
+#undef LIGHTNING_VOLLEY_SPREAD
 
 /datum/particle_weather/Destroy()
 

@@ -14,6 +14,12 @@
 	var/list/current_cats = list()
 	/// ckey -> world.time before which that player's refused purchases are logged but not alerted to admins
 	var/list/refusal_alert_cooldowns = list()
+	/// Categories whose name on the menu differs from the group their packs are in. See modular_ww2/code/hoard.dm
+	var/static/list/category_names = list(
+		"BanditFirearms" = "Firearms",
+		"BanditAmmunition" = "Ammunition",
+		"BanditExplosives" = "Explosives",
+	)
 
 
 /obj/structure/roguemachine/Hoardmaster/Initialize(mapload)
@@ -89,9 +95,9 @@
 		current_cats[usr.ckey] = href_list["changecat"]
 	return attack_hand(usr)
 
-/// The Hoardmaster categories user may browse and buy from: the shared three, plus their own bandit class's
+/// The Hoardmaster categories user may browse and buy from: the shared ones, plus their own bandit class's
 /obj/structure/roguemachine/Hoardmaster/proc/unlocked_categories(mob/user)
-	. = list("Supplies", "Medicaments", "Clothing")
+	. = list("Supplies", "Medicaments", "Clothing", "BanditFirearms", "BanditAmmunition", "BanditExplosives")
 	switch(user.advjob)
 		if("Brigand")
 			. += "Brigand"
@@ -109,6 +115,7 @@
 			. += "Iconoclast"
 		if("Pioneer")
 			. += "Pioneer"
+			. -= "BanditExplosives" // they get the same ones cheaper in their own tab
 
 /obj/structure/roguemachine/Hoardmaster/attack_hand(mob/living/user)
 	if(!HAS_TRAIT(user, TRAIT_COMMIE))
@@ -137,10 +144,10 @@
 	if(current_cat == "1")
 		contents += "<center>"
 		for(var/X in unlocked_cats)
-			contents += "<a href='?src=[REF(src)];changecat=[X]'>[X]</a><BR>"
+			contents += "<a href='?src=[REF(src)];changecat=[X]'>[category_names[X] || X]</a><BR>"
 		contents += "</center>"
 	else
-		contents += "<center>[current_cat]<BR></center>"
+		contents += "<center>[category_names[current_cat] || current_cat]<BR></center>"
 		contents += "<center><a href='?src=[REF(src)];changecat=1'>\[RETURN\]</a><BR><BR></center>"
 		var/list/pax = list()
 		for(var/pack in SSmerchant.supply_packs)

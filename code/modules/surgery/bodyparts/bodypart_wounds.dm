@@ -170,6 +170,7 @@
 	if(!bclass || !dam || !owner || (owner.status_flags & GODMODE))
 		return null
 	var/do_crit = TRUE
+	var/deep_wound = FALSE
 	var/acheck_dflag
 	switch(bclass)
 		if(BCLASS_BLUNT, BCLASS_SMASH, BCLASS_TWIST, BCLASS_PUNCH)
@@ -182,11 +183,14 @@
 	if(!armor)
 		armor = owner.run_armor_check(zone_precise, acheck_dflag, damage = 0)
 	if((owner.mind || HAS_TRAIT(owner, TRAIT_CRIT_THRESHOLD)) && (get_damage() <= (max_damage * CRIT_DISMEMBER_DAMAGE_THRESHOLD))) //No crits unless the limb is at 90%+ damage.
-		do_crit = FALSE
-	if(do_crit && acheck_dflag && ishuman(owner) && bclass != BCLASS_PICK) // Armor with integrity prevents crits; burn/pierce/etc. have no armor flag mapped - possibly needs a more thorough fix, TODO on a balance pass
+		// Or unless a player's weapon bites deep, which is as likely as the damage it did. The same rule as for bullets, so that melee can stand up to firearms.
+		deep_wound = isitem(weapon) && user?.mind && dam >= MELEE_DEEP_WOUND_MIN_DAMAGE && prob(dam * MELEE_DEEP_WOUND_MULT)
+		do_crit = deep_wound
+	if(do_crit && acheck_dflag && ishuman(owner) && bclass != BCLASS_PICK && !deep_wound) // Armor with integrity prevents crits; burn/pierce/etc. have no armor flag mapped - possibly needs a more thorough fix, TODO on a balance pass
 		var/mob/living/carbon/human/H = owner
 		var/obj/item/clothing/worn_armor = H.get_best_worn_armor(zone_precise, acheck_dflag)
-		if(worn_armor)
+		// A held or thrown weapon that got its edge or point through light armor can still crit
+		if(worn_armor && !(isitem(weapon) && (acheck_dflag in ARMOR_DBLOCK_TYPES) && worn_armor.armor.getRating(acheck_dflag) <= DBLOCK_MEDIUM))
 			do_crit = FALSE
 	if(user)
 		if(user.goodluck(2))
@@ -200,7 +204,8 @@
 	if(do_crit && ishuman(owner))
 		var/datum/component/silverbless/psyblessed = weapon?.GetComponent(/datum/component/silverbless)
 		var/sundering = HAS_TRAIT(owner, TRAIT_SILVER_WEAK) && istype(weapon) && weapon?.is_silver && psyblessed?.is_blessed
-		var/crit_attempt = try_crit(sundering ? BCLASS_SUNDER : bclass, dam, user, zone_precise, silent, crit_message)
+		// The deep wound was already rolled for, so make sure it picks one. Sundering keeps its own odds
+		var/crit_attempt = try_crit((sundering && !deep_wound) ? BCLASS_SUNDER : bclass, deep_wound ? 300 : dam, user, zone_precise, silent, crit_message)
 		if(crit_attempt)
 			return crit_attempt
 

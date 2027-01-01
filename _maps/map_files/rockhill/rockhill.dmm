@@ -1,4 +1,8 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aaa" = (
+/obj/structure/mannequin/male/sacrificial/watch/breaker,
+/turf/open/floor/rogue/concrete,
+/area/rogue/indoors/town/garrison)
 "aab" = (
 /obj/item/restraints/legcuffs/beartrap/armed,
 /turf/open/floor/rogue/dirt/road,
@@ -24,10 +28,41 @@
 /obj/structure/chair/stool/rogue,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cavewet)
+"aai" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/item/gun/ballistic/modern/action/rifle/perserdun{
+	pixel_y = 6
+	},
+/obj/item/ammo_box/modern/handful/rifle{
+	pixel_x = -9;
+	pixel_y = -8
+	},
+/obj/item/ammo_box/modern/handful/rifle{
+	pixel_x = 0;
+	pixel_y = -8
+	},
+/obj/item/ammo_box/modern/handful/rifle{
+	pixel_x = 9;
+	pixel_y = -8
+	},
+/turf/open/floor/rogue/tile/bath{
+	icon_state = "bathtileratwood"
+	},
+/area/rogue/under/town/basement/keep)
 "aaj" = (
 /obj/machinery/light/rogue/firebowl/stump,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cavewet)
+"aak" = (
+/obj/structure/roguemachine/ww2_requisition,
+/turf/open/floor/rogue/tile/bath{
+	icon_state = "bathtileratwood"
+	},
+/area/rogue/under/town/basement/keep)
+"aal" = (
+/obj/structure/mannequin/male/sacrificial/watch/gatekeeper,
+/turf/open/floor/rogue/concrete,
+/area/rogue/indoors/town/garrison)
 "aam" = (
 /obj/structure/roguemachine/escrow/tailor,
 /turf/closed/wall/mineral/rogue/craftstone,
@@ -41,6 +76,10 @@
 	icon_state = "wooden_floor2"
 	},
 /area/rogue/indoors/town/shop)
+"aao" = (
+/obj/structure/mannequin/male/sacrificial/watch/bulwark,
+/turf/open/floor/rogue/concrete,
+/area/rogue/indoors/town/garrison)
 "aap" = (
 /obj/machinery/light/rogue/candle/green{
 	pixel_y = -32
@@ -64,6 +103,18 @@
 	},
 /turf/open/floor/rogue/tile/masonic,
 /area/rogue/indoors/town/manor/rockhill)
+"aat" = (
+/obj/structure/mannequin/male/sacrificial/warden/breacher,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/indoors/town/cell/warden)
+"aau" = (
+/obj/structure/mannequin/male/sacrificial/warden/skirmisher,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/indoors/town/cell/warden)
+"aav" = (
+/obj/structure/mannequin/male/sacrificial/warden/palisade,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/indoors/town/cell/warden)
 "aaw" = (
 /obj/effect/decal/shadow_floor{
 	pixel_y = 0
@@ -76,10 +127,18 @@
 /obj/effect/decal/cleanable/debris/woody,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/dwarfin/rockhill)
+"aax" = (
+/obj/structure/mannequin/male/sacrificial/temple,
+/turf/open/floor/rogue/concrete,
+/area/rogue/indoors/town/church)
 "aay" = (
 /obj/machinery/light/rogue/firebowl/standing/blue,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/cave/goblinfort)
+"aaz" = (
+/obj/structure/mannequin/male/sacrificial/inquisition,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/indoors/inq/basement)
 "aaG" = (
 /obj/structure/bed/rogue/inn,
 /obj/item/bedsheet/rogue/pelt,
@@ -376,6 +435,22 @@
 /obj/structure/rack/rogue/shelf/biggest,
 /obj/item/clothing/suit/roguetown/armor/plate/half,
 /obj/item/clothing/suit/roguetown/armor/plate/half,
+/obj/item/clothing/mask/rogue/gasmask/commandant{
+	pixel_x = -9;
+	pixel_y = -5
+	},
+/obj/item/clothing/mask/rogue/gasmask/grand{
+	pixel_x = 0;
+	pixel_y = -5
+	},
+/obj/item/clothing/mask/rogue/gasmask/tubed/envoy{
+	pixel_x = 9;
+	pixel_y = -5
+	},
+/obj/item/clothing/mask/rogue/gasmask/tubed/half{
+	pixel_x = 0;
+	pixel_y = 7
+	},
 /turf/open/floor/rogue/tile/bath{
 	icon_state = "bathtileratwood"
 	},
@@ -7707,10 +7782,8 @@
 /area/rogue/indoors/town/dwarfin/rockhill)
 "bxp" = (
 /obj/structure/rack/rogue/shelf/biggest,
-/obj/item/clothing/suit/roguetown/armor/plate/iron,
-/obj/item/clothing/suit/roguetown/armor/plate/half/iron,
-/obj/item/clothing/suit/roguetown/armor/plate/half/iron,
-/obj/item/clothing/suit/roguetown/armor/plate/half/iron,
+/obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/watch/bulwark,
+/obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/watch/bulwark,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/town/basement/keep)
 "bxt" = (
@@ -16465,11 +16538,12 @@
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/indoors/town/magician/rockhill)
 "daI" = (
-/obj/item/clothing/suit/roguetown/armor/gambeson,
-/obj/item/clothing/suit/roguetown/armor/gambeson,
-/obj/item/clothing/suit/roguetown/armor/gambeson,
-/obj/item/clothing/suit/roguetown/armor/gambeson,
-/obj/item/clothing/suit/roguetown/armor/gambeson,
+/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/toiler,
+/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/toiler,
+/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/toiler,
+/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/toiler,
+/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/toiler,
+/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/toiler,
 /obj/structure/rack/rogue/shelf/biggest,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/town/basement/keep)
@@ -44462,10 +44536,8 @@
 /area/rogue/outdoors/town/roofs)
 "iqM" = (
 /obj/structure/rack/rogue/shelf/biggest,
-/obj/item/clothing/suit/roguetown/armor/chainmail/iron,
-/obj/item/clothing/suit/roguetown/armor/chainmail/iron,
-/obj/item/clothing/suit/roguetown/armor/chainmail/iron,
-/obj/item/clothing/suit/roguetown/armor/chainmail/iron,
+/obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/watch/gatekeeper,
+/obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/watch/gatekeeper,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/town/basement/keep)
 "iqQ" = (
@@ -48701,10 +48773,8 @@
 /obj/item/clothing/neck/roguetown/gorget/steel{
 	pixel_y = 32
 	},
-/obj/item/clothing/neck/roguetown/chaincoif/chainmantle,
-/obj/item/clothing/neck/roguetown/chaincoif/chainmantle,
-/obj/item/clothing/neck/roguetown/chaincoif,
-/obj/item/clothing/neck/roguetown/chaincoif,
+/obj/item/clothing/head/roguetown/helmet/heavy/sacrificial/watch/bulwark,
+/obj/item/clothing/head/roguetown/helmet/heavy/sacrificial/watch/bulwark,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/town/basement/keep)
 "jil" = (
@@ -51503,8 +51573,8 @@
 "jKe" = (
 /obj/structure/rack/rogue/shelf/biggest,
 /obj/structure/rack/rogue/shelf,
-/obj/item/clothing/head/roguetown/helmet/sallet,
-/obj/item/clothing/head/roguetown/helmet/sallet,
+/obj/item/clothing/head/roguetown/helmet/heavy/sacrificial/watch/gatekeeper,
+/obj/item/clothing/head/roguetown/helmet/heavy/sacrificial/watch/gatekeeper,
 /obj/item/clothing/head/roguetown/helmet/skullcap{
 	pixel_y = 32
 	},
@@ -51863,8 +51933,8 @@
 /obj/item/clothing/head/roguetown/helmet{
 	pixel_y = 32
 	},
-/obj/item/clothing/head/roguetown/helmet/kettle,
-/obj/item/clothing/head/roguetown/helmet/kettle,
+/obj/item/clothing/head/roguetown/helmet/heavy/sacrificial/watch/breaker,
+/obj/item/clothing/head/roguetown/helmet/heavy/sacrificial/watch/breaker,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/town/basement/keep)
 "jNO" = (
@@ -69585,10 +69655,12 @@
 /area/rogue/under/town/sewer)
 "nev" = (
 /obj/structure/rack/rogue/shelf/biggest,
-/obj/item/clothing/under/roguetown/chainlegs/iron/kilt,
-/obj/item/clothing/under/roguetown/chainlegs/iron/kilt,
-/obj/item/clothing/under/roguetown/chainlegs/iron,
-/obj/item/clothing/under/roguetown/chainlegs/iron,
+/obj/item/clothing/shoes/roguetown/boots/armor/sacrificial/blue,
+/obj/item/clothing/shoes/roguetown/boots/armor/sacrificial/blue,
+/obj/item/clothing/shoes/roguetown/boots/armor/sacrificial/blue,
+/obj/item/clothing/shoes/roguetown/boots/armor/sacrificial/blue,
+/obj/item/clothing/shoes/roguetown/boots/armor/sacrificial/blue,
+/obj/item/clothing/shoes/roguetown/boots/armor/sacrificial/blue,
 /obj/structure/rack/rogue/shelf,
 /obj/item/clothing/under/roguetown/splintlegs/iron{
 	pixel_y = 32
@@ -76031,8 +76103,48 @@
 	pixel_x = -5;
 	pixel_y = 32
 	},
-/obj/item/clothing/wrists/roguetown/bracers/leather,
-/obj/item/clothing/wrists/roguetown/bracers/leather,
+/obj/item/clothing/wrists/roguetown/bracers/leather/heavy/toiler{
+	pixel_x = -8
+	},
+/obj/item/clothing/wrists/roguetown/bracers/leather/heavy/toiler{
+	pixel_x = -8
+	},
+/obj/item/clothing/wrists/roguetown/bracers/leather/heavy/toiler{
+	pixel_x = -8
+	},
+/obj/item/clothing/wrists/roguetown/bracers/leather/heavy/toiler{
+	pixel_x = -8
+	},
+/obj/item/clothing/wrists/roguetown/bracers/leather/heavy/toiler{
+	pixel_x = -8
+	},
+/obj/item/clothing/wrists/roguetown/bracers/leather/heavy/toiler{
+	pixel_x = -8
+	},
+/obj/item/clothing/mask/rogue/gasmask/hooded{
+	pixel_x = 8;
+	pixel_y = 0
+	},
+/obj/item/clothing/mask/rogue/gasmask/hooded{
+	pixel_x = 8;
+	pixel_y = 0
+	},
+/obj/item/clothing/mask/rogue/gasmask/hooded{
+	pixel_x = 8;
+	pixel_y = 0
+	},
+/obj/item/clothing/mask/rogue/gasmask/hooded{
+	pixel_x = 8;
+	pixel_y = 0
+	},
+/obj/item/clothing/mask/rogue/gasmask/hooded{
+	pixel_x = 8;
+	pixel_y = 0
+	},
+/obj/item/clothing/mask/rogue/gasmask/hooded{
+	pixel_x = 8;
+	pixel_y = 0
+	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/town/basement/keep)
 "oqS" = (
@@ -80305,11 +80417,7 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/outdoors/rtfield/rockhill/above)
 "pgQ" = (
-/obj/structure/mannequin/male,
-/obj/item/clothing/head/roguetown/helmet/heavy/knight,
-/obj/item/clothing/suit/roguetown/armor/plate/full/iron,
-/obj/item/clothing/under/roguetown/chainlegs,
-/obj/item/clothing/shoes/roguetown/boots/armor/iron,
+/obj/effect/landmark/ww2_airdrop,
 /turf/open/floor/rogue/tile/bath{
 	icon_state = "bathtileratwood"
 	},
@@ -112913,8 +113021,12 @@
 /obj/item/clothing/gloves/roguetown/angle{
 	pixel_y = 32
 	},
-/obj/item/clothing/wrists/roguetown/splintarms,
-/obj/item/clothing/wrists/roguetown/splintarms,
+/obj/item/clothing/gloves/roguetown/plate/sacrificial/blue,
+/obj/item/clothing/gloves/roguetown/plate/sacrificial/blue,
+/obj/item/clothing/gloves/roguetown/plate/sacrificial/blue,
+/obj/item/clothing/gloves/roguetown/plate/sacrificial/blue,
+/obj/item/clothing/gloves/roguetown/plate/sacrificial/blue,
+/obj/item/clothing/gloves/roguetown/plate/sacrificial/blue,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/town/basement/keep)
 "vzv" = (
@@ -120900,9 +121012,8 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/town/grove)
 "wYS" = (
-/obj/item/clothing/suit/roguetown/armor/leather/cuirass,
-/obj/item/clothing/suit/roguetown/armor/leather/cuirass,
-/obj/item/clothing/suit/roguetown/armor/leather/cuirass,
+/obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/watch/breaker,
+/obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/watch/breaker,
 /obj/structure/rack/rogue/shelf/biggest,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/town/basement/keep)
@@ -187653,7 +187764,7 @@ whb
 whb
 naY
 kEG
-eia
+aat
 dPX
 fqF
 fSn
@@ -188085,7 +188196,7 @@ whb
 whb
 shj
 qDI
-eia
+aau
 tXv
 lkr
 vjO
@@ -188517,7 +188628,7 @@ whb
 whb
 shj
 pPP
-eia
+aav
 eia
 eyr
 eyr
@@ -311877,11 +311988,11 @@ euP
 uza
 rXr
 sYi
-vse
-vse
-vse
-vse
-vse
+aai
+aai
+aai
+aai
+aai
 vse
 eyf
 rGF
@@ -313174,7 +313285,7 @@ euP
 tmw
 iXr
 vse
-vse
+aak
 lvI
 uza
 eBH
@@ -395762,7 +395873,7 @@ vRu
 vRu
 tjs
 rnk
-dlq
+aaz
 dlq
 dlq
 lgN
@@ -396194,7 +396305,7 @@ vRu
 vRu
 fyd
 mDr
-dlq
+aaz
 dbx
 dlq
 lgN
@@ -396626,7 +396737,7 @@ vRu
 vRu
 fyd
 vBc
-dlq
+aaz
 kfX
 dlq
 lgN
@@ -541318,7 +541429,7 @@ fZJ
 fZJ
 htc
 tze
-hNW
+aaa
 hNW
 hNW
 hVK
@@ -541750,7 +541861,7 @@ fZJ
 fZJ
 htc
 gIR
-hNW
+aal
 ttf
 hNW
 uRG
@@ -542182,7 +542293,7 @@ fZJ
 fZJ
 htc
 got
-hNW
+aao
 qHN
 hNW
 coG
@@ -657984,9 +658095,9 @@ iMA
 hbE
 rJd
 cGZ
-tBL
+aax
 eCn
-tBL
+aax
 bNu
 lmg
 xal
@@ -658848,7 +658959,7 @@ teW
 vxm
 rNf
 vMC
-tBL
+aax
 eCn
 pap
 mFD

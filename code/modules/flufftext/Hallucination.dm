@@ -634,7 +634,7 @@ GLOBAL_LIST_INIT(hallucination_list, list(
 			else
 				target.playsound_local(source, 'sound/magic/lightning.ogg', 80, 1)
 		if("far explosion")
-			target.playsound_local(source, 'sound/misc/explode/explosionclose (2).ogg', 60, 1)
+			target.playsound_local(source, pick(WW2_SOUND_EXPLOSION_BIG), 60, 1)
 		if("glass")
 			target.playsound_local(source, pick('sound/combat/hits/onglass/glassbreak (1).ogg','sound/combat/hits/onglass/glassbreak (2).ogg'), 50, 1)
 		if("alarm")

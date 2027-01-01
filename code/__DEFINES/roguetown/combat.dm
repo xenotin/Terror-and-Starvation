@@ -34,6 +34,15 @@ Medical defines
 Misc. Category. Spin it out if needed
 */
 #define CRIT_DISMEMBER_DAMAGE_THRESHOLD 0.9 // 90% damage threshold for dismemberment / crit
+#define MELEE_LIMB_DISMEMBER_THRESHOLD 0.5 // Melee cuts and chops can sever arms and legs past this much damage. The chest keeps the threshold above
+#define MELEE_DECAPITATION_THRESHOLD 0.75 // Same, for taking a head off at the neck
+#define MELEE_ARMOR_WEAR_MULT 1.3 // How much faster held and thrown weapons wear armor down. Projectiles are not affected
+#define MELEE_FORCE_BONUS 15 // Added to the force of every melee weapon. Not to shields, or anything with less than 10 force such as training weapons and folded knives
+// Share of a held or thrown weapon's damage that is felt through armor it can't pierce
+#define MELEE_BLOCKED_PASSTHROUGH 0.3 // Blades and points. Halved if the armor is two tiers too strong, none past that. Halved again by plate, which stops swords outright
+#define MELEE_DEEP_WOUND_MULT 1 // Percent chance, per point of damage that gets past armor, of a player's melee hit causing a critical wound outright. Bullets use WW2_CRITICAL_CHANCE_MULT. 0 turns it off
+#define MELEE_DEEP_WOUND_MIN_DAMAGE 10 // Hits weaker than this can't, so sparring weapons stay safe
+#define MELEE_BLUNT_PASSTHROUGH 0.6 // Maces and the like. Padding softens this, metal alone does little
 
 /*
 	Critical Resistance Defines

@@ -1,0 +1,49 @@
+# modular_ww2
+
+Modern firearms ported to Ratwood from [Temperance13](https://github.com/zeratino/TEMPERANCE13) at commit 90afddb.
+Code is AGPL-3.0; Temperance's licence text and copyright notice are kept in LICENSE-TEMPERANCE13.
+
+## Layout
+- `code/__DEFINES/ww2_firearms.dm`: balance numbers and sound sets. Start here when tuning.
+- `code/guns`: `_base.dm` holds behaviour, the other files are the weapons.
+- `code/ammo`: bullets, casings, loose ammunition and internal magazines.
+- `code/explosives.dm`: hand grenades, fragments, gas, and lit charges.
+- `code/explosion_sounds.dm`: every explosion in the game sounds like its size, near and far. Fire magic keeps its own sounds.
+- `code/casket`: the Ordinator Casket and the EXHUMATION suit. Spawn `/obj/item/storage/backpack/rogue/ordinator_casket`.
+- `code/changeling`: tgstation's changeling, playable as a Wretch class. Its Cellular Emporium window is `tgui/packages/tgui/interfaces/CellularEmporium.tsx`.
+- `code/hoard.dm`: what bandits buy from the Hoardmaster: every firearm, its ammunition at the merchant's prices, and explosives.
+- `code/merchant_*.dm`: GOLDFACE stock, in the "Firearms" and "Ammunition" categories. Prices go up by tier: revolvers, pistols, rifles and shotguns, submachine guns, light machine guns. Each rolls up to 10% either way every round.
+- `code/robots.dm`: machines with guns. An ambush is 10% likely to be one to three of them instead of the usual locals (`GLOB.robot_ambush_pct` in `code/modules/mob/living/ambush.dm`).
+- `code/blockhouse.dm`: the PILLBOX, a boss that is 1% of all ambushes (`GLOB.pillbox_ambush_pct`, same file). Its shell, horn and loot are tuned at the top of the file.
+- `code/tax_stamp.dm`: the GOLDFACE sells guns and ammunition with a Crown serial number for 35% more; the BRASSFACE sells them without one for 10% more.
+- `code/role_arms.dm`: each role's firearms skill, and the gun and ammunition it starts with. Edit the lists there, not the job files.
+- `code/ammo/ammo_pouch.dm`: `/obj/item/storage/belt/rogue/pouch/ammo`, which holds only ammunition, the green ammo boxes, and the craftable ammo belts and rigs (`/obj/item/storage/belt/rogue/leather/ammo`). What fills each box is in `code/merchant_ammunition.dm`.
+- `code/requisition.dm`: the Royal Armory's requisition machine. Everything it sends, and the cooldown after each order, is listed at the top.
+- `code/testing.dm`: `/obj/structure/closet/crate/chest/ww2_test`, one of everything.
+
+## Differences from Temperance
+- Guns descend from `/obj/item/gun/ballistic/modern`, so bows, crossbows and runelocks are untouched.
+- Armor has a `ballistic_rating` from 0 to 100, listed per piece in `code/armor/ratings.dm`: leather and padding up to 28, iron 35-40, steel, silver and gold 50-60, blacksteel and the antagonist sets 90. The rule is Temperance's: a bullet loses the rating minus its own `piercing`.
+- `code/armor/gasmasks.dm`: Temperance's gas masks. They keep out every smoke and gas. One comes with each sacrificial armor stand, and the keep's armories have the rest.
+- `code/armor/sacrificial.dm`: sacrificial armor for the wardens, city guard, temple and inquisition (ballistic rating 89, iron's melee protection except against thrusts, medium armor), anvil recipes for the cuirasses and helmets (two steel and one cured leather), the stands that hold a full set (`/obj/structure/mannequin/male/sacrificial/...`), and the craftable toiler's gambeson, bracers, gloves and boots. Three sets stand in each of their armories on Rockhill, and the keep armory has six city guard sets on its racks. Other maps have none until you place stands.
+- One Firearms skill replaces Rifles, Pistols, Revolvers and Shotguns.
+- `TRAIT_FUSILIER` works the action faster, in place of the unused `TRAIT_FIREARMS_EXPERT`.
+- Rattlesnake handfuls had the wrong caliber (a557) and could not be refilled. Now a577.
+- Distant gunfire no longer gets permanently louder with every shot.
+- Firearms skill and Perception together decide how straight somebody shoots, which body part they hit and how fast they aim (`code/guns/marksmanship.dm`). This also covers the arquebus, handgonne and runelocks.
+- Machine guns and submachine guns fire for as long as the button is held, and long bursts climb off target (`code/guns/automatic_fire.dm`). Temperance fired fixed bursts.
+- Long guns parry at 3 and pistols at 1. Temperance's 10 made them better at parrying than any sword.
+- A player's melee hit can cause a critical wound outright, by the same rule as a bullet (`MELEE_DEEP_WOUND_MULT` in `code/__DEFINES/roguetown/combat.dm`).
+- Magazine-fed guns have magazines that come out. Temperance only topped them up.
+- Bullet damage is higher than Temperance's. Even a stopped bullet does 5% of its damage as a bruise. Damage that gets past armor is also the percent chance of a critical wound, with no need to wear the body part down first. A torn heart kills in about a minute unless it is sewn or cauterized. Only rounds bigger than .45 ACP kill outright, by bursting the skull of a prone, dying or dead victim from an adjacent tile. Steel and better plays a helmet clang on the head and a plate hit elsewhere (`sound/is12`, see `CREDITS.md`); everything else makes a flesh hit. Shields block bullets by `ballistic_rating` in `code/armor/shields.dm`, not by coverage. Artery and fracture bleed rates in `code/datums/wounds` are Temperance's, which affects melee too. Limb health is 100.
+- Bullets fly at 50 tiles per second and suppress players they hit or pass within a tile of (`code/ammo/suppression.dm`). Speed and suppression are adapted from IS12-Warfare (https://github.com/Project-IS12/IS12-Warfare), AGPL-3.0.
+- Guns wear as they fire, and worn guns jam (`code/guns/jamming.dm`, adapted from IS12-Warfare). Rack the gun to clear it; use a cloth on it to clean it. Revolvers and break-action guns never jam.
+- Each shot lights up its surroundings and leaves smoke, sized by `muzzle_blast` in `code/guns/gun_effects.dm`. Sustained fire leaves a quiet ringing in the ears of the shooter and anyone within two tiles. It never muffles hearing or damages the ears.
+- Grenade fragments do 45 damage with 10 piercing and lose 3 per tile, against Temperance's 70. One person takes at most 12 at point-blank. Gas does 10 toxin and 5 burn per breath, half of Temperance's toxin, because there are no gas masks here; holding your breath stops the toxin. Smoke only blocks vision, where Temperance's also made people drop what they held. Fuses last as long as the descriptions say. The stick grenade in `modular/timesoldier` now uses these fragments, so armor works against it.
+- Some slung and held sprites are borrowed from similar guns, because Temperance has none for them.
+- Machines keep Temperance's health, speed and loot, but fire this module's bullets, so they hit about twice as hard. They aim at the chest, and half of their shots stray, mostly to the limbs. The BEAST never ambushes. The BEHOLDER is not included. `icons/robots` also holds walkers that nothing uses yet.
+
+- Changelings: powers that only make sense in space are gone (Technophagic Shriek, Digital Camouflage, Void Adaption, Defibrillator Grasp, brain-in-a-machine speech). Absorbing needs an aggressive grab on the neck. Lesser Form is a small rous, because there are no monkeys. An egg hatches into the likeness of its host. Reviving also regrows the head, because nobody lives without one here. Absorbed players talk to the hivemind from their body instead of a floating eye. Disguises never copy a player's OOC notes, explicit text or galleries.
+
+## Not ported
+Flare gun and 40mm launcher grenades, flamethrower, mounted machine guns, mines, and the arcing fire mode on the Eternal.

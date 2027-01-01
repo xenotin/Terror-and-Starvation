@@ -273,8 +273,6 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 		limbs_id = name
 	if(!clothes_id)
 		clothes_id = id
-	if(customizers)
-		customizers += /datum/customizer/organ/belly
 	..()
 
 /datum/species/proc/after_creation(mob/living/carbon/human/H)
@@ -2057,7 +2055,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	var/datum/component/martyrweapon/martyr = I.GetComponent(/datum/component/martyrweapon)
 	if(martyr?.is_active)
 		dismember_damtype = BRUTE
-	if(affecting.brute_dam && prob(probability) && affecting.dismember(dismember_damtype, user.used_intent?.blade_class, user, selzone, vorpal = I.vorpal))
+	if(affecting.brute_dam && prob(probability) && affecting.dismember(dismember_damtype, user.used_intent?.blade_class, user, selzone, vorpal = I.vorpal, pierced_armor = TRUE))
 		if(affecting.is_organic_limb())
 			bloody = 1
 			I.add_mob_blood(H)

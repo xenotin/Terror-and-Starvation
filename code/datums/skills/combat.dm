@@ -133,8 +133,8 @@
 
 /datum/skill/combat/firearms
 	name = "Firearms"
-	desc = "Alongside perception, increases the speed you ready a firearm and have it prepared to shoot. Does not influence damage or chance to hit. \
-	Additionally, it reduces the chances for failure of the weapon."
+	desc = "Alongside perception, decides how straight you shoot with any firearm, whether you hit the body part you aimed at, and how quickly you take aim. Does not influence damage. \
+	Additionally, it reduces the chances for failure of smokepowder weapons, and lets you clean a gun properly."
 	dreams = list(
 	"...he tells you to stand straight, the stock to your shoulder. When it kicks, by the Ten, it hurts like hell. But the target? Well, the target is no more...",
 	"...measuring the powder isn't an exact science, the grizzled mercenary explains. It's by eye and ear, once you've the understanding. His nub of an arm argues otherwise..."

@@ -84,7 +84,21 @@ SUBSYSTEM_DEF(mapping)
 
 /datum/controller/subsystem/mapping/PreInit()
 	HACK_LoadMapConfig()
-	// After assigning a config datum to var/config, we check which map ajudstment fits the current config
+	find_map_adjustment()
+	return ..()
+
+/// Called as soon as config/maps.txt is read. With no saved map vote, PreInit() could only fall back on Roguetest,
+/// so switch to the configured default map before anything reads its roles, regions or name.
+/datum/controller/subsystem/mapping/proc/use_default_map()
+	var/datum/map_config/default_map = global.config.defaultmap
+	if(!current_map?.defaulted || !default_map || default_map.defaulted)
+		return
+	current_map = default_map
+	find_map_adjustment()
+
+/// After assigning a config datum to current_map, we check which map adjustment fits it
+/datum/controller/subsystem/mapping/proc/find_map_adjustment()
+	map_adjustment = null
 	if(islist(current_map.map_file) && length(current_map.map_file))
 		current_map.map_file = current_map.map_file[1]
 	for(var/datum/map_adjustment/each_adjust as anything in subtypesof(/datum/map_adjustment))
@@ -93,7 +107,6 @@ SUBSYSTEM_DEF(mapping)
 		map_adjustment = new each_adjust() // map_adjustment has multiple procs that'll be called from needed places (i.e. job_change)
 		log_world("Loaded '[current_map.map_file]' map adjustment.")
 		break
-	return ..()
 
 /datum/controller/subsystem/mapping/Initialize()
 	retainer = new

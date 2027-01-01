@@ -312,6 +312,7 @@ GLOBAL_VAR_INIT(year_integer, text2num(year)) // = 2013???
 			var/list/slash_max = list()
 			var/list/stab_max = list()
 			var/list/piercing_max = list()
+			var/list/ballistic_max = list()
 			for(var/part in body_parts)
 				if(!part)
 					continue
@@ -332,6 +333,7 @@ GLOBAL_VAR_INIT(year_integer, text2num(year)) // = 2013???
 					if(C.body_parts_covered_dynamic)
 						readable_coverage = body_parts_covered2organ_names(C.body_parts_covered_dynamic, verbose = TRUE)
 					for(var/coverageflag in readable_coverage)
+						ballistic_max[coverageflag] = max(C.get_ballistic_rating(), ballistic_max[coverageflag])
 						for(var/type in damtypes)
 							switch(type)			//We get the max armor  values for this coverage flag
 								if("blunt")
@@ -410,7 +412,7 @@ GLOBAL_VAR_INIT(year_integer, text2num(year)) // = 2013???
 						coverage_exposed.Remove(READABLE_ZONE_MOUTH, READABLE_ZONE_EYES, READABLE_ZONE_NOSE)
 
 			if(!is_stupid)
-				dat += "<tr><td colspan='6'><b><center>BODY:</center></b></tr><tr><td>NAME</td><td>LAYERS</td><td>BLUNT</td><td>SLASH</td><td>STAB</td><td>PIERCE</td></tr>"
+				dat += "<tr><td colspan='7'><b><center>BODY:</center></b></tr><tr><td>NAME</td><td>LAYERS</td><td>BLUNT</td><td>SLASH</td><td>STAB</td><td>PIERCE</td><td>BULLET</td></tr>"
 			if(length(coverage))
 				var/str
 				if(!is_smart && !is_normal)	//We get a significantly simplified printout if we don't have the stats / trait
@@ -421,14 +423,14 @@ GLOBAL_VAR_INIT(year_integer, text2num(year)) // = 2013???
 					if(is_normal || is_smart)
 						if(length(coverage_exposed))
 							for(var/exposed in coverage_exposed)
-								str += "<tr><td><b>[exposed]</b></td><td colspan='5'> <font color = '#770404'><b>EXPOSED!</B></font><td></tr>"
+								str += "<tr><td><b>[exposed]</b></td><td colspan='6'> <font color = '#770404'><b>EXPOSED!</B></font><td></tr>"
 					for(var/thing in coverage)
-						str += "<tr><td><b>[thing]</b></td><td><b>[coverage[thing]]</b></td><td>[colorgrade_rating("", blunt_max[thing], TRUE)]</td><td>[colorgrade_rating("", slash_max[thing], TRUE)]</td><td>[colorgrade_rating("", stab_max[thing], TRUE)]</td><td>[colorgrade_rating("", piercing_max[thing], TRUE)]</td></tr>"
+						str += "<tr><td><b>[thing]</b></td><td><b>[coverage[thing]]</b></td><td>[colorgrade_rating("", blunt_max[thing], TRUE)]</td><td>[colorgrade_rating("", slash_max[thing], TRUE)]</td><td>[colorgrade_rating("", stab_max[thing], TRUE)]</td><td>[colorgrade_rating("", piercing_max[thing], TRUE)]</td><td>[colorgrade_rating("", ww2_ballistic_tier(ballistic_max[thing]), TRUE)]</td></tr>"
 					dat += str
 				else
-					dat += "<tr><td colspan='6'><b><center>I don't know! Just hit them!</center></b></td></tr>"
+					dat += "<tr><td colspan='7'><b><center>I don't know! Just hit them!</center></b></td></tr>"
 			else
-				dat += "<tr><td colspan='6'><b><center>They're wearing nothing. The naked man fears no pickpocket.</center></b></td></tr>"
+				dat += "<tr><td colspan='7'><b><center>They're wearing nothing. The naked man fears no pickpocket.</center></b></td></tr>"
 			dat += "</table></span>"
 
 			dat += "<span style='width:30%;text-align:center;vertical-align: text-top;box-sizing:border-box'>"

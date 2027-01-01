@@ -91,6 +91,12 @@
 	if(can_parry)
 		can_parry = FALSE
 
+/obj/item/rogueweapon/get_effective_force(base_force)
+	return base_force >= 10 ? base_force + MELEE_FORCE_BONUS : base_force
+
+/obj/item/rogueweapon/shield/get_effective_force(base_force)
+	return base_force
+
 /obj/item/rogueweapon/obj_fix()
 	force = initial(force)
 	force_wielded = initial(force_wielded)
