@@ -9,16 +9,7 @@ if [[ $# -eq 2 ]] ; then
   cd $2
 fi
 
-mkdir -p \
-    $1/_maps \
-    $1/icons/effects \
-    $1/icons/mob/clothing \
-    $1/icons/mob/inhands \
-    $1/icons/obj \
-    $1/strings \
-    $1/modular/code/modules/slave_collar/strings \
-    $1/modular/code/game/objects/items/lewd/chastity/strings \
-    $1/tgui/public 
+mkdir -p $1/tgui/public $1/tgui/packages/tgfont/static
 
 if [ -d ".git" ]; then
   mkdir -p $1/.git/logs
@@ -31,16 +22,15 @@ cp roguetown.dmb roguetown.rsc $1/
 for ext in dmb rsc; do
 	ln -f "$1/roguetown.$ext" "$1/tgstation.$ext" || cp -f "$1/roguetown.$ext" "$1/tgstation.$ext"
 done
-cp -r _maps/* $1/_maps/
-cp -r icons/effects/* $1/icons/effects/
-cp -r icons/mob/clothing/* $1/icons/mob/clothing/
-cp -r icons/mob/inhands/* $1/icons/mob/inhands/
-cp -r icons/obj/* $1/icons/obj/
-cp icons/title_static.png $1/icons/title_static.png
-cp -r strings/* $1/strings/
-cp -r modular/code/modules/slave_collar/strings/* $1/modular/code/modules/slave_collar/strings/
-cp -r modular/code/game/objects/items/lewd/chastity/strings/* $1/modular/code/game/objects/items/lewd/chastity/strings/
+#The game opens many of these by path while running (instruments, voices, strings, html windows),
+#so copy the folders whole instead of picking subfolders.
+for dir in _maps html icons sound strings modular*/; do
+	dir="${dir%/}"
+	mkdir -p "$1/$dir"
+	cp -r "$dir/." "$1/$dir/"
+done
 cp -r tgui/public/* $1/tgui/public/
+cp -r tgui/packages/tgfont/static/* $1/tgui/packages/tgfont/static/
 
 #remove .dm files from _maps
 
