@@ -2,3 +2,11 @@
 # See config/example/game_options.txt for every other option.
 RUN_DELAY 2
 WALK_DELAY 3
+
+# Playable races that have to be switched on here. Every other playable race is always on.
+# Characters of a race that is missing from this list are turned into random Humen when they load.
+ROUNDSTART_RACES elfw
+ROUNDSTART_RACES elfd
+ROUNDSTART_RACES helf
+ROUNDSTART_RACES tiefling
+ROUNDSTART_RACES aasimar
