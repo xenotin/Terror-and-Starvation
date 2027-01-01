@@ -32,6 +32,12 @@ done
 cp -r tgui/public/* $1/tgui/public/
 cp -r tgui/packages/tgfont/static/* $1/tgui/packages/tgfont/static/
 
+#First install only: without a config folder the game falls back to the Roguetest map.
+#An existing config is never touched.
+if [ ! -e "$1/config" ]; then
+	cp -r config "$1/config"
+fi
+
 #remove .dm files from _maps
 
 #this regrettably doesn't work with windows find
