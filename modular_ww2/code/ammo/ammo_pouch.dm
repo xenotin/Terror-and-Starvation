@@ -61,16 +61,16 @@
 	for(var/obj/item/ammo in src)
 		ammo.set_crown_stamp(stamped)
 
-// ---------- Ammo belts and rigs, worn in the belt slot. Sprites by Chermaity.
+// ---------- Ammo belts and rigs, worn in the belt slot or the cloak slot, one at a time. Sprites by Chermaity.
 
-/// An ordinary belt is 3 by 2.
+/// An ordinary belt is 3 by 2, and an ammo pouch is 5 by 3.
 /datum/component/storage/concrete/roguetown/ammo_pouch/belt
-	screen_max_rows = 4
-	screen_max_columns = 4
+	screen_max_rows = 5
+	screen_max_columns = 6
 
 /datum/component/storage/concrete/roguetown/ammo_pouch/belt/rig
-	screen_max_rows = 5
-	screen_max_columns = 4
+	screen_max_rows = 6
+	screen_max_columns = 7
 
 /obj/item/storage/belt/rogue/leather/ammo
 	name = "cartridge belt"
@@ -80,11 +80,29 @@
 	icon_state = "cartridge_belt"
 	item_state = "cartridge_belt"
 	dropshrink = null
+	slot_flags = ITEM_SLOT_BELT|ITEM_SLOT_CLOAK
 	w_class = WEIGHT_CLASS_BULKY // so that a full one can't be packed inside a bag
 	sellprice = 20
 	salvage_amount = 1
 	salvage_result = /obj/item/natural/hide/cured
 	component_type = /datum/component/storage/concrete/roguetown/ammo_pouch/belt
+
+/// Goes over whatever armor is worn, like a slung gun. See guns/_base.dm.
+/obj/item/storage/belt/rogue/leather/ammo/slings_in_cloak_slot()
+	return TRUE
+
+/obj/item/storage/belt/rogue/leather/ammo/examine(mob/user)
+	. = ..()
+	. += span_notice("It can be worn as a belt, or over an ordinary belt in the cloak slot. I can only wear one of these.")
+
+/mob/living/carbon/human/can_equip(obj/item/I, slot, disable_warning = FALSE, bypass_equip_delay_self = FALSE)
+	if((slot == SLOT_BELT || slot == SLOT_CLOAK) && istype(I, /obj/item/storage/belt/rogue/leather/ammo))
+		var/obj/item/other_slot = (slot == SLOT_BELT) ? cloak : belt
+		if(istype(other_slot, /obj/item/storage/belt/rogue/leather/ammo))
+			if(!disable_warning)
+				to_chat(src, span_warning("I'm already wearing [other_slot]. I can only wear one of these."))
+			return FALSE
+	return ..()
 
 /obj/item/storage/belt/rogue/leather/ammo/olive
 	name = "olive cartridge belt"
