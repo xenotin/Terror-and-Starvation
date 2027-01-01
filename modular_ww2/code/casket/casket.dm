@@ -8,10 +8,14 @@
 /// Armor pieces repair this share of their integrity every second: worn, and while folded away.
 #define CASKET_REPAIR_WORN 0.0002
 #define CASKET_REPAIR_FOLDED 0.01
-/// Healed every second while sealed: brute and burns each, and the same again off the worst wounds.
-#define CASKET_HEAL 5
-#define CASKET_HEAL_TOXIN 3
-#define CASKET_HEAL_BLOOD 6
+/// Healed every second while sealed. Every body part mends at once: this share of what it can take, so 0.05 is 20 seconds from ruined to whole.
+#define CASKET_HEAL_SHARE 0.05
+/// Taken off the worst wounds of every body part. A torn heart has 100.
+#define CASKET_HEAL_WOUNDS 10
+#define CASKET_HEAL_OXYGEN 10
+#define CASKET_HEAL_TOXIN 5
+/// Out of 560.
+#define CASKET_HEAL_BLOOD 12
 
 /obj/item/storage/backpack/rogue/ordinator_casket
 	name = "Ordinator Casket"
@@ -43,6 +47,8 @@
 	var/list/datum/action/casket/powers = list()
 	var/datum/action/casket/toggled/ward/ward
 	var/datum/action/casket/horn/horn
+	/// The suit found something to heal a moment ago. Shown on the visor.
+	var/mending = FALSE
 	/// Set while pieces are being put away on purpose.
 	var/putting_away = FALSE
 	/// What is drawn on the wearer while sealed.
@@ -439,16 +445,31 @@
 
 /// Mends the wearer: damage, open wounds and broken bones, lost blood. Does not bring back the dead or regrow limbs.
 /obj/item/storage/backpack/rogue/ordinator_casket/proc/regenerate()
+	mending = FALSE
 	if(wearer.stat == DEAD)
 		return
-	wearer.heal_wounds(CASKET_HEAL)
-	if(wearer.getBruteLoss() || wearer.getFireLoss())
-		wearer.heal_overall_damage(CASKET_HEAL, CASKET_HEAL)
+	var/redraw = FALSE
+	for(var/obj/item/bodypart/limb as anything in wearer.bodyparts)
+		if(length(limb.wounds))
+			mending = TRUE
+			limb.heal_wounds(CASKET_HEAL_WOUNDS)
+		if(limb.brute_dam || limb.burn_dam)
+			mending = TRUE
+			var/amount = limb.max_damage * CASKET_HEAL_SHARE
+			if(limb.heal_damage(amount, amount, 0, null, FALSE))
+				redraw = TRUE
+	if(mending)
+		wearer.updatehealth()
+	if(redraw)
+		wearer.update_damage_overlays()
 	if(wearer.getOxyLoss())
-		wearer.adjustOxyLoss(-CASKET_HEAL)
+		mending = TRUE
+		wearer.adjustOxyLoss(-CASKET_HEAL_OXYGEN)
 	if(wearer.getToxLoss())
+		mending = TRUE
 		wearer.adjustToxLoss(-CASKET_HEAL_TOXIN, forced = TRUE)
 	if(wearer.blood_volume < BLOOD_VOLUME_NORMAL)
+		mending = TRUE
 		wearer.set_blood_volume(min(BLOOD_VOLUME_NORMAL, wearer.blood_volume + CASKET_HEAL_BLOOD))
 
 /// Integrity of the whole suit, from 0 to 100.
@@ -582,7 +603,9 @@
 #undef CASKET_MOVING
 #undef CASKET_REPAIR_WORN
 #undef CASKET_REPAIR_FOLDED
-#undef CASKET_HEAL
+#undef CASKET_HEAL_SHARE
+#undef CASKET_HEAL_WOUNDS
+#undef CASKET_HEAL_OXYGEN
 #undef CASKET_HEAL_TOXIN
 #undef CASKET_HEAL_BLOOD
 #undef ARMOR_EXHUMATION
