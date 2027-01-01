@@ -1,7 +1,7 @@
 // The Crown Tax Stamp on firearms and ammunition.
 // The GOLDFACE sells them stamped, for 35% more. That 35% goes to the Crown in place of the import tariff, and cannot be dodged.
 // The BRASSFACE sells them unstamped, for 10% more and no tax at all. Anyone who examines one can tell.
-// Guns people arrive with are stamped, except those of GLOB.ww2_unstamped_jobs in role_arms.dm. The bandits' hoard never is.
+// Guns people arrive with are stamped, old black powder ones included, except those of GLOB.ww2_unstamped_jobs and ww2_unstamped_classes in role_arms.dm. The bandits' hoard never is.
 
 /// What the Crown takes at the GOLDFACE, as a share of the usual price.
 #define WW2_CROWN_STAMP_DUTY 0.35
@@ -28,19 +28,20 @@
 /obj/item/proc/set_crown_stamp(stamped)
 	return
 
-/obj/item/gun/ballistic/modern
+// On the parent so the old black powder guns can carry it too. Bows and the like never get one.
+/obj/item/gun/ballistic
 	/// TRUE if it was sold with the Crown's stamp, FALSE if it was sold without, null if it never went through a shop.
 	var/crown_stamped
 	var/crown_serial
 
-/obj/item/gun/ballistic/modern/set_crown_stamp(stamped)
+/obj/item/gun/ballistic/set_crown_stamp(stamped)
 	crown_stamped = stamped
 	if(stamped)
 		crown_serial = "[pick("A", "C", "K", "R", "V", "X")][pick("B", "D", "G", "M", "T", "Z")]-[rand(10000, 99999)]-[pick("I", "II", "III", "IV", "V")]"
 	if(!internal_magazine)
 		magazine?.set_crown_stamp(stamped)
 
-/obj/item/gun/ballistic/modern/examine(mob/user)
+/obj/item/gun/ballistic/examine(mob/user)
 	. = ..()
 	if(isnull(crown_stamped))
 		return

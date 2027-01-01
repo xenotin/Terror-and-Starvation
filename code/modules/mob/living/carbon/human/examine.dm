@@ -274,10 +274,10 @@
 			var/obj/item/clothing/CL = cloak
 			str = "[m3] [CL.generate_tooltip(CL.get_examine_string(user))] on [m2] shoulders. "
 		else
-			str = "[m3] [get_examine_item_name_with_hover(user, cloak)] on [m2] shoulders. "
+			str = "[m3] [get_examine_item_name_with_hover(user, cloak)] [cloak.slings_in_cloak_slot() ? "slung over" : "on"] [m2] shoulders. "
 		str += cloak.integrity_check(is_smart, guarded)
 		if (is_stupid)					//So they can tell the named RG tabards. If they can read them, anyway.
-			if(!istype(cloak, /obj/item/clothing/cloak/stabard) && user.get_skill_level(/datum/skill/misc/reading) == 0)
+			if(!cloak.slings_in_cloak_slot() && !istype(cloak, /obj/item/clothing/cloak/stabard) && user.get_skill_level(/datum/skill/misc/reading) == 0)
 				str = "[m3] some kinda clothy thing on [m2] shoulders!"
 		. += str
 

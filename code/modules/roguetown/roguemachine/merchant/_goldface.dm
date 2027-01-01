@@ -789,7 +789,8 @@
 				var/obj/item/spawned = new pathi(get_turf(usr))
 				if(istype(spawned))
 					spawned.atc_sealed = TRUE
-					spawned.set_crown_stamp(TRUE)
+					if(PA.needs_crown_stamp)
+						spawned.set_crown_stamp(TRUE)
 			return TRUE
 		if("hail")
 			if(!is_command_center || !can_view_harbor(H) || !SSmerchant_trade)

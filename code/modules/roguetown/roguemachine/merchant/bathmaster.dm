@@ -282,7 +282,8 @@
 				var/pathi = pick(PA.contains)
 				var/obj/item/spawned = new pathi(get_turf(H))
 				if(istype(spawned))
-					spawned.set_crown_stamp(FALSE)
+					if(PA.needs_crown_stamp)
+						spawned.set_crown_stamp(FALSE)
 			return TRUE
 
 /obj/structure/roguemachine/bathvend/obj_break(damage_flag)

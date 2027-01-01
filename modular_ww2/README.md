@@ -17,7 +17,8 @@ Code is AGPL-3.0; Temperance's licence text and copyright notice are kept in LIC
 - `code/armed_ambushers.dm`: one in ten of the people who ambush travellers carries a gun of 9mm or less (`GLOB.armed_ambusher_pct`, same file). It is filthy, and empty once they drop it.
 - `code/expert_dodger.dm`: in light armor or none, Expert Dodgers run faster and some gunshots miss them.
 - `code/blockhouse.dm`: the PILLBOX, a boss that is 1% of all ambushes (`GLOB.pillbox_ambush_pct`, same file). Its shell, horn and loot are tuned at the top of the file.
-- `code/tax_stamp.dm`: the GOLDFACE sells guns and ammunition with a Crown serial number for 35% more; the BRASSFACE sells them without one for 10% more. Guns people arrive with carry the serial number too, except the Bathmaster's. The bandits' hoard has none.
+- `code/guns/_base.dm` and `species.dm`: any modern gun that goes on the back can also be slung in the cloak slot (`slings_in_cloak_slot()`).
+- `code/tax_stamp.dm`: the GOLDFACE sells guns and ammunition with a Crown serial number for 35% more; the BRASSFACE sells them without one for 10% more. Guns people arrive with carry the serial number too, except those of the Bathmaster and the Thug class. The bandits' hoard has none.
 - `code/role_arms.dm`: each role's firearms skill, and the gun and ammunition it starts with. Edit the lists there, not the job files.
 - `code/ammo/ammo_pouch.dm`: `/obj/item/storage/belt/rogue/pouch/ammo`, which holds only ammunition, the green ammo boxes, and the craftable ammo belts and rigs (`/obj/item/storage/belt/rogue/leather/ammo`). What fills each box is in `code/merchant_ammunition.dm`.
 - `code/requisition.dm`: the Royal Armory's requisition machine. Everything it sends, and the cooldown after each order, is listed at the top.

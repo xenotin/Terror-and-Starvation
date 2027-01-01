@@ -68,7 +68,19 @@
 /obj/item/gun/ballistic/modern/build_worn_icon(default_layer = 0, default_icon_file = null, isinhands = FALSE, femaleuniform = NO_FEMALE_UNIFORM, override_state = null, female = FALSE, customi = null, sleeveindex, boobed_overlay = FALSE, icon/clip_mask = null)
 	if(!isinhands && !override_state)
 		override_state = initial(icon_state)
+	if(!isinhands) // the cloak slot asks for sprites fitted to the wearer's body, which guns don't have
+		female = FALSE
+		customi = null
+		boobed_overlay = FALSE
 	return ..()
+
+/// TRUE for what can hang in the cloak slot without being a cloak.
+/obj/item/proc/slings_in_cloak_slot()
+	return FALSE
+
+/// Any gun that goes on the back can be slung in the cloak slot too.
+/obj/item/gun/ballistic/modern/slings_in_cloak_slot()
+	return !!(slot_flags & ITEM_SLOT_BACK)
 
 /obj/item/gun/ballistic/modern/can_shoot()
 	return !jammed && !!chambered?.BB

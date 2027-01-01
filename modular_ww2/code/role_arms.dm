@@ -117,6 +117,11 @@ GLOBAL_LIST_INIT(ww2_unstamped_jobs, list(
 	"Bathmaster",
 ))
 
+/// The same, by class: townsfolk on the wrong side of the law. Any gun they ever start with has no serial number.
+GLOBAL_LIST_INIT(ww2_unstamped_classes, list(
+	/datum/advclass/thug,
+))
+
 /// What a job is handed on arrival. One of `arms` is picked; each gun starts loaded and brings its own entry in `ammunition`.
 /datum/ww2_issue
 	/// Job titles this applies to.
@@ -551,7 +556,11 @@ GLOBAL_LIST_INIT(ww2_unstamped_jobs, list(
 
 /// Teaches the role's firearms skill, then hands over its gun. May wait on a menu.
 /mob/living/carbon/human/proc/ww2_equip_role(datum/advclass/role_class)
-	if(QDELETED(src) || !job || (role_class?.type in GLOB.ww2_gunless_classes))
+	if(QDELETED(src) || !job)
+		return
+	var/stamped = !(job in GLOB.ww2_unstamped_jobs) && !(role_class?.type in GLOB.ww2_unstamped_classes)
+	INVOKE_ASYNC(src, PROC_REF(ww2_stamp_old_guns), stamped)
+	if(role_class?.type in GLOB.ww2_gunless_classes)
 		return
 	ww2_teach_firearms()
 	if(ww2_issued || !mind)
@@ -573,7 +582,19 @@ GLOBAL_LIST_INIT(ww2_unstamped_jobs, list(
 		if(QDELETED(src))
 			return
 	ww2_teach_firearms() // that menu can teach archery too
-	chosen.hand_over(src)
+	chosen.hand_over(src, stamped)
+
+/// The black powder guns some classes come with are handed out by their own job files. Marks those too.
+/mob/living/carbon/human/proc/ww2_stamp_old_guns(stamped)
+	while(ww2_loadout_pending) // that menu can hand out a runelock
+		sleep(1 SECONDS)
+		if(QDELETED(src))
+			return
+	for(var/obj/item/gun/ballistic/old_gun in GetAllContents())
+		if(!isnull(old_gun.crown_stamped))
+			continue
+		if(istype(old_gun, /obj/item/gun/ballistic/firearm) || istype(old_gun, /obj/item/gun/ballistic/revolver/rune))
+			old_gun.set_crown_stamp(stamped)
 
 /mob/living/carbon/human/proc/ww2_teach_firearms()
 	var/level = GLOB.ww2_firearms_by_job[job]
@@ -588,7 +609,7 @@ GLOBAL_LIST_INIT(ww2_unstamped_jobs, list(
 		level = max(level, SKILL_LEVEL_JOURNEYMAN)
 	adjust_skillrank_up_to(/datum/skill/combat/firearms, level, TRUE)
 
-/datum/ww2_issue/proc/hand_over(mob/living/carbon/human/recipient)
+/datum/ww2_issue/proc/hand_over(mob/living/carbon/human/recipient, stamped = TRUE)
 	var/choice = arms[1]
 	if(length(arms) > 1)
 		choice = input(recipient, "Choose your firearm.", "TAKE UP ARMS") as null|anything in arms
@@ -601,7 +622,6 @@ GLOBAL_LIST_INIT(ww2_unstamped_jobs, list(
 		return
 	recipient.ww2_shoulder_weapons() // so there is a hand free for the gun
 	var/gun_type = arms[choice]
-	var/stamped = !(recipient.job in GLOB.ww2_unstamped_jobs)
 	var/obj/item/gun/ballistic/modern/firearm = new gun_type(ground)
 	firearm.set_crown_stamp(stamped)
 	recipient.ww2_stow(firearm)

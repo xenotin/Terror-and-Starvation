@@ -748,7 +748,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 				return FALSE
 			if( (I.slot_flags & ITEM_SLOT_CLOAK) )
 				if(H.cloak)
-					if((H.cloak.slot_flags & ITEM_SLOT_BACK_R) )
+					if((H.cloak.slot_flags & ITEM_SLOT_BACK_R) && !H.cloak.slings_in_cloak_slot())
 						return FALSE
 			if( !(I.slot_flags & ITEM_SLOT_BACK_R) )
 				return FALSE
@@ -765,7 +765,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 			if(is_nudist && !I.nudist_approved)
 				return FALSE
 			if(I.blocking_behavior & BULKYBLOCKS)
-				if(H.cloak)
+				if(H.cloak && !H.cloak.slings_in_cloak_slot())
 					return FALSE
 				if(istype(H.cloak, I.type))
 					return FALSE
@@ -857,7 +857,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 			if(is_nudist && !I.nudist_approved)
 				return FALSE
 			if(I.blocking_behavior & BULKYBLOCKS)
-				if(H.cloak)
+				if(H.cloak && !H.cloak.slings_in_cloak_slot())
 					return FALSE
 				if(H.wear_armor)
 					return FALSE
@@ -882,6 +882,8 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 		if(SLOT_CLOAK)
 			if(H.cloak)
 				return FALSE
+			if(I.slings_in_cloak_slot()) // a gun hangs over whatever we wear, so bulky armor is no obstacle
+				return equip_delay_self_check(I, H, bypass_equip_delay_self)
 			if( (I.slot_flags & ITEM_SLOT_BACK_R) )
 				if(H.backr)
 					if((H.backr.slot_flags & ITEM_SLOT_CLOAK) )
