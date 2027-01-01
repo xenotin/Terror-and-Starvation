@@ -73,7 +73,7 @@
 				priority_target = L
 
 	if(priority_target && world.time >= next_heal_time)
-		priority_target.apply_status_effect(/datum/status_effect/buff/healing/bed_rest)
+		priority_target.apply_status_effect(/datum/status_effect/buff/healing/bed_rest, 0.5 * MIRACLE_HEALING_MULT) // without an amount it heals nothing but breath
 		next_heal_time = world.time + heal_cooldown
 
 /obj/structure/bed/rogue/eora/Destroy()
@@ -86,8 +86,8 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/healing/eora_bed
 	// Smoother than 10 seconds with the bed CD
 	duration = 11 SECONDS
-	healing_on_tick = 0.5
-	var/oxy_healing_on_tick = 5
+	healing_on_tick = 0.5 * MIRACLE_HEALING_MULT
+	var/oxy_healing_on_tick = 5 * MIRACLE_HEALING_MULT
 	outline_colour = "#d04ae2"
 
 /atom/movable/screen/alert/status_effect/buff/healing/eora_bed

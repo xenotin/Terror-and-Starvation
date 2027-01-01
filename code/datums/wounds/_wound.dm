@@ -344,11 +344,12 @@ GLOBAL_LIST_INIT(primordial_wounds, init_primordial_wounds())
 		if(old_bleed_visible != !!bodypart_owner.get_hud_bleed_rate())
 			bodypart_owner.owner?.mark_zone_selector_hud_dirty()
 
-/// Heals this wound by the given amount, and deletes it if it's healed completely
+/// Heals this wound by the given amount, and deletes it if it's healed completely. Returns how much of that amount was used up.
 /datum/wound/proc/heal_wound(heal_amount)
 	// Wound cannot be healed normally, whp is null
 	if(isnull(whp))
 		return 0
+	heal_amount *= WOUND_HEALING_MULT
 	var/amount_healed = min(whp, round(heal_amount, DAMAGE_PRECISION))
 	var/pain_healed = min(woundpain, round(heal_amount / 2, DAMAGE_PRECISION))
 	whp -= amount_healed
@@ -363,7 +364,7 @@ GLOBAL_LIST_INIT(primordial_wounds, init_primordial_wounds())
 				remove_from_mob()
 			else
 				qdel(src)
-	return amount_healed
+	return amount_healed / WOUND_HEALING_MULT
 
 /// Sews the wound up, changing its properties to the sewn ones
 /datum/wound/proc/sew_wound()

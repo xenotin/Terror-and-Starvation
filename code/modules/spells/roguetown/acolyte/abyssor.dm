@@ -265,7 +265,7 @@
 		if (conditional_buff)
 			target.adjustFireLoss(-40)
 
-		target.apply_status_effect(/datum/status_effect/buff/healing, healing)
+		target.apply_status_effect(/datum/status_effect/buff/healing, healing * MIRACLE_HEALING_MULT)
 		return TRUE
 
 	revert_cast()

@@ -131,7 +131,7 @@
 	id = "eoran_balm"
 	alert_type = /atom/movable/screen/alert/status_effect/buff/healing
 	duration = -1
-	var/healing_power = 1.5
+	var/healing_power = 1.5 * MIRACLE_HEALING_MULT
 	var/waiting_for_prompt = FALSE
 
 /datum/status_effect/buff/eoran_balm_effect/on_apply()
@@ -276,7 +276,7 @@
 		// Beautiful people might get healed
 		else if(HAS_TRAIT(H, TRAIT_BEAUTIFUL) && prob(10))
 			to_chat(H, span_good("The tree's beauty revitalizes you!"))
-			H.apply_status_effect(/datum/status_effect/buff/healing, 1)
+			H.apply_status_effect(/datum/status_effect/buff/healing, 1 * MIRACLE_HEALING_MULT)
 
 	// There is no beauty in death. Feed my tree.
 	if(owner.stat == DEAD)

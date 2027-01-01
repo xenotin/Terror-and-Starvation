@@ -25,7 +25,7 @@
 	duration = 30 SECONDS // Gradual healing
 	tick_interval = 3 SECONDS
 	var/time_left
-	var/healing_strength = 45
+	var/healing_strength = 45 * MIRACLE_HEALING_MULT
 	var/limbs_regenerated = 0
 	var/max_limbs_to_regenerate = 3
 	var/outline_colour = "#FFD700"
@@ -119,7 +119,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/pestra_care
 	duration = 10 MINUTES
 	tick_interval = 20 SECONDS
-	var/healing_strength = 7.5
+	var/healing_strength = 7.5 * MIRACLE_HEALING_MULT
 	var/effect_colour = "#005532"
 
 /datum/status_effect/buff/pestra_care/on_apply()

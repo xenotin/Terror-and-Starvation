@@ -73,6 +73,12 @@
 /// Damage multiplier against simple animals and other mindless creatures.
 #define WW2_NPC_DAMAGE_MULT 1
 
+// HEALING, to keep up with gunshots
+/// Healing per second of the acolytes' miracles. They last as long as before, so they also heal this much more in all.
+#define MIRACLE_HEALING_MULT 3
+/// How fast wounds close, from any kind of healing: miracles, potions, sleep, food and so on.
+#define WOUND_HEALING_MULT 2
+
 // MARKSMANSHIP, from 0 to 100: Firearms skill (0 to 6) and Perception added together. Used by modular_ww2/code/guns/marksmanship.dm.
 #define WW2_MARKSMANSHIP_PER_SKILL 14
 #define WW2_MARKSMANSHIP_PER_PERCEPTION 3

@@ -76,6 +76,7 @@
 		if(situational_bonus > 0)
 			to_chat(user, "Channeling my patron's power is easier in these conditions!")
 		healing += situational_bonus
+	healing *= MIRACLE_HEALING_MULT
 
 	if(!ishuman(target))
 		target.apply_status_effect(/datum/status_effect/buff/healing, healing, is_inhumen, user.patron)
@@ -214,7 +215,7 @@
 				to_chat(user, span_warning("We cannot seal wounds with objects inside this limb!"))
 				revert_cast()
 				return FALSE
-		if(!do_after(user, (delay - (0.5 SECONDS * HU.get_skill_level(associated_skill)))))
+		if(!do_after(user, (delay - (0.5 SECONDS * HU.get_skill_level(associated_skill))) / MIRACLE_HEALING_MULT))
 			revert_cast()
 			to_chat(user, span_warning("We were interrupted!"))
 			return FALSE
@@ -312,13 +313,16 @@
 				blood_price = 1.25
 		if(user_skill > SKILL_LEVEL_NOVICE)
 			blood_vol_restore += vol_per_skill * user_skill
-		var/max_loops = round(UH.get_blood_volume() / blood_price, 1) * 2	// x2 just in case the user is trying to fill themselves up while using it.
+		// The same exchange rate, only faster.
+		blood_vol_restore *= MIRACLE_HEALING_MULT
+		var/blood_cost = blood_price * MIRACLE_HEALING_MULT
+		var/max_loops = round(UH.get_blood_volume() / blood_cost, 1) * 2	// x2 just in case the user is trying to fill themselves up while using it.
 		var/datum/beam/bloodbeam = user.Beam(target,icon_state="blood",time=(max_loops * 5))
 		for(var/i in 1 to max_loops)
 			if(UH.get_blood_volume() > (BLOOD_VOLUME_SURVIVE / 2))
 				if(do_after(UH, delay))
 					target.set_blood_volume(min((target.get_blood_volume() + blood_vol_restore), BLOOD_VOLUME_NORMAL))
-					UH.set_blood_volume(max((UH.get_blood_volume() - blood_price), 0))
+					UH.set_blood_volume(max((UH.get_blood_volume() - blood_cost), 0))
 					if(target.get_blood_volume() >= BLOOD_VOLUME_NORMAL && !user_informed)
 						to_chat(UH, span_info("They're at a healthy blood level, but I can keep going."))
 						user_informed = TRUE

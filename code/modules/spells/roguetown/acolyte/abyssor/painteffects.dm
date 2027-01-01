@@ -334,6 +334,7 @@
 
 	var/mob/living/carbon/human/human_owner = owner
 	var/healing_amount = INK_HEAL_BASE + (stacks * INK_HEAL_PER_STACK)
+	healing_amount *= MIRACLE_HEALING_MULT
 	var/obj/effect/temp_visual/heal_rogue/heal_visual = new /obj/effect/temp_visual/heal_rogue(get_turf(human_owner))
 	heal_visual.color = COLOR_LUMINOUS_ABYSSAL_INK
 	human_owner.adjustBruteLoss(-healing_amount, 0)

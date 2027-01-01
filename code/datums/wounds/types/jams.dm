@@ -35,5 +35,5 @@
 /// Works the jam loose by the given amount of repair
 /datum/wound/jammed/proc/work_loose(repair_amount)
 	being_repaired = TRUE
-	heal_wound(repair_amount)
+	heal_wound(repair_amount / WOUND_HEALING_MULT) // repairs, not healing
 	being_repaired = FALSE

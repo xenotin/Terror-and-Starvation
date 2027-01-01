@@ -358,7 +358,7 @@
 		eater.visible_message(span_notice("The divine energy fizzles harmlessly around [caster]."))
 		return
 
-	eater.apply_status_effect(/datum/status_effect/buff/healing, (quality + (skill / 5)) * bitesize_mod)
+	eater.apply_status_effect(/datum/status_effect/buff/healing, (quality + (skill / 5)) * bitesize_mod * MIRACLE_HEALING_MULT)
 	if(skill > 4 || patron.type == /datum/patron/divine)
 		eater.apply_status_effect(/datum/status_effect/buff/haste, 55 SECONDS)
 

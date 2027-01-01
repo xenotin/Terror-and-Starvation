@@ -577,7 +577,7 @@
 		// Double the power of miracle
 		var/healing = 5
 		target.visible_message(span_info("Skittering ghostly bugs envelop [target]!"), span_notice("Ethereal bugs knit my flesh back together with their mandibles!"))
-		target.apply_status_effect(/datum/status_effect/buff/healing, healing)
+		target.apply_status_effect(/datum/status_effect/buff/healing, healing * MIRACLE_HEALING_MULT)
 		// 225 healing but slowly released across 10 minutes, can't be refreshed.
 		target.apply_status_effect(/datum/status_effect/buff/pestra_care)
 		remove_infestation_charges(user, 10)

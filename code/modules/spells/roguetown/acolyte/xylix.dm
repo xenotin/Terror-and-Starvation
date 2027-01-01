@@ -1014,8 +1014,8 @@
 	owner?.update_vision_cone()
 
 /datum/status_effect/eora_favor/process()
-	owner.adjustBruteLoss(-1.25)
-	owner.adjustFireLoss(-1.25)
+	owner.adjustBruteLoss(-1.25 * MIRACLE_HEALING_MULT)
+	owner.adjustFireLoss(-1.25 * MIRACLE_HEALING_MULT)
 	. = ..()
 
 /atom/movable/screen/alert/status_effect/buff/eora_favor
@@ -1078,7 +1078,7 @@
 		C.vomit()
 		new /obj/item/natural/worms/leech(get_turf(C))
 	owner.adjustToxLoss(-30)
-	owner.apply_status_effect(/datum/status_effect/buff/healing, 5)
+	owner.apply_status_effect(/datum/status_effect/buff/healing, 5 * MIRACLE_HEALING_MULT)
 	owner.apply_status_effect(/datum/status_effect/buff/pestra_care)
 	to_chat(owner, span_notice("A wet retch spills forth a leech as Pestra's swarm mends me from within."))
 	. = ..()

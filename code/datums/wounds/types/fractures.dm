@@ -59,7 +59,7 @@
 		return FALSE
 	sleep_healing = max(sleep_healing, 1)
 	passive_healing = max(passive_healing, 1)
-	heal_wound(initial(whp)/1.6) //heal a little more than of maximum fracture
+	heal_wound(initial(whp) / 1.6 / WOUND_HEALING_MULT) // setting the bone is not meant to heal it outright. heal a little more than of maximum fracture
 	can_set = FALSE
 	return TRUE
 

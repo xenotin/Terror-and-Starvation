@@ -407,7 +407,7 @@
 				break
 
 			// Apply or refresh the healing effect
-			target.apply_status_effect(/datum/status_effect/buff/lay_hands, healing_power, user.patron)
+			target.apply_status_effect(/datum/status_effect/buff/lay_hands, healing_power * MIRACLE_HEALING_MULT, user.patron)
 
 			// Consume devotion for this healing cycle
 			user.devotion?.update_devotion(-devotion_per_tick)
