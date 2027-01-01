@@ -33,7 +33,7 @@ Code is AGPL-3.0; Temperance's licence text and copyright notice are kept in LIC
 - `TRAIT_FUSILIER` works the action faster, in place of the unused `TRAIT_FIREARMS_EXPERT`.
 - Rattlesnake handfuls had the wrong caliber (a557) and could not be refilled. Now a577.
 - Distant gunfire no longer gets permanently louder with every shot.
-- Firearms skill and Perception together decide how straight somebody shoots, which body part they hit and how fast they aim (`code/guns/marksmanship.dm`). This also covers the arquebus, handgonne and runelocks.
+- Firearms skill and Perception together decide how straight somebody shoots, which body part they hit and how fast they aim (`code/guns/marksmanship.dm`). This also covers the arquebus, handgonne and runelocks. Shots at the head, face or neck lose 8% of their chance per tile past 2, whatever the skill.
 - Machine guns and submachine guns fire for as long as the button is held, and long bursts climb off target (`code/guns/automatic_fire.dm`). Temperance fired fixed bursts.
 - Long guns parry at 3 and pistols at 1. Temperance's 10 made them better at parrying than any sword.
 - A player's melee hit can cause a critical wound outright, by the same rule as a bullet (`MELEE_DEEP_WOUND_MULT` in `code/__DEFINES/roguetown/combat.dm`).

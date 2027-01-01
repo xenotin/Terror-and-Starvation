@@ -1,7 +1,7 @@
 // How well somebody shoots, from their Firearms skill and Perception together. Applies to these guns and to the older smokepowder ones.
 // Tuning is in code/__DEFINES/ww2_firearms.dm.
 
-/// From 0, hopeless, to 1, never misses an aimed shot. Master Firearms with 15 Perception is exactly 1.
+/// From 0, hopeless, to 1, never misses an aimed shot, save for heads at a distance. Master Firearms with 15 Perception is exactly 1.
 /mob/living/proc/get_marksmanship()
 	var/score = get_skill_level(/datum/skill/combat/firearms) * WW2_MARKSMANSHIP_PER_SKILL + (STAPER - WW2_MARKSMANSHIP_PER_FLOOR) * WW2_MARKSMANSHIP_PER_PERCEPTION
 	if(buckled) // mounted, mostly
@@ -33,6 +33,9 @@
 	var/chance = WW2_ZONE_CHANCE_MIN + (100 - WW2_ZONE_CHANCE_MIN) * skill_share
 	chance -= max(0, distance - 5) * WW2_ZONE_CHANCE_PER_TILE * (1 - skill_share)
 	var/parent_zone = check_zone(aimed_zone)
+	// A head is a small target, and smaller with every pace, however good the shooter.
+	if(parent_zone == BODY_ZONE_HEAD && !prob(100 * clamp(1 - max(0, distance - WW2_HEADSHOT_SURE_RANGE) * WW2_HEADSHOT_LOSS_PER_TILE, WW2_HEADSHOT_MIN_SHARE, 1)))
+		return stray_shot_zone(parent_zone)
 	if(aimed_zone in list(BODY_ZONE_PRECISE_R_EYE, BODY_ZONE_PRECISE_L_EYE, BODY_ZONE_PRECISE_SKULL, BODY_ZONE_PRECISE_EARS, BODY_ZONE_PRECISE_NOSE, BODY_ZONE_PRECISE_MOUTH))
 		if(prob(chance * WW2_ZONE_FACE_MULT))
 			return aimed_zone
@@ -40,15 +43,19 @@
 		return aimed_zone
 	if(parent_zone != aimed_zone && prob(chance))
 		return parent_zone
+	return stray_shot_zone(parent_zone)
+
+/// Where a shot lands when it misses the part it was aimed at.
+/proc/stray_shot_zone(missed_zone)
 	var/list/other_zones = list(BODY_ZONE_CHEST = 4, BODY_ZONE_L_ARM = 2, BODY_ZONE_R_ARM = 2, BODY_ZONE_L_LEG = 2, BODY_ZONE_R_LEG = 2, BODY_ZONE_HEAD = 1)
-	other_zones -= parent_zone
+	other_zones -= missed_zone
 	return pickweight(other_zones)
 
 /// Shown when looking over a gun.
 /mob/living/proc/get_marksmanship_text()
 	switch(get_marksmanship())
 		if(1 to INFINITY)
-			return span_info("I never miss an aimed shot.")
+			return span_info("I never miss an aimed shot, save for heads at a distance.")
 		if(0.8 to 1)
 			return span_info("I am a crack shot.")
 		if(0.55 to 0.8)

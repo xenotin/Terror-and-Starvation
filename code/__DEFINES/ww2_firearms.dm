@@ -94,6 +94,12 @@
 /// Perception at or below this is worth nothing.
 #define WW2_MARKSMANSHIP_PER_FLOOR 5
 #define WW2_MARKSMANSHIP_MOUNTED_PENALTY 20
+/// Aiming at the head, face or neck gets harder past this many tiles, for everybody.
+#define WW2_HEADSHOT_SURE_RANGE 2
+/// Share of the usual chance lost for each tile past that.
+#define WW2_HEADSHOT_LOSS_PER_TILE 0.08
+/// The chance never drops below this share of the usual one.
+#define WW2_HEADSHOT_MIN_SHARE 0.25
 
 // HOW FAR SHOTS STRAY, in degrees to either side. All of these add up. At 5 tiles a person is about 6 degrees to either side.
 /// An aimed shot at 0 marksmanship. Falls to zero at 100.
