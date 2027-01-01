@@ -9,7 +9,11 @@ GLOBAL_PROTECT(whitelist)
 
 /proc/load_whitelist()
 	GLOB.whitelist = list()
-	for(var/line in world.file2list(WHITELISTFILE))
+	// config/whitelist.txt is ignored by git, so the names in it are never uploaded. It is used instead of the public list if it exists.
+	var/whitelist_file = "[global.config.directory]/whitelist.txt"
+	if(!fexists(whitelist_file))
+		whitelist_file = WHITELISTFILE
+	for(var/line in world.file2list(whitelist_file))
 		if(!line)
 			continue
 		if(findtextEx(line,"#",1,2))
