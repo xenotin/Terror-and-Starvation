@@ -27,8 +27,8 @@
 
 | Website                   | Link                                           |
 |---------------------------|------------------------------------------------|
-| Discord          | [discord.gg/nQDetK6ktR](https://discord.gg/nQDetK6ktR) |
-| Wiki                      | [wiki.ratwood.rip](https://wiki.ratwood.rip/index.php/Main_Page) |
+| Discord          | [discord.gg/bdDTaAVzSD](https://discord.gg/bdDTaAVzSD) |
+| Wiki (Mostly.)                      | [wiki.ratwood.rip](https://wiki.ratwood.rip/index.php/Main_Page) |
 
 </div>
 
