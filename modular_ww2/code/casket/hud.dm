@@ -90,10 +90,11 @@
 		alarm = "VITALS FAILING"
 	else if(armor_percent <= 30)
 		alarm = "ARMOR FAILING"
-	if(alarm)
-		warning.maptext = "<center>[CASKET_TEXT(alarm, CASKET_COLOR_ALARM)]</center>"
-	else
-		warning.maptext = mending ? "<center>[CASKET_TEXT("MENDING FLESH", CASKET_COLOR)]</center>" : null
+	var/alarm_color = CASKET_COLOR_ALARM
+	if(!alarm && mending)
+		alarm = "MENDING FLESH"
+		alarm_color = CASKET_COLOR
+	warning.maptext = alarm ? "<center>[CASKET_TEXT(alarm, alarm_color)]</center>" : null
 
 	var/list/names = list(CASKET_TEXT("ARMOR", get_level_color(armor_percent)), CASKET_TEXT("VITALS", get_level_color(vitals_percent)))
 	var/list/values = list(CASKET_TEXT("[armor_percent]%", get_level_color(armor_percent)), CASKET_TEXT("[vitals_percent]%", get_level_color(vitals_percent)))
