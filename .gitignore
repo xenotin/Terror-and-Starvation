@@ -231,6 +231,7 @@ tools/MapAtmosFixer/MapAtmosFixer/bin/*
 
 !/config/config.txt
 !/config/admin_ranks.txt
+!/config/game_options.txt
 !/config/sound.txt
 /config/jukebox_music/sounds/*
 !/config/jukebox_music/sounds/exclude

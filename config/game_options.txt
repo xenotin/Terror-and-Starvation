@@ -1,0 +1,4 @@
+# Movement speed of everyone. Higher is slower.
+# See config/example/game_options.txt for every other option.
+RUN_DELAY 2
+WALK_DELAY 3
