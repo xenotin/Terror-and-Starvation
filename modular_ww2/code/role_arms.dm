@@ -56,7 +56,6 @@ GLOBAL_LIST_INIT(ww2_firearms_by_job, list(
 	"Migrant" = SKILL_LEVEL_APPRENTICE,
 	"Wretch" = SKILL_LEVEL_APPRENTICE,
 	"Squire" = SKILL_LEVEL_APPRENTICE,
-	"Rookie" = SKILL_LEVEL_APPRENTICE,
 	"Hand of Heartfelt" = SKILL_LEVEL_APPRENTICE,
 	"Heartfeltian Retinue" = SKILL_LEVEL_APPRENTICE,
 	// Drilled.
@@ -67,19 +66,8 @@ GLOBAL_LIST_INIT(ww2_firearms_by_job, list(
 	"Merchant" = SKILL_LEVEL_JOURNEYMAN,
 	"Knight Captain" = SKILL_LEVEL_JOURNEYMAN,
 	"Knight" = SKILL_LEVEL_JOURNEYMAN,
-	"Sergeant" = SKILL_LEVEL_JOURNEYMAN,
-	"Man at Arms" = SKILL_LEVEL_JOURNEYMAN,
-	"Watch Captain" = SKILL_LEVEL_JOURNEYMAN,
-	"City Guard" = SKILL_LEVEL_JOURNEYMAN,
-	"Master Warden" = SKILL_LEVEL_JOURNEYMAN,
-	"Warden" = SKILL_LEVEL_JOURNEYMAN,
-	"Vanguard" = SKILL_LEVEL_JOURNEYMAN,
-	"Veteran" = SKILL_LEVEL_JOURNEYMAN,
-	"Retainer" = SKILL_LEVEL_JOURNEYMAN,
-	"Dungeoneer" = SKILL_LEVEL_JOURNEYMAN,
 	"Inquisitor" = SKILL_LEVEL_JOURNEYMAN,
 	"Orthodoxist" = SKILL_LEVEL_JOURNEYMAN,
-	"Mercenary" = SKILL_LEVEL_JOURNEYMAN,
 	"Court Agent" = SKILL_LEVEL_JOURNEYMAN,
 	"Assassin" = SKILL_LEVEL_JOURNEYMAN,
 	"Bandit" = SKILL_LEVEL_JOURNEYMAN,
@@ -91,9 +79,22 @@ GLOBAL_LIST_INIT(ww2_firearms_by_job, list(
 	"Azeb" = SKILL_LEVEL_JOURNEYMAN,
 	"Azeb Agha" = SKILL_LEVEL_JOURNEYMAN,
 	"Slave Master" = SKILL_LEVEL_JOURNEYMAN,
+	// Soldiers by trade: the whole garrison but its squires, and every mercenary.
+	"Sergeant" = SKILL_LEVEL_EXPERT,
+	"Man at Arms" = SKILL_LEVEL_EXPERT,
+	"Watch Captain" = SKILL_LEVEL_EXPERT,
+	"City Guard" = SKILL_LEVEL_EXPERT,
+	"Master Warden" = SKILL_LEVEL_EXPERT,
+	"Warden" = SKILL_LEVEL_EXPERT,
+	"Vanguard" = SKILL_LEVEL_EXPERT,
+	"Veteran" = SKILL_LEVEL_EXPERT,
+	"Rookie" = SKILL_LEVEL_EXPERT,
+	"Retainer" = SKILL_LEVEL_EXPERT,
+	"Dungeoneer" = SKILL_LEVEL_EXPERT,
+	"Mercenary" = SKILL_LEVEL_EXPERT,
 ))
 
-/// Guards whose bow or crossbow training (Journeyman or better) carries over to Expert firearms.
+/// Guards whose bow or crossbow training (Journeyman or better) carries over to Expert firearms. Most of them start as Experts anyway.
 GLOBAL_LIST_INIT(ww2_marksman_guards, list(
 	"Knight Captain", "Knight", "Sergeant", "Man at Arms", "Watch Captain", "City Guard",
 	"Master Warden", "Warden", "Vanguard", "Veteran", "Retainer",
