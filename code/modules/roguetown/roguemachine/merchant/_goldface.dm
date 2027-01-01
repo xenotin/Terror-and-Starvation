@@ -82,6 +82,7 @@
 		"Armor (Exotic)",
 		"Ammunition",
 		"Firearms",
+		"Fortifications",
 		"Potions",
 		"Weapons (Ranged)",
 		"Weapons (Iron and Shields)",

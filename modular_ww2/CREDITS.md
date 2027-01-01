@@ -7,7 +7,7 @@ Covers everything in `modular_ww2`, plus the changes this module makes to other 
 | Source | What came from it |
 |---|---|
 | [Ratwood 2.0](https://github.com/Rotwood-Vale/Ratwood-2.0) | The base game |
-| [TEMPERANCE13](https://github.com/zeratino/TEMPERANCE13) | The firearms, ammunition, magazines and gun stats; the grenades and charges in `code/explosives.dm`; the ammo pouch in `code/ammo/ammo_pouch.dm`; the machines in `code/robots.dm`; the rule for subtracting armor from bullet damage; limb health; artery and fracture bleed rates |
+| [TEMPERANCE13](https://github.com/zeratino/TEMPERANCE13) | The firearms, ammunition, magazines and gun stats; the grenades and charges in `code/explosives.dm`; the ammo pouch in `code/ammo/ammo_pouch.dm`; the machines in `code/robots.dm`; the earthworks, sandbags, barbed wire and entrenching tool in `code/trenches.dm`; the rule for subtracting armor from bullet damage; limb health; artery and fracture bleed rates |
 | [tgstation](https://github.com/tgstation/tgstation) | The changeling in `code/changeling` and its Cellular Emporium; the MODsuit design that `code/casket` is modelled on; the balloon drop in `code/requisition.dm`, and the idea of free orders with a cooldown |
 | [NovaSector](https://github.com/NovaSector/NovaSector) | The blue and green trail of the Warp power, from the drug "TWitch" |
 | [IS12-Warfare](https://github.com/Project-IS12/IS12-Warfare) | Bullet speed and near-miss suppression, adapted in `code/ammo/suppression.dm`; gun condition and jams, adapted in `code/guns/jamming.dm`; the idea of the barrage in `code/blockhouse.dm` |
