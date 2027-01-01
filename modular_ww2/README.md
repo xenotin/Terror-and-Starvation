@@ -15,7 +15,7 @@ Code is AGPL-3.0; Temperance's licence text and copyright notice are kept in LIC
 - `code/merchant_*.dm`: GOLDFACE stock, in the "Firearms" and "Ammunition" categories. Prices go up by tier: revolvers, pistols, rifles and shotguns, submachine guns, light machine guns. Each rolls up to 10% either way every round.
 - `code/robots.dm`: machines with guns. An ambush is 10% likely to be one to three of them instead of the usual locals (`GLOB.robot_ambush_pct` in `code/modules/mob/living/ambush.dm`).
 - `code/blockhouse.dm`: the PILLBOX, a boss that is 1% of all ambushes (`GLOB.pillbox_ambush_pct`, same file). Its shell, horn and loot are tuned at the top of the file.
-- `code/tax_stamp.dm`: the GOLDFACE sells guns and ammunition with a Crown serial number for 35% more; the BRASSFACE sells them without one for 10% more.
+- `code/tax_stamp.dm`: the GOLDFACE sells guns and ammunition with a Crown serial number for 35% more; the BRASSFACE sells them without one for 10% more. Guns people arrive with carry the serial number too, except the Bathmaster's. The bandits' hoard has none.
 - `code/role_arms.dm`: each role's firearms skill, and the gun and ammunition it starts with. Edit the lists there, not the job files.
 - `code/ammo/ammo_pouch.dm`: `/obj/item/storage/belt/rogue/pouch/ammo`, which holds only ammunition, the green ammo boxes, and the craftable ammo belts and rigs (`/obj/item/storage/belt/rogue/leather/ammo`). What fills each box is in `code/merchant_ammunition.dm`.
 - `code/requisition.dm`: the Royal Armory's requisition machine. Everything it sends, and the cooldown after each order, is listed at the top.

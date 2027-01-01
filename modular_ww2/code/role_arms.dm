@@ -111,6 +111,11 @@ GLOBAL_LIST_INIT(ww2_gunless_classes, list(
 	/datum/advclass/mercenary/warscholar/vizier,
 ))
 
+/// Jobs whose starting gun and ammunition never went past the Crown. Everyone else's carry its stamp, see tax_stamp.dm.
+GLOBAL_LIST_INIT(ww2_unstamped_jobs, list(
+	"Bathmaster",
+))
+
 /// What a job is handed on arrival. One of `arms` is picked; each gun starts loaded and brings its own entry in `ammunition`.
 /datum/ww2_issue
 	/// Job titles this applies to.
@@ -595,7 +600,10 @@ GLOBAL_LIST_INIT(ww2_gunless_classes, list(
 		return
 	recipient.ww2_shoulder_weapons() // so there is a hand free for the gun
 	var/gun_type = arms[choice]
-	recipient.ww2_stow(new gun_type(ground))
+	var/stamped = !(recipient.job in GLOB.ww2_unstamped_jobs)
+	var/obj/item/gun/ballistic/modern/firearm = new gun_type(ground)
+	firearm.set_crown_stamp(stamped)
+	recipient.ww2_stow(firearm)
 
 	var/obj/item/storage/belt/rogue/pouch/ammo/ammo_pouch
 	var/list/supplies = ammunition[gun_type]
@@ -604,6 +612,7 @@ GLOBAL_LIST_INIT(ww2_gunless_classes, list(
 	for(var/supply_type in supplies)
 		for(var/i in 1 to supplies[supply_type])
 			var/obj/item/supply = new supply_type(ground)
+			supply.set_crown_stamp(stamped)
 			if(ammo_pouch && SEND_SIGNAL(ammo_pouch, COMSIG_TRY_STORAGE_INSERT, supply, null, TRUE))
 				continue
 			recipient.ww2_stow(supply)

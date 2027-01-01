@@ -83,6 +83,9 @@
 		for(l=1,l<=shoplength,l++)
 			var/pathi = pick(PA.contains)
 			var/atom/hmasteritem = new pathi(get_turf(M))
+			if(isitem(hmasteritem))
+				var/obj/item/contraband = hmasteritem
+				contraband.set_crown_stamp(FALSE) // only marks guns and ammunition, see modular_ww2/code/tax_stamp.dm
 			hmasteritem.flags_1 |= HOARDMASTER_SPAWNED_1
 			if(istype(hmasteritem, /obj/item))
 				var/obj/item/newitem = hmasteritem
