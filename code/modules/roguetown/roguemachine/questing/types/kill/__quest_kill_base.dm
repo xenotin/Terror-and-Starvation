@@ -204,6 +204,7 @@
 		if(ishuman(new_mob))
 			var/mob/living/carbon/human/human = new_mob
 			human.flee_in_pain = FALSE	//Fleeing into the dark, often through water or reeds is not very fun for players.
+			arm_spawned_human(human)
 		// Suppress AI scanning while dormant inside the spawn_effect — without this the AI tries
 		// to build a proximity field while not on a turf, fails, and stays catatonic forever.
 		ADD_TRAIT(new_mob, TRAIT_FRESHSPAWN, "[type]")

@@ -1,5 +1,6 @@
 // A few of the people who ambush travellers carry a small gun. They shoot while closing in, and fight as usual once it is empty.
 // How many is GLOB.armed_ambusher_pct in code/modules/mob/living/ambush.dm.
+// The same goes for the raiders of a blockade contract, see the bottom of this file.
 
 /// Nothing bigger than 9mm.
 GLOBAL_LIST_INIT(ww2_ambusher_guns, list(
@@ -9,6 +10,16 @@ GLOBAL_LIST_INIT(ww2_ambusher_guns, list(
 	/obj/item/gun/ballistic/modern/action/pistol/harland = 2,
 	/obj/item/gun/ballistic/modern/action/pistol/offiseroluger = 1,
 	/obj/item/gun/ballistic/modern/action/pistol/luger = 1,
+))
+
+/// Chance for each raider of a blockade contract to carry a small gun.
+GLOBAL_VAR_INIT(armed_blockader_pct, 10)
+
+/// For those raiders. Only calibers below 9mm.
+GLOBAL_LIST_INIT(ww2_blockader_guns, list(
+	/obj/item/gun/ballistic/modern/revolver/mercy = 1,
+	/obj/item/gun/ballistic/modern/revolver/snub = 1,
+	/obj/item/gun/ballistic/modern/action/pistol/jackal = 1,
 ))
 
 /// Too dumb or too dead for guns. Includes everything below these.
@@ -31,11 +42,11 @@ GLOBAL_LIST_INIT(ww2_gunless_ambushers, typecacheof(list(
 	QDEL_NULL(ambusher_gun)
 	return ..()
 
-/// Called for everyone who spawns in an ambush. Most come away with nothing.
-/mob/living/carbon/human/proc/roll_ambusher_gun()
-	if(ambusher_gun || is_type_in_typecache(src, GLOB.ww2_gunless_ambushers) || !prob(GLOB.armed_ambusher_pct))
+/// Called for everyone who spawns in an ambush or a blockade. Most come away with nothing.
+/mob/living/carbon/human/proc/roll_ambusher_gun(chance = GLOB.armed_ambusher_pct, list/guns = GLOB.ww2_ambusher_guns)
+	if(ambusher_gun || is_type_in_typecache(src, GLOB.ww2_gunless_ambushers) || !prob(chance))
 		return
-	var/gun_type = pickweight(GLOB.ww2_ambusher_guns)
+	var/gun_type = pickweight(guns)
 	ambusher_gun = new gun_type(src)
 	ambusher_gun.condition = rand(12, 30) // "filthy", so it jams a lot
 	ambusher_gun.set_crown_stamp(FALSE)
@@ -123,3 +134,14 @@ GLOBAL_LIST_INIT(ww2_gunless_ambushers, typecacheof(list(
 			else if(obstacle.density)
 				return FALSE
 	return TRUE
+
+/// Called for each person a kill contract spawns.
+/datum/quest/kill/proc/arm_spawned_human(mob/living/carbon/human/spawned_human)
+	return
+
+/datum/quest/kill/blockade_defense/arm_spawned_human(mob/living/carbon/human/spawned_human)
+	spawned_human.roll_ambusher_gun(GLOB.armed_blockader_pct, GLOB.ww2_blockader_guns)
+
+/// A contract of its own that only borrows the blockade's waves.
+/datum/quest/kill/blockade_defense/hoard_recovery/arm_spawned_human(mob/living/carbon/human/spawned_human)
+	return
