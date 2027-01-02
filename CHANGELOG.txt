@@ -11,6 +11,9 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  07:49  Pistols, slugs and other lighter rounds wear down sacrificial armor twice
+         as fast. A cuirass breaks in 15 hits from a .44 instead of 30. Goblin plate
+         and changeling chitin follow. Rifles are unchanged.
   07:46  Steel plate has 650 integrity, down from 700. Sacrificial cuirasses and
          goblin plate are raised from 420 to match it. Dragonhide is 650 too.
   07:45  The casket's EXHUMATION armor has less integrity: 1800 for the plate, 1500
