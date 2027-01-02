@@ -13,16 +13,16 @@ GLOBAL_LIST_INIT(god_name_styles, list(
 	"Baotha" = "color:#ff6ad5;text-shadow:0 0 4px #d1149a,0 0 9px #7a005a;",
 	"Psydon" = "color:#c4e6ff;text-shadow:0 0 3px #5cb4ff,0 0 8px #2b8cff,0 0 14px #1a6cff;",
 	// The Ten
-	"Astrata" = "color:#fff3c4;text-shadow:0 0 4px #ffb347,0 0 9px #e07b00;",
-	"Noc" = "color:#b9ccff;text-shadow:0 0 4px #5a78d6,0 0 9px #24357a;",
-	"Dendor" = "color:#7ed957;text-shadow:0 0 4px #3a7d22,0 0 9px #1d4210;",
-	"Abyssor" = "color:#3fd0d9;text-shadow:0 0 4px #0c7f94,0 0 9px #06404f;",
-	"Ravox" = "color:#e3e9ee;text-shadow:0 0 4px #8d2f2f,0 0 9px #4a1414;",
-	"Necra" = "color:#a9a3b8;text-shadow:0 0 4px #55506a,0 0 9px #1c1a26;",
-	"Xylix" = "color:#ff9f43;text-shadow:0 0 4px #a34b00,0 0 9px #4d2300;",
-	"Pestra" = "color:#c6d63a;text-shadow:0 0 4px #6f7d0e,0 0 9px #383f05;",
-	"Malum" = "color:#ff7b2e;text-shadow:0 0 4px #b33600,0 0 9px #5e1a00;",
-	"Eora" = "color:#ffc2cf;text-shadow:0 0 4px #d9637f,0 0 9px #82304a;",
+	"Astrata" = "color:#f2ebd1;text-shadow:0 0 4px #d6ac70,0 0 9px #ae7632;",
+	"Noc" = "color:#c9d3ef;text-shadow:0 0 4px #7686ba,0 0 9px #374167;",
+	"Dendor" = "color:#8abc74;text-shadow:0 0 4px #446936,0 0 9px #22371b;",
+	"Abyssor" = "color:#62b1b6;text-shadow:0 0 4px #2b6a75,0 0 9px #16363f;",
+	"Ravox" = "color:#e5e9ec;text-shadow:0 0 4px #784444,0 0 9px #3e2020;",
+	"Necra" = "color:#aba8b3;text-shadow:0 0 4px #595664,0 0 9px #1e1d23;",
+	"Xylix" = "color:#d5a06d;text-shadow:0 0 4px #7e4e25,0 0 9px #3c2511;",
+	"Pestra" = "color:#aab35d;text-shadow:0 0 4px #5c6427,0 0 9px #2e3212;",
+	"Malum" = "color:#d0875d;text-shadow:0 0 4px #8b4628,0 0 9px #492315;",
+	"Eora" = "color:#f1d0d7;text-shadow:0 0 4px #be7e8d,0 0 9px #704251;",
 ))
 
 /// The ones that are enemies of everybody else's gods.
@@ -114,7 +114,7 @@ GLOBAL_LIST_INIT(ascendant_names, list("Zizo", "Graggar", "Matthios", "Baotha"))
 			animate(alpha = 255, time = 6)
 			animate(pixel_y = rest, color = "#ffffff", alpha = 150, time = 10, easing = SINE_EASING)
 		if("Astrata") // rises and brightens like the sun
-			animate(message, pixel_y = rest + 3, color = "#fff0b8", alpha = 255, time = 9, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			animate(message, pixel_y = rest + 3, color = "#efe7c8", alpha = 255, time = 9, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
 			animate(pixel_y = rest, color = "#ffffff", alpha = 150, time = 9, easing = SINE_EASING)
 
 /// What wavers: floors, walls and everything standing on them. Not the screen's buttons.
