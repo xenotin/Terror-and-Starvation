@@ -1,6 +1,6 @@
 /datum/advclass/sfighter
 	townie_contract_gate_exempt = TRUE
-	name = "Battlemaster"
+	name = "Drillmaster"
 	tutorial = "You are a seasoned weapon specialist, clad in maille, with years of experience in warfare and battle under your belt."
 	allowed_sexes = list(MALE, FEMALE)
 	allowed_races = RACES_ALL_KINDS
@@ -206,7 +206,7 @@
 		)
 
 /datum/advclass/sfighter/barbarian
-	name = "Barbarian"
+	name = "Brawler"
 	tutorial = "You are a brutal warrior, who has foregone armor in favor of pure strength. Crush your enemies, see them driven before you, and hear the lamentations of their women! Oh, and you can specialize in unarmed combat and wrestling."
 	outfit = /datum/outfit/job/roguetown/adventurer/barbarian
 	allowed_races = ALL_BUT_BLOODLESS
@@ -351,7 +351,7 @@
 		)
 
 /datum/advclass/sfighter/ironclad
-	name = "Ironclad"
+	name = "Shock Trooper"
 	tutorial = "You are a warrior who puts their trust in durable armor. The best offense is a good defense."
 	outfit = /datum/outfit/job/roguetown/adventurer/ironclad
 	traits_applied = list(TRAIT_STEELHEARTED, TRAIT_HEAVYARMOR)

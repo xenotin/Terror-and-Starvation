@@ -1,5 +1,5 @@
 /datum/advclass/assassin_poisoner
-	name = "Assassin - Poisoner"
+	name = "Saboteur - Poisoner"
 	tutorial = "You've known you way around poisons, natural or man-made, for most of your life. From brewing antidotes, to creating lethal mixes. You blend in well in even noble courts as a medicine man, hiding your true inentions.."
 	allowed_sexes = list(MALE, FEMALE)
 	allowed_races = RACES_ALL_KINDS

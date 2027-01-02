@@ -75,7 +75,7 @@
 					H.mind.person_knows_me(MF)
 
 /datum/advclass/captain/infantry
-	name = "Knight Captain"
+	name = "Knight-Colonel"
 	tutorial = "You've fought shoulder to shoulder with the realm's worthiest Knights while embedded directly within \
 	massed infantry formations. As a peerless armed combatant and tactician both, you are a formidable presence \
 	on any battlefield."

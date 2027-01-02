@@ -24,7 +24,7 @@ Code is AGPL-3.0; Temperance's licence text and copyright notice are kept in LIC
 - `code/guns/_base.dm` and `species.dm`: any modern gun that goes on the back can also be slung in the cloak slot (`slings_in_cloak_slot()`).
 - `code/firearm_registry.dm`: firearms are paid for from the buyer's nervelock account, and each sale is logged with name, firearm and serial number for the steward's nerve master (`GLOB.ww2_firearm_registry`).
 - `code/tax_stamp.dm`: the SILVERFACE sells guns, and the GOLDFACE ammunition, with a Crown serial number for 35% more; the BRASSFACE sells them without one for 10% more. Guns people arrive with carry the serial number too, except those of the Bathmaster and the Thug class. The bandits' hoard has none.
-- `code/role_names.dm`: the modern name of each role. Only what players read changes; the code still goes by the old job titles. Mercenary classes are renamed in their own files.
+- `code/role_names.dm`: the modern name of each role. Only what players read changes; the code still goes by the old job titles. Sub-classes are renamed in their own job files, and hoardmaster.dm goes by the names of the bandit ones.
 - `code/role_arms.dm`: each role's firearms skill, and the gun and ammunition it starts with. Edit the lists there, not the job files.
 - `code/ammo/ammo_pouch.dm`: `/obj/item/storage/belt/rogue/pouch/ammo`, which holds only ammunition, the green ammo boxes, and the craftable ammo belts and rigs (`/obj/item/storage/belt/rogue/leather/ammo`). What fills each box is in `code/merchant_ammunition.dm`.
 - `code/requisition.dm`: the Royal Armory's requisition machine. Everything it sends, and the cooldown after each order, is listed at the top.

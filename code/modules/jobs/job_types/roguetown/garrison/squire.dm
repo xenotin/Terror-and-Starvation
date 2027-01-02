@@ -47,7 +47,7 @@
 		addtimer(CALLBACK(L, TYPE_PROC_REF(/mob, cloak_and_title_setup)), 50)
 
 /datum/advclass/squire/lancer
-	name = "Lancer Squire"
+	name = "Lancer Cadet"
 	tutorial = "A hopeful for the next generation of knightly mounted lancers and infantry pike specialists, \
 	your training with polearms sets you apart from other squires."
 	outfit = /datum/outfit/job/roguetown/squire/lancer
@@ -102,7 +102,7 @@
 		)
 
 /datum/advclass/squire/footman
-	name = "Footman Squire"
+	name = "Infantry Cadet"
 	tutorial = "Your training has been singularly focused on the intricacies of sword, a weapon whose versatility \
 	belies the difficulty of its use."
 	outfit = /datum/outfit/job/roguetown/squire/footman
@@ -166,7 +166,7 @@
 				beltr = /obj/item/rogueweapon/mace/cudgel
 
 /datum/advclass/squire/skirmisher
-	name = "Irregular Squire"
+	name = "Scout Cadet"
 	tutorial = "As militaries become more flexible and tactics more moderne the importance of irregular troops \
 	has become more apparent, and hopefuls such as yourself have been trained into the future of elite skirmisher \
 	troops."

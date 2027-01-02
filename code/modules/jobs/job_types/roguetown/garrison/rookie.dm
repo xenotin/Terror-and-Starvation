@@ -44,7 +44,7 @@
 
 
 /datum/advclass/rookie/frontline
-	name = "Frontline Recruit"
+	name = "Frontline Conscript"
 	tutorial = "The quickest way to learn is also the deadliest."
 	outfit = /datum/outfit/job/roguetown/rookie/footman
 
@@ -118,7 +118,7 @@
 				backl = /obj/item/rogueweapon/scabbard/gwstrap
 
 /datum/advclass/rookie/backline
-	name = "Backline Recruit"
+	name = "Rear-Line Conscript"
 	tutorial = "Keep your distance, watch carefully, and stick 'em when they ain't lookin'"
 	outfit = /datum/outfit/job/roguetown/rookie/skirmisher
 

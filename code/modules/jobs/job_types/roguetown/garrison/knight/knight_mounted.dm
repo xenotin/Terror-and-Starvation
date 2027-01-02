@@ -1,5 +1,5 @@
 /datum/advclass/knight/mountedknight
-	name = "Mounted Knight"
+	name = "Cavalry Officer"
 	tutorial = "You are the picture-perfect knight from a high tale, knowledgeable in riding steeds into battle. \
 	You specialize in weapons most useful on a saiga including swords, polearms, and bows."
 	outfit = /datum/outfit/job/roguetown/knight/mountedknight

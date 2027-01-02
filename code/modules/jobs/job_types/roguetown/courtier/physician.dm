@@ -30,7 +30,7 @@
 	spells = list(/obj/effect/proc_holder/spell/invoked/takeapprentice)
 
 /datum/advclass/physician
-	name = "Head Physician"
+	name = "Surgeon-General"
 	tutorial = "You are a master physician and the current head of the clinic. \
 		Oversee your clinic and the apothecaries under you. \
 		As a member of the upper class, expect to treat nobility. You have access to accommodate this."

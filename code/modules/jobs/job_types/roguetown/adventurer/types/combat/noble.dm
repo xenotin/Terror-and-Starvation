@@ -65,7 +65,7 @@
 		H.AddSpell(new /obj/effect/proc_holder/spell/self/choose_riding_virtue_mount)
 
 /datum/advclass/noble/knighte
-	name = "Knight Errant"
+	name = "Wandering Officer"
 	tutorial = "You are a knight from a distant land, a scion of a noble house visiting these lands for one reason or another."
 	outfit = /datum/outfit/job/roguetown/adventurer/knighte
 	subclass_social_rank = SOCIAL_RANK_MINOR_NOBLE
@@ -190,7 +190,7 @@
 		H.AddSpell(new /obj/effect/proc_holder/spell/self/choose_riding_virtue_mount)
 
 /datum/advclass/noble/squire
-	name = "Squire Errant"
+	name = "Wandering Cadet"
 	tutorial = "You are a squire who has traveled far in search of a master to train you and a lord to knight you."
 	outfit = /datum/outfit/job/roguetown/adventurer/squire
 	subclass_social_rank = SOCIAL_RANK_PEASANT

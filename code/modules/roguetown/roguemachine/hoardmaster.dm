@@ -104,11 +104,11 @@
 	switch(user.advjob)
 		if("Brigand")
 			. += "Brigand"
-		if("Sellsword")
+		if("Hired Gun")
 			. += "Sellsword"
 		if("Sawbones")
 			. += "Sawbones"
-		if("Hedge Knight")
+		if("Renegade Officer")
 			. += "Knight"
 		if("Hedge Mage")
 			. += "Mage"

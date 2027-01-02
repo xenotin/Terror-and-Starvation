@@ -1,5 +1,5 @@
 /datum/advclass/knight/heavy
-	name = "Heavy Knight"
+	name = "Cuirassier Officer"
 	tutorial = "You've trained thoroughly and hit far harder than most - masterfully proficient in swords, axes, maces or polearms. \
 	People may fear the mounted knights, but they should truly fear those who come off their mount..."
 	outfit = /datum/outfit/job/roguetown/knight/heavy

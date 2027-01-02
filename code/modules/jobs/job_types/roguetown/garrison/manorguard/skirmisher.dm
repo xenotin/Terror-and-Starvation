@@ -2,7 +2,7 @@
 // In exchange for martial skills beyond ranged, they can now set traps, too.
 // Footman gets expert in a good bit of martial with STR. Cavalry gets a saiga and CON/WIL setup.
 /datum/advclass/manorguard/skirmisher
-	name = "Skirmisher"
+	name = "Scout"
 	tutorial = "You are a professional soldier of the realm, specializing in ranged implements. You sport a keen eye, looking for your enemies weaknesses."
 	outfit = /datum/outfit/job/roguetown/manorguard/skirmisher
 

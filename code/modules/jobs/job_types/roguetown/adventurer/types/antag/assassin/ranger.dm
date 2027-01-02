@@ -1,5 +1,5 @@
 /datum/advclass/assassin_ranger
-	name = "Assassin - Ranger"
+	name = "Saboteur - Marksman"
 	tutorial = "You spent your life tracking the biggest game of all - mortal men. The direbears you've killed do not even compare to the men you've felled. Track your pray, put down the feral dog, and get your pay.."
 	allowed_sexes = list(MALE, FEMALE)
 	allowed_races = RACES_ALL_KINDS

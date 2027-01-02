@@ -51,7 +51,7 @@
 	job_bitflag = BITFLAG_GARRISON
 
 /datum/advclass/dungeoneer
-	name = "Dungeoneer"
+	name = "Gaoler"
 	tutorial = "Penance, filthy sense of sadism or a queer outlook on justice, something has led you to don the shunned mask and fulfill the whims of the your patron ruler. Their whims are your guidance, as you've no 'moral quandaries' to care for."
 	outfit = /datum/outfit/job/roguetown/dungeoneer/base
 

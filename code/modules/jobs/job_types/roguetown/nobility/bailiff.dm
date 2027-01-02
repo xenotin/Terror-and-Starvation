@@ -54,7 +54,7 @@
 	add_verb(H, list(/mob/living/carbon/human/proc/request_outlaw, /mob/living/carbon/human/proc/request_law, /mob/living/carbon/human/proc/request_law_removal, /mob/living/carbon/human/proc/request_purge))
 
 /datum/advclass/marshal/classic
-	name = "Marshal"	//One focused on crossbows and maces. And knives. Just in case.
+	name = "Field Marshal"	//One focused on crossbows and maces. And knives. Just in case.
 	tutorial = "You've spent your daes in the courts and garrisons of the city. You've studied the law tome from back to front and enforce your word with the iron hand of justice, and the iron mace in your hands. More men have spent days rotting in the dungeon than that Knight Commander could ever have claimed, and every person in the realm respects your authority in matters of law and order."
 	outfit = /datum/outfit/job/roguetown/marshal/classic
 
@@ -92,7 +92,7 @@
 	head = /obj/item/clothing/head/roguetown/chaperon/noble/bailiff
 
 /datum/advclass/marshal/kcommander
-	name = "Knight Commander"	//One focused on swords and better riding. You get SOME knives skill too but swords are better in general.
+	name = "General of the Household"	//One focused on swords and better riding. You get SOME knives skill too but swords are better in general.
 	tutorial = "You spent your daes as a dutiful knight in the service of the crown. Earning your accolades through military tactics and victories, you're reknown for your warfaring. Now retired from your days afield, you enforce the same iron law you once practiced at war in your home. You run the garrison, knights and the town's laws with a military strictness, and no-one can claim you are weaker on crime than any of those weak Marshals."
 	outfit = /datum/outfit/job/roguetown/marshal/kcommander
 

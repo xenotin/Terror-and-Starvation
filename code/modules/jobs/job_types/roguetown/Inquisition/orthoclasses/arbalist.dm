@@ -4,7 +4,7 @@
 //He gets a big 'fuck off' crossbow.
 //Entirely focused around range. Knives for good measure.
 /datum/advclass/arbalist
-	name = "Arbalist"
+	name = "Trench Gunner"
 	tutorial = "They'd pulled you from the line. To be a Confessor was your fate. Now? You're one of the Inquisitor's sharpest, of eye and steady hand alike. \
 	Armed with your beloved sauterelle, you'll drive back the dark. One stake at a time."
 	allowed_sexes = list(MALE, FEMALE)

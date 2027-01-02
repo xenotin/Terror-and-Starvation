@@ -64,7 +64,7 @@
 			spare.forceMove(get_turf(H))
 
 /datum/advclass/warden/ranger
-	name = "Ranger"
+	name = "Jäger Marksman"
 	tutorial = "You are a ranger, a hunter who volunteered to become a part of the wardens. You have great experience using bows."
 	outfit = /datum/outfit/job/roguetown/warden/ranger
 	category_tags = list(CTAG_WARDEN)
@@ -141,7 +141,7 @@
 			mask = hoods[hoodchoice]
 
 /datum/advclass/warden/forester
-	name = "Forester"
+	name = "Jäger Woodsman"
 	tutorial = "You are a forester, a woodsman who volunteered to become a part of the wardens. You have experience in the axe and the spear."
 	outfit = /datum/outfit/job/roguetown/warden/forester
 	category_tags = list(CTAG_WARDEN)

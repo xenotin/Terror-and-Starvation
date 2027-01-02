@@ -30,7 +30,7 @@
 	)
 
 /datum/advclass/servant/servant
-	name = "Servant"
+	name = "House Servant"
 	tutorial = "You are a humdrum servant, dressed the part; lowly and best out of sight. It's practical, however."
 	outfit = /datum/outfit/job/roguetown/servant/servant
 	category_tags = list(CTAG_SERVANT)

@@ -61,7 +61,7 @@
 	id = /obj/item/scomstone/bad/garrison
 
 /datum/advclass/guardsman/cityguard
-	name = "City Guard"
+	name = "City Gendarme"
 	tutorial = "Responsible for the safety of the city and the enforcement of the law, \
 	you patrol the city streets, on the look out for crime and disorder. \
 	Armed with chains and a trusty beating stick, you are charged with catching \

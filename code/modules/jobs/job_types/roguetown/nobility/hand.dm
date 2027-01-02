@@ -49,7 +49,7 @@
 
 //Blademaster Hand start
 /datum/advclass/hand/blademaster
-	name = "Blademaster"
+	name = "Chief of Staff"
 	tutorial = "You have played blademaster and strategist to the Noble-Family for so long that you are a master tactician, something you exploit with potent conviction. Let no man ever forget whose ear you whisper into. You've killed more men with swords than any spymaster could ever claim to."
 	outfit = /datum/outfit/job/roguetown/hand/blademaster
 

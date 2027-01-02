@@ -4,7 +4,7 @@
 //The stats are middling, as a result. Really bad, honestly.
 //No armour trait, but gets crit resist. STAY STANDING!!!
 /datum/advclass/manorguard/standard_bearer
-	name = "Standard Bearer"
+	name = "Colour Bearer"
 	tutorial = "You're the sergeant's second, entrusted with the keep's standard when you sally out into battle. \
 	Your fellow soldiers know to rally around you, should you keep it safe."
 	outfit = /datum/outfit/job/roguetown/manorguard/standard_bearer

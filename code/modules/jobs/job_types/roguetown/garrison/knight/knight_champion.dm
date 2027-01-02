@@ -1,5 +1,5 @@
 /datum/advclass/knight/irregularknight
-	name = "Royal Champion"
+	name = "Irregular Officer"
 	tutorial = "Your skillset is abnormal for a knight. \
 	Your swift maneuvers and masterful technique impress both lords and ladies alike, and you have a preference for quicker, more elegant blades. \
 	While you are an effective fighting force in medium armor, your evasive skills will only truly shine if you don even lighter protection."

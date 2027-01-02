@@ -1,6 +1,6 @@
 // special old class ported from RW1
 /datum/advclass/manorguard/retainer
-	name = "Retainer"
+	name = "Old Guardsman"
 	tutorial = "You are an aging man-at-arms who has spent decades in faithful service. Though the vigor of youth has faded, discipline and experience remain."
 	outfit = /datum/outfit/job/roguetown/manorguard/retainer
 	allowed_ages = list(AGE_OLD)

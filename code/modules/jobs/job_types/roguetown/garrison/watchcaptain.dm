@@ -45,7 +45,7 @@
 	id = /obj/item/scomstone/garrison
 
 /datum/advclass/watchcaptain/watchcaptain
-	name = "Watch Captain"
+	name = "Gendarme Captain"
 	tutorial = "You are the most experienced of the City Watch, leading the city watchmen in maintaining order in hightown and attending to threats and crimes below the keep's attention. \
 				See to those brave city watchmen under your command and fill in the gaps knights leave in their wake. Obey the orders of the Knight-Captain and the Crown."
 	outfit = /datum/outfit/job/roguetown/watchcaptain/watchcaptain

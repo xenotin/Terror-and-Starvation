@@ -83,7 +83,7 @@
 
 /datum/advclass/baron/landed_knight
 	parent_type = /datum/advclass
-	name = "Landed Knight"
+	name = "Landed Officer"
 	tutorial = "Rewarded with land for your noble service you have changed from wielding the sword to wielding the pen."
 	outfit = /datum/outfit/job/roguetown/baron/landed_knight
 	category_tags = list(CTAG_BARON)

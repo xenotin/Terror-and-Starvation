@@ -1,5 +1,5 @@
 /datum/advclass/wretch/deserter_knight
-	name = "Disgraced Knight"
+	name = "Court-Martialed Officer"
 	tutorial = "You were once a venerated and revered knight - now, a traitor who abandoned your liege. You lyve the lyfe of an outlaw, shunned and looked down upon by society."
 	allowed_sexes = list(MALE, FEMALE)
 	allowed_races = ACCEPTED_RACES

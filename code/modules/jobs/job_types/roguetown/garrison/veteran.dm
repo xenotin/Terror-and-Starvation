@@ -47,7 +47,7 @@
 
 
 /datum/advclass/veteran/battlemaster
-	name = "Veteran Battlemaster"
+	name = "Old Drillmaster"
 	tutorial = "You have served under a hundred masters, some good, some bad. You were a general once. A marshal, a captain. To some a hero, others a monster. Something of the sorts. You made strategies, tactics, new innovations of war. A thousand new ways for one man to kill another. It still keeps you up at night."
 	outfit = /datum/outfit/job/roguetown/vet/battlemaster
 	cmode_music = 'sound/music/cmode/towner/combat_retired.ogg'
@@ -156,7 +156,7 @@
 				H.adjust_skillrank_up_to(/datum/skill/misc/swimming, SKILL_LEVEL_EXPERT, TRUE)
 
 /datum/advclass/veteran/footman
-	name = "Retired Footman"
+	name = "Retired Rifleman"
 	tutorial = "You served on the fields of battle as no heroic knight steadfast in shining armor, but a mere mortal clad in whatever cheap armor coin could buy. You fought in formation as a member of a unit, and through discipline, have won numerous battles. Maybe one day you even served as the captain of your unit. You specialize in polearms and bows."
 	outfit = /datum/outfit/job/roguetown/vet/footman
 
@@ -262,7 +262,7 @@
 
 
 /datum/advclass/veteran/calvaryman
-	name = "Tarnished Knight"
+	name = "Tarnished Cavalry Officer"
 	tutorial = "You were once a member of a knightly calvary regiment, a prestigious title. You were ontop of the world, the townspeople rejoiced when you rode through their streets. Now, all you can hear is the screams of your brothers-in-arms as they fell. You specialize in mounted warfare."
 	outfit = /datum/outfit/job/roguetown/vet/calvaryman
 
@@ -371,7 +371,7 @@
 		H.AddSpell(new /obj/effect/proc_holder/spell/self/choose_riding_virtue_mount)
 
 /datum/advclass/veteran/merc
-	name = "Retired Mercenary"
+	name = "Retired Legionnaire"
 	tutorial = "You were a sell-sword, a warrior of coin. Your pockets were never light, you always had a warm place to stay and food in your belly, but you knew that every battle could be your last. You're the last of your unit, and you can't help but regret it. You specialize in swords and polearms, or axes and polearms."
 	outfit = /datum/outfit/job/roguetown/vet/merc
 

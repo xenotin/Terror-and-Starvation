@@ -28,7 +28,7 @@
 
 
 /datum/advclass/gapprentice
-	name = "Guild Apprentice"
+	name = "Apprentice Machinist"
 	tutorial = "Long hours and back-breaking work wouldnt even describe a quarter of what you do in a day for your Master. Its exhausting, filthy and you dont get much freetime: but someday youll get your own smithy, and youll have TWICE as many apprentices as your master does."
 	outfit = /datum/outfit/job/roguetown/gapprentice/basic
 	cmode_music = 'sound/music/cmode/towner/combat_towner3.ogg'

@@ -1,5 +1,5 @@
 /datum/advclass/knight/footknight
-	name = "Foot Knight"
+	name = "Dismounted Officer"
 	tutorial = "You are accustomed to traditional foot-soldiery, masterfully proficient in swords, flails, maces, or axes. \
 	Your fortitude and mastery with the versatile combination of a shield and weapon makes you a fearsome opponent to take down!"
 	outfit = /datum/outfit/job/roguetown/knight/footknight

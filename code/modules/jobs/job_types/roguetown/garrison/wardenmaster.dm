@@ -59,7 +59,7 @@
 
 //Rare-ish anti-armor two hander sword. Kinda alternative of a bastard sword type. Could be cool.
 /datum/advclass/wardenmaster/wardenmaster
-	name = "Master Warden"
+	name = "Jägermeister"
 	tutorial = "You are a not just anybody but the Master Warden of the lowtown fortress. While you may have started as some peasant or mercenary, you have advanced through the ranks to that of someone who commands respect and wields it. Take up arms, WARDENMASTER!"
 	outfit = /datum/outfit/job/roguetown/wardenmaster/wardenmaster
 

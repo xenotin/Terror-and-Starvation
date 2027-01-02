@@ -56,7 +56,7 @@
 	job_bitflag = BITFLAG_GARRISON
 
 /datum/advclass/vanguard/archer
-	name = "Vanguard Archer"
+	name = "Raider Marksman"
 	tutorial = "You are well versed in the ways of handling a bow. \
 	You will stand in the back, and protect the front with arrows."	
 	outfit = /datum/outfit/job/roguetown/vanguard/archer
@@ -108,7 +108,7 @@
 
 
 /datum/advclass/vanguard/footman
-	name = "Vanguard Footman"
+	name = "Bayonet Fighter"
 	tutorial = "You are adequately briefed on the ways of wielding pointy sticks. \
 	You will stand in the front, and protect."
 	outfit = /datum/outfit/job/roguetown/vanguard/footman

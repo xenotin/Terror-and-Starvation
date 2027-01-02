@@ -30,7 +30,7 @@
 	id = /obj/item/scomstone/bad/garrison
 
 /datum/advclass/baron_retainer/henchman
-	name = "Henchman"
+	name = "Bodyguard"
 	tutorial = "A brute to back up the baron whenever needed, actions speak louder than words and you are the embodiment of this saying."
 	outfit = /datum/outfit/job/roguetown/baron_retainer/henchman
 	category_tags = list(CTAG_RETAINER)
@@ -179,7 +179,7 @@
 			H.equip_to_slot_or_del(new /obj/item/clothing/cloak/eastcloak2, SLOT_CLOAK, TRUE)
 
 /datum/advclass/baron_retainer/greyleaf
-	name = "Greyleaf"
+	name = "Retired Jäger"
 	tutorial = "Honorably discharged from the warden corps, you have found new purpose in protecting the baron from the shadows and advising him on matters of Lowtown as someone who has shed blood to protect it."
 	outfit = /datum/outfit/job/roguetown/baron_retainer/greyleaf
 	category_tags = list(CTAG_RETAINER)

@@ -1,5 +1,5 @@
 /datum/advclass/assassin_hitman
-	name = "Assassin - Professional Hitman"
+	name = "Saboteur - Professional Hitman"
 	tutorial = "You are no street-thug or yoeman, you have honed your trade for years if not outright decades. Your craft? Blending in anywhere possible, waiting for your target to be alone, and finishing the hit. After all, dead men tell no tales."
 	allowed_sexes = list(MALE, FEMALE)
 	allowed_races = RACES_ALL_KINDS

@@ -30,7 +30,7 @@
 	spells = list(/obj/effect/proc_holder/spell/invoked/takeapprentice)
 
 /datum/advclass/guildsman/blacksmith
-	name = "Guild Blacksmith"
+	name = "Metalworker"
 	tutorial = "You've studied for many yils under quite a number of master smiths. Whether it's cookware or tools of war, you're unmatched at the art of bending metal to your will."
 	outfit = /datum/outfit/job/roguetown/guildsman/blacksmith
 
@@ -106,7 +106,7 @@
 		shoes = /obj/item/clothing/shoes/roguetown/sandals
 
 /datum/advclass/guildsman/engineer
-	name = "Guild Engineer"
+	name = "Engineer"
 	tutorial = "You are an engineer, hailing from the artificers of old, you now combine the teachings of engineering with architecture. \
 	You now fit the role of both designer and constructor, working with wood or working with machinery, you are a respected craftsman and highly sought after for your experience is endless."
 	outfit = /datum/outfit/job/roguetown/guildsman/engineer

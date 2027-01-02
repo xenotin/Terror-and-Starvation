@@ -1,6 +1,6 @@
 //STR/SPD combination class, versatile and can use almost any weapon.
 /datum/advclass/sellsword
-	name = "Sellsword"
+	name = "Hired Gun"
 	tutorial = "Perhaps a mercenary, perhaps a deserter, it matters not. At one time, you killed for a master in return for gold. \
 	Now you live with no such master over your head, taking what you please."
 	allowed_sexes = list(MALE, FEMALE)

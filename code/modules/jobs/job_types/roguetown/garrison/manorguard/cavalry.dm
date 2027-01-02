@@ -1,7 +1,7 @@
 //CON/WIL with a saiga. A polearm footman but not actually.
 //An odd combination of stats and skills, rounded out by a saiga and the funny riding trait.
 /datum/advclass/manorguard/cavalry
-	name = "Cavalryman"
+	name = "Dragoon"
 	tutorial = "You are a professional soldier of the realm, specializing in the steady beat of hoof falls. Lighter and more expendable then the knights, you charge with lance in hand."
 	outfit = /datum/outfit/job/roguetown/manorguard/cavalry
 
