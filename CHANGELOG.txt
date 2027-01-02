@@ -10,6 +10,7 @@ Reinstall, Start. If that does not help, look for errors in the console.
 
 2027-01-02 (Saturday)
 
+  01:50  Server updates: changed file permissions no longer block them.
   01:06  Trenches. Middle-click dirt or grass with a shovel to dig one, and again
          to fill it in. Shots from open ground fly over people inside unless
          aimed at them, and lying down makes most aimed ones miss too. Climbing
