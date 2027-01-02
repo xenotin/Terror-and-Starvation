@@ -11,6 +11,8 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  10:10  The names of the Ten glow softly and steadily instead of blinking, except
+         Astrata's. Hers and Psydon's still brighten and fade.
   10:09  The names of the Ten and Psydon glow again. Astrata, Necra, Noc and Psydon
          have their old effects back. The others, which used to jump about, have
          calm effects made of light instead.
