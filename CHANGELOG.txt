@@ -11,6 +11,9 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  06:48  A changeling's Spread Infestation hatches a Gorewidow instead of a skallax
+         spider: blood red, more than twice as fast, and alive after five 7.62mmR
+         shots (500 health).
   06:43  Bodies drained by a changeling are husks now: gray, shriveled skin over the
          bones. They used to be invisible without clothes.
   06:36  Hearing somebody else name an Ascendant stresses followers of the Ten and

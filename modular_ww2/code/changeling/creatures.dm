@@ -279,8 +279,8 @@
 
 /datum/action/changeling/spiders
 	name = "Spread Infestation"
-	desc = "Our form divides, creating a cluster of eggs which will grow into a deadly arachnid. Costs 45 chemicals."
-	helptext = "The spiders are ruthless creatures, and may attack their creators when fully grown. Requires at least 3 DNA absorptions."
+	desc = "Our form divides, creating a cluster of eggs which will grow into a Gorewidow, a swift and deadly arachnid. Costs 45 chemicals."
+	helptext = "Gorewidows are ruthless creatures, as fast as a running man and hard to kill, and may attack their creators when fully grown. Requires at least 3 DNA absorptions."
 	button_icon_state = "spread_infestation"
 	category = "utility"
 	chemical_cost = 45
@@ -293,6 +293,27 @@
 		return FALSE
 	new /obj/structure/changeling_spider_eggs(user.loc)
 	return TRUE
+
+/datum/ai_controller/spider/gorewidow
+	movement_delay = 0.2 SECONDS // other spiders take 0.5
+
+/// A skallax spider made of a changeling's flesh.
+/mob/living/simple_animal/hostile/retaliate/rogue/spider/mutated/gorewidow
+	name = "gorewidow"
+	desc = "A spider the color of fresh blood, wet and glistening. Under the shell, its flesh looks almost human."
+	icon = 'modular_ww2/icons/changeling/gorewidow.dmi'
+	icon_state = "gorewidow"
+	icon_living = "gorewidow"
+	icon_dead = "gorewidow-dead"
+	health = 500 // lives through five 7.62mmR rounds, at 90 damage each
+	maxHealth = 500
+	move_to_delay = 2
+	speed = 0 // for when a ghost plays it
+	ai_controller = /datum/ai_controller/spider/gorewidow
+
+/mob/living/simple_animal/hostile/retaliate/rogue/spider/mutated/gorewidow/Life()
+	production = 0 // no honey from this one
+	return ..()
 
 /obj/structure/changeling_spider_eggs
 	name = "bloody egg cluster"
@@ -308,13 +329,13 @@
 	addtimer(CALLBACK(src, PROC_REF(hatch)), 90 SECONDS)
 
 /obj/structure/changeling_spider_eggs/proc/hatch()
-	var/list/candidates = pollGhostCandidates("Do you want to play as a changeling's spider?", null, null, 0, 15 SECONDS)
+	var/list/candidates = pollGhostCandidates("Do you want to play as a Gorewidow, a changeling's spider?", null, null, 0, 15 SECONDS)
 	if(QDELETED(src))
 		return
-	var/mob/living/simple_animal/hostile/retaliate/rogue/spider/mutated/spider = new(loc)
+	var/mob/living/simple_animal/hostile/retaliate/rogue/spider/mutated/gorewidow/spider = new(loc)
 	spider.visible_message(span_danger("[spider] tears its way out of [src]!"))
 	if(length(candidates))
 		var/mob/dead/observer/picked = pick(candidates)
 		spider.key = picked.key
-		to_chat(spider, span_userdanger("I am a spider, born of a changeling's flesh. I owe nothing to anyone. I hunger."))
+		to_chat(spider, span_userdanger("I am a Gorewidow, born of a changeling's flesh. I owe nothing to anyone. I hunger."))
 	qdel(src)
