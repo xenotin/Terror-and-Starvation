@@ -518,11 +518,11 @@
 	created_item = /obj/item/clothing/head/roguetown/helmet/heavy/sacrificial/inquisition
 	display_category = ITEM_CAT_ARMOR_HELMETS
 
-// ---------- Goblin plate protects as well as sacrificial armor. Only goblins can wear it
+// ---------- Goblin plate protects as well as sacrificial armor, but the cuirass breaks sooner. Only goblins can wear it
 
 /obj/item/clothing/suit/roguetown/armor/plate/half/iron/goblin
 	armor = ARMOR_SACRIFICIAL
-	max_integrity = ARMOR_INT_SACRIFICIAL_CHEST
+	max_integrity = 340
 	ballistic_rating = WW2_RATING_SACRIFICIAL
 	ballistic_wear_mult = WW2_SACRIFICIAL_WEAR
 
