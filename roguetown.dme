@@ -3949,6 +3949,7 @@
 #include "modular_ww2\code\explosives.dm"
 #include "modular_ww2\code\hoard.dm"
 #include "modular_ww2\code\machine_contracts.dm"
+#include "modular_ww2\code\maniac_knife.dm"
 #include "modular_ww2\code\merchant_ammunition.dm"
 #include "modular_ww2\code\merchant_firearms.dm"
 #include "modular_ww2\code\npc_toughness.dm"
