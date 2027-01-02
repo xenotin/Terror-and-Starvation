@@ -68,6 +68,9 @@
 	var/datum/antagonist/changeling/changeling = get_changeling()
 	if(!changeling)
 		return FALSE
+	if(changeling.parasite_burned && user.stat == DEAD) // see burn_parasite.dm
+		user.balloon_alert(user, "we are ash!")
+		return FALSE
 	if(changeling.chem_charges < chemical_cost)
 		user.balloon_alert(user, "needs [chemical_cost] chemicals!")
 		return FALSE

@@ -179,7 +179,7 @@
 /datum/action/changeling/fakedeath
 	name = "Reviving Stasis"
 	desc = "We fall into a stasis, allowing us to regenerate and trick our enemies. Costs 15 chemicals."
-	helptext = "Works whether we are alive or dead. After 40 seconds we can revive whenever we like, whole again, even without a head."
+	helptext = "Works whether we are alive or dead. After 40 seconds we can revive whenever we like, whole again, even without a head. Only a surgeon who burns us out through the chest can stop it."
 	button_icon_state = "fake_death"
 	chemical_cost = 15
 	dna_cost = CHANGELING_POWER_INNATE

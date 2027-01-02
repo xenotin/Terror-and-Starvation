@@ -11,6 +11,9 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  04:09  New surgery: Burn Parasite. Cut the chest open, then burn inside with the
+         same tools as burning rot. It kills a changeling for good, even in Reviving
+         Stasis. On anyone else it only burns them.
   04:04  Bullets stopped by armor drain 25% less stamina.
   04:04  The PILLBOX no longer appears in ambushes. Only admins can spawn it.
   03:59  All armor lasts 3 times longer. Metal armor soaks up more of any damage

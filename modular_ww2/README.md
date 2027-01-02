@@ -10,7 +10,7 @@ Code is AGPL-3.0; Temperance's licence text and copyright notice are kept in LIC
 - `code/explosives.dm`: hand grenades, fragments, gas, and lit charges.
 - `code/explosion_sounds.dm`: every explosion in the game sounds like its size, near and far. Fire magic keeps its own sounds.
 - `code/casket`: the Ordinator Casket and the EXHUMATION suit. Spawn `/obj/item/storage/backpack/rogue/ordinator_casket`.
-- `code/changeling`: tgstation's changeling, playable as a Wretch class. Its Cellular Emporium window is `tgui/packages/tgui/interfaces/CellularEmporium.tsx`.
+- `code/changeling`: tgstation's changeling, playable as a Wretch class. Only the Burn Parasite surgery (`burn_parasite.dm`) kills one for good. Its Cellular Emporium window is `tgui/packages/tgui/interfaces/CellularEmporium.tsx`.
 - `code/hoard.dm`: what bandits buy from the Hoardmaster: every firearm, its ammunition at the merchant's prices, and explosives.
 - `code/merchant_*.dm`: firearms at the plain SILVERFACE and ammunition at the GOLDFACE. Guns firing rounds weaker than 9mm are cheap, 9mm pistols cost a bit more, and everything stronger starts at 475. Each rolls up to 10% either way every round.
 - `code/robots.dm`: machines with guns. An ambush is 10% likely to be one to three of them instead of the usual locals (`GLOB.robot_ambush_pct` in `code/modules/mob/living/ambush.dm`).

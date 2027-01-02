@@ -74,7 +74,8 @@
 	active = FALSE
 	var/turf/center = get_turf(user)
 	var/datum/mind/our_mind = user?.mind
-	if(QDELETED(user) || !center || !our_mind)
+	var/datum/antagonist/changeling/changeling = get_changeling()
+	if(QDELETED(user) || !center || !our_mind || changeling?.parasite_burned)
 		return
 	if(is_walled(center))
 		break_out(center, user)
@@ -93,7 +94,6 @@
 		splattered.blur_eyes(20)
 		splattered.confused += 6
 
-	var/datum/antagonist/changeling/changeling = get_changeling()
 	changeling.save_stats(user)
 	var/obj/shapeshift_holder/shape_holder = locate() in user
 	if(shape_holder) // the body we were hiding goes with us

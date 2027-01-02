@@ -3982,6 +3982,7 @@
 #include "modular_ww2\code\casket\hud.dm"
 #include "modular_ww2\code\casket\powers.dm"
 #include "modular_ww2\code\changeling\_defines.dm"
+#include "modular_ww2\code\changeling\burn_parasite.dm"
 #include "modular_ww2\code\changeling\changeling.dm"
 #include "modular_ww2\code\changeling\combat.dm"
 #include "modular_ww2\code\changeling\creatures.dm"
