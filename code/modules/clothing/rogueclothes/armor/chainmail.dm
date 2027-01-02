@@ -97,7 +97,7 @@
 	item_state = "zizohauberk"
 	armor = ARMOR_PLATE_BSTEEL
 	armor_class = ARMOR_CLASS_MEDIUM
-	max_integrity = ARMOR_INT_CHEST_MEDIUM_STEEL + 50
+	max_integrity = ARMOR_INT_CHEST_MEDIUM_STEEL + (50 * ARMOR_INT_MULT)
 	chunkcolor = "#363030"
 	material_category = ARMOR_MAT_CHAINMAIL
 
@@ -112,7 +112,7 @@
 	item_state = "matthioshauberk"
 	armor = ARMOR_PLATE_BSTEEL
 	armor_class = ARMOR_CLASS_MEDIUM
-	max_integrity = ARMOR_INT_CHEST_MEDIUM_STEEL + 50
+	max_integrity = ARMOR_INT_CHEST_MEDIUM_STEEL + (50 * ARMOR_INT_MULT)
 	chunkcolor = "#fff385"
 	material_category = ARMOR_MAT_CHAINMAIL
 
@@ -126,7 +126,7 @@
 	item_state = "graggarhauberk"
 	armor = ARMOR_PLATE_BSTEEL
 	armor_class = ARMOR_CLASS_MEDIUM
-	max_integrity = ARMOR_INT_CHEST_MEDIUM_STEEL + 50
+	max_integrity = ARMOR_INT_CHEST_MEDIUM_STEEL + (50 * ARMOR_INT_MULT)
 
 /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/graggar/Initialize(mapload)
 	. = ..()
@@ -305,7 +305,7 @@
 	altdetail_tag = "_detailalt"
 	detail_color = "#1d1d22"
 	altdetail_color = "#FFFFFF"
-	max_integrity = ARMOR_INT_CHEST_MEDIUM_STEEL + 10
+	max_integrity = ARMOR_INT_CHEST_MEDIUM_STEEL + (10 * ARMOR_INT_MULT)
 
 /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/grenzelhoft/update_icon_state()
 	cut_overlays()

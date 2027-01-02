@@ -14,7 +14,7 @@
 /datum/quest/kill/raid/get_objective_text()
 	if(!faction)
 		return "Eliminate ~[progress_required] [initial(target_mob_type.name)]."
-	return "Eliminate ~[progress_required] [faction.name_plural]."
+	return "Eliminate ~[progress_required] [faction.name_plural].[get_wave_text()]"
 
 /datum/quest/kill/raid/materialize(obj/effect/landmark/quest_spawner/landmark)
 	..()

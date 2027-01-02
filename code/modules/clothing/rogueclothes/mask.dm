@@ -367,7 +367,7 @@
 /obj/item/clothing/mask/rogue/facemask/ancient
 	name = "ancient mask"
 	desc = "Polished gilbranze, molded into an intimidating visage. Touch the cheek; it is warm, like flesh. But it is not flesh. Not yet."
-	max_integrity = 200
+	max_integrity = 200 * ARMOR_INT_MULT
 	icon_state = "ancientmask"
 	smeltresult = /obj/item/ingot/aaslag
 	chunkcolor = "#532e25"
@@ -376,7 +376,7 @@
 /obj/item/clothing/mask/rogue/facemask/ancient/decrepit
 	name = "decrepit mask"
 	desc = "Frayed bronze, molded into an unblinking visage. Only the statues, buried within the innards of Mount Decapitation, share its wrinkled lip and sneer of cold command."
-	max_integrity = 75
+	max_integrity = 75 * ARMOR_INT_MULT
 	color = "#bb9696"
 	anvilrepair = null
 
@@ -416,7 +416,7 @@
 /obj/item/clothing/mask/rogue/facemask/hound
 	name = "hound mask"
 	icon_state = "imask_snout"
-	max_integrity = 100
+	max_integrity = 100 * ARMOR_INT_MULT
 	blocksound = PLATEHIT
 	break_sound = 'sound/foley/breaksound.ogg'
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
@@ -519,7 +519,7 @@
 /obj/item/clothing/mask/rogue/facemask/steel/steppesman
 	name = "steppesman war mask"
 	desc = "A steel mask shaped like the face of a rather charismatic fellow! Pronounced cheeks, a nose, and a large mustache. Well, people outside of Aavnr don't think you'd look charismatic at all wearing this."
-	max_integrity = ARMOR_INT_MASK_STEEL + 50
+	max_integrity = ARMOR_INT_MASK_STEEL + (50 * ARMOR_INT_MULT)
 	icon_state = "steppemask"
 	layer = HEAD_LAYER
 
@@ -727,7 +727,7 @@
 	item_state = "naledimask"
 	icon_state = "naledimask"
 	desc = "A golden mask, gnarled by the sustained agonies of djinnic corruption; yet as long as its Naledian hexes endure, so too will its wearer. Hand-fitted shingles flank the sides to repel incoming strikes. </br>'..Clad with the stereotype of abruptly disappearing without any forewarning, the typical Sojourner is in constant pursuit of diversifying their erudition. One might arrive to learn the local witch's recipe of sanctifying atropa extract and spend yils in the community trying to master it, while another might work alongside the region's Orthodoxic chapter to slay a lycker lord in exchange for his archive, only to vanish the very next day..'"
-	max_integrity = ARMOR_INT_MASK_IRON + 50
+	max_integrity = ARMOR_INT_MASK_IRON + (50 * ARMOR_INT_MULT)
 	armor = ARMOR_PLATE
 	flags_inv = HIDEFACE|HIDESNOUT
 	sellprice = 0
@@ -738,7 +738,7 @@
 	icon_state = "zizomask"
 	desc = "To advance, at any cost."
 	alternate_worn_layer = HOOD_LAYER
-	max_integrity = ARMOR_INT_MASK_IRON + 50
+	max_integrity = ARMOR_INT_MASK_IRON + (50 * ARMOR_INT_MULT)
 	armor = ARMOR_PLATE
 	flags_inv = HIDEFACE|HIDESNOUT
 	sellprice = 0
@@ -1008,7 +1008,7 @@
 	desc = "Bronze duelist goggles offering modest protection without obscuring one's features. Every victory deserves a witness."
 	icon_state = "bduelist"
 	armor = ARMOR_BRONZE
-	max_integrity = ARMOR_INT_MASK_BRONZE + 50//worse protection than iron goggles so it gets a slight buff
+	max_integrity = ARMOR_INT_MASK_BRONZE + (50 * ARMOR_INT_MULT)//worse protection than iron goggles so it gets a slight buff
 
 // PADDED MASKS, pretty much like the sack mask except is looking PRETTIER + has a state that's rolled down to show your identity.
 

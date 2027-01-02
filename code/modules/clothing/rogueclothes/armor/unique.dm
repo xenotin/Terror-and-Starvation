@@ -70,7 +70,7 @@
 	icon_state = "eastsuit4"
 	item_state = "eastsuit4"
 	armor = ARMOR_LEATHER
-	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + 25 // Head Honcho gets a buff
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + (25 * ARMOR_INT_MULT) // Head Honcho gets a buff
 	sellprice = 25
 
 /obj/item/clothing/suit/roguetown/armor/basiceast/captainrobe/decorative
@@ -129,7 +129,7 @@
 	armor = ARMOR_PLATE	//Essentially really good stab/slash prot, some prot against projectiles too
 	blocksound = CHAINHIT
 	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
-	max_integrity = 325	//Oh Lord 25 More Integrity Egads !
+	max_integrity = 325 * ARMOR_INT_MULT	//Oh Lord 25 More Integrity Egads !
 	anvilrepair = /datum/skill/craft/armorsmithing
 	smeltresult = /obj/item/ingot/iron
 	armor_class = ARMOR_CLASS_MEDIUM	//a bit heavier therefore!

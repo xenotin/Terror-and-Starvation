@@ -96,7 +96,7 @@
 	icon = 'modular_deserttown/icons/clothing/head.dmi'
 	mob_overlay_icon = 'modular_deserttown/icons/clothing/onmob/head.dmi'
 	icon_state = "mamhelm"
-	max_integrity = 250
+	max_integrity = 250 * ARMOR_INT_MULT
 	body_parts_covered = HEAD|HAIR|EARS
 	flags_inv = HIDEEARS|HIDEHAIR
 	dropshrink = null

@@ -156,7 +156,7 @@
 	sleeved = 'icons/roguetown/clothing/special/onmob/blkknight.dmi'
 	icon_state = "bplategloves"//Temp.
 	item_state = "bplategloves"
-	max_integrity = ARMOR_INT_SIDE_IRON + 50//275. 25 less than standard steel.
+	max_integrity = ARMOR_INT_SIDE_IRON + (50 * ARMOR_INT_MULT)//275. 25 less than standard steel.
 
 /obj/item/clothing/suit/roguetown/armor/plate/full/oathmarked
 	name = "oathmarked armor"
@@ -166,7 +166,7 @@
 	sleeved = 'icons/roguetown/clothing/special/onmob/blkknight.dmi'
 	icon_state = "bplate"//Temp.
 	item_state = "bplate"
-	max_integrity = ARMOR_INT_CHEST_PLATE_IRON + 50//425. 75 less than standard steel plate.
+	max_integrity = ARMOR_INT_CHEST_PLATE_IRON + (50 * ARMOR_INT_MULT)//425. 75 less than standard steel plate.
 
 /obj/item/clothing/under/roguetown/platelegs/oathmarked
 	name = "oathmarked chausses"
@@ -175,7 +175,7 @@
 	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/blkknight.dmi'
 	icon_state = "bplatelegs"//Temp.
 	item_state = "bplatelegs"
-	max_integrity = ARMOR_INT_LEG_IRON_PLATE + 50//350. 50 less than standard steel chausses.
+	max_integrity = ARMOR_INT_LEG_IRON_PLATE + (50 * ARMOR_INT_MULT)//350. 50 less than standard steel chausses.
 
 /obj/item/clothing/shoes/roguetown/boots/armor/oathmarked
 	name = "oathmarked boots"
@@ -195,7 +195,7 @@
 	block2add = FOV_BEHIND
 	body_parts_covered = HEAD|HAIR|EARS
 	flags_inv = HIDEEARS|HIDEHAIR
-	max_integrity = ARMOR_INT_HELMET_HEAVY_IRON + 50//350. 50 less than a standard steel helm.
+	max_integrity = ARMOR_INT_HELMET_HEAVY_IRON + (50 * ARMOR_INT_MULT)//350. 50 less than a standard steel helm.
 	smeltresult = /obj/item/ingot/steel
 	smelt_bar_num = 2
 	armor_class = ARMOR_CLASS_HEAVY

@@ -192,7 +192,7 @@
 	desc = "The pride of the Highland mercenaries, this hauberk is a well crafted blend of chain and leather woven into a dense, protective coat."
 	icon_state = "atgervi_raider_mail"
 	item_state = "atgervi_raider_mail"
-	max_integrity = 400
+	max_integrity = 400 * ARMOR_INT_MULT
 	min_cold_protection_temperature = 100
 	max_heat_protection_temperature = 800
 

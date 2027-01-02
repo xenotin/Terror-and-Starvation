@@ -41,12 +41,20 @@
 #define WW2_WRECK_MAJOR 600
 #define WW2_WRECK_HEAVY 1000
 #define WW2_WRECK_ULTIMATE 2500
+/// Contracts against machines: the most that come at once, how much more they pay than others, and how common they are next to all a region's other foes together.
+#define MACHINE_CONTRACT_MAX 3
+#define MACHINE_CONTRACT_REWARD_MULT 5
+#define MACHINE_CONTRACT_SHARE 0.25
+/// Share that metal armor takes off whatever damage gets past it, other than from bullets and mage spells. See modular_ww2/code/armor/absorption.dm.
+#define WW2_ABSORB_IRON 0.25
+#define WW2_ABSORB_STEEL 0.4
+#define WW2_ABSORB_BLACKSTEEL 0.55
 /// Integrity of each piece of an Arrow Ward or Arcyne Fortress. It was 120, little more than one rifle round.
 #define WW2_ARROW_WARD_INTEGRITY 10000
 
 /// Takes 60% off 7.62mmR (90 damage, 35 piercing). Steel plate is 60 and blacksteel is 90.
 #define WW2_RATING_SACRIFICIAL 89
-/// Bullets below full-power rifle rounds wear it down this much as fast as other armor. The weakest piece survives 14 hits from a .44 and breaks on the next.
+/// Bullets below full-power rifle rounds wear it down this much as fast as other armor. The weakest piece survives more than 40 hits from a .44.
 #define WW2_SACRIFICIAL_WEAR 0.3
 /// Armor rated this high (steel mail) or higher clangs when shot.
 #define WW2_RATING_CLANG 50

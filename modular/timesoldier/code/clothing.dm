@@ -79,7 +79,7 @@
 	item_state = "arsonist"
 
 	// slightly tougher than a regular hardened leather helmet.
-	max_integrity = 175
+	max_integrity = 175 * ARMOR_INT_MULT
 
 	// full head + face coverage, replacing the need for a separate mask.
 	body_parts_covered = HEAD|HAIR|EARS|NOSE|MOUTH|EYES
@@ -94,4 +94,4 @@
 	item_state = "arsoncoat"
 
 	// slightly tougher than the base studded leather parent.
-	max_integrity = 250
+	max_integrity = 250 * ARMOR_INT_MULT

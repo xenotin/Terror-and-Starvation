@@ -121,7 +121,7 @@
 	icon_state = "forestbrig"
 	armor = ARMOR_PLATE
 	body_parts_covered = COVERAGE_ALL_BUT_HANDFEET
-	max_integrity = ARMOR_INT_CHEST_PLATE_BRIGANDINE - 50
+	max_integrity = ARMOR_INT_CHEST_PLATE_BRIGANDINE - (50 * ARMOR_INT_MULT)
 	equip_delay_self = 4 SECONDS
 	smeltresult = /obj/item/ingot/steel
 
@@ -147,7 +147,7 @@
 	desc = "Treated, water-boiled and composite-layered leather armor of fine Otavan make."
 	icon_state = "cuirbouilli"
 	item_state = "cuirbouilli"
-	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + 25
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + (25 * ARMOR_INT_MULT)
 
 /obj/item/clothing/suit/roguetown/armor/leather/heavy
 	name = "hardened leather armor"
@@ -182,7 +182,7 @@
 	item_state = "cuirbouilli"
 	body_parts_covered = CHEST | VITALS
 	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT
-	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER - 25
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER - (25 * ARMOR_INT_MULT)
 	cold_protection = CHEST | VITALS
 	min_cold_protection_temperature = BODYTEMP_COLD_LEVEL_ONE_MAX
 
@@ -243,7 +243,7 @@
 	desc = "A light, flexible button-up leather jacket that will keep your vitals out of harm's way."
 	icon_state = "freijacket"
 	item_state = "freijacket"
-	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + 35
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + (35 * ARMOR_INT_MULT)
 	detail_tag = "_detail"
 	color = "#5E4440"
 	detail_color = "#c08955"

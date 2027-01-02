@@ -502,7 +502,7 @@
 	clothing_flags = BLOCK_GAS_SMOKE_EFFECT
 	armor = ARMOR_EXHUMATION
 	ballistic_rating = EXHUMATION_RATING
-	max_integrity = ARMOR_INT_HELMET_BLACKSTEEL * EXHUMATION_INTEGRITY_MULT
+	max_integrity = ARMOR_INT_HELMET_BLACKSTEEL * EXHUMATION_INTEGRITY_MULT / ARMOR_INT_MULT
 	resistance_flags = FIRE_PROOF|ACID_PROOF
 	allowed_race = null
 	smeltresult = null
@@ -521,7 +521,7 @@
 	ballistic_rating = EXHUMATION_RATING
 	armor_class = ARMOR_CLASS_NONE // it carries itself, so no training is needed
 	blocking_behavior = null
-	max_integrity = ARMOR_INT_CHEST_PLATE_BLACKSTEEL * EXHUMATION_INTEGRITY_MULT
+	max_integrity = ARMOR_INT_CHEST_PLATE_BLACKSTEEL * EXHUMATION_INTEGRITY_MULT / ARMOR_INT_MULT
 	resistance_flags = FIRE_PROOF|ACID_PROOF
 	allowed_race = null
 	sleeved = null
@@ -540,7 +540,7 @@
 	item_state = "gauntlets"
 	armor = ARMOR_EXHUMATION
 	ballistic_rating = EXHUMATION_RATING
-	max_integrity = ARMOR_INT_SIDE_BLACKSTEEL * EXHUMATION_INTEGRITY_MULT
+	max_integrity = ARMOR_INT_SIDE_BLACKSTEEL * EXHUMATION_INTEGRITY_MULT / ARMOR_INT_MULT
 	resistance_flags = FIRE_PROOF|ACID_PROOF
 	blocksound = PLATEHIT
 	allowed_race = null
@@ -558,7 +558,7 @@
 	item_state = "sabatons"
 	armor = ARMOR_EXHUMATION
 	ballistic_rating = EXHUMATION_RATING
-	max_integrity = ARMOR_INT_SIDE_BLACKSTEEL * EXHUMATION_INTEGRITY_MULT
+	max_integrity = ARMOR_INT_SIDE_BLACKSTEEL * EXHUMATION_INTEGRITY_MULT / ARMOR_INT_MULT
 	resistance_flags = FIRE_PROOF|ACID_PROOF
 	blocksound = PLATEHIT
 	allowed_race = null

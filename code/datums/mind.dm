@@ -1218,7 +1218,7 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 									if(C.armor_class != ARMOR_CLASS_NONE)
 										C.armor_class = ARMOR_CLASS_LIGHT
 									C.armor = C.armor.setRating(C.armor.blunt > 0 ? max(1, C.armor.blunt - 2) : 0, C.armor.slash > 0 ? max(1, C.armor.slash - 2) : 0, C.armor.stab > 0 ? max(1, C.armor.stab - 2) : 0, C.armor.piercing > 0 ? max(1, C.armor.piercing - 2) : 0)
-									var/_base_int = ARMOR_INT_CHEST_LIGHT_BASE
+									var/_base_int = ARMOR_INT_CHEST_LIGHT_BASE / ARMOR_INT_MULT // only a reproduction
 									var/_variance = round(_base_int * 0.1)
 									C.max_integrity = _base_int + rand(-_variance, _variance)
 									C.obj_integrity = C.max_integrity

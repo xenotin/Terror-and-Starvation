@@ -93,6 +93,9 @@
 				if(dullness_ratio <= SHARPNESS_TIER2_THRESHOLD)	//Our weapon is CHUNKED. What are we PENNING WITH.
 					blocked = block_damage * 10
 
+	if(damage > 0 && blocked < block_damage && !istype(used_weapon, /obj/projectile/bullet/modern)) // modular_ww2/code/armor/absorption.dm
+		blocked += (block_damage - blocked) * get_metal_absorption(def_zone)
+
 	if(mob_timers[MT_INVISIBILITY] > world.time)			
 		mob_timers[MT_INVISIBILITY] = world.time
 		update_sneak_invis(reset = TRUE)

@@ -147,7 +147,7 @@
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/gloves.dmi'
 	w_class = WEIGHT_CLASS_SMALL
 	armor = ARMOR_PADDED_BAD
-	max_integrity = ARMOR_INT_SIDE_LEATHER -50 // 150 — small iron pieces, leather-tier durability
+	max_integrity = ARMOR_INT_SIDE_LEATHER - (50 * ARMOR_INT_MULT) // 150 — small iron pieces, leather-tier durability
 	anvilrepair = /datum/skill/craft/weaponsmithing
 	smeltresult = /obj/item/ingot/iron
 	unarmed_bonus = 7

@@ -228,7 +228,7 @@
 	item_state = "baothahelm"
 	body_parts_covered = HEAD | HAIR | EARS | MOUTH | EYES
 	armor_class = ARMOR_CLASS_LIGHT
-	max_integrity = ARMOR_INT_HELMET_ANTAG - 300 //Halved durability, compared to traditional Ascendant-tier armor.
+	max_integrity = ARMOR_INT_HELMET_ANTAG - (300 * ARMOR_INT_MULT) //Halved durability, compared to traditional Ascendant-tier armor.
 	smeltresult = null
 
 /obj/item/clothing/head/roguetown/helmet/light/baotha/Initialize(mapload)
@@ -242,7 +242,7 @@
 	item_state = "baothacoif"
 	item_flags = DROPDEL
 	armor = ARMOR_PADDED
-	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + 150
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + (150 * ARMOR_INT_MULT)
 	body_parts_covered = NECK | HAIR | EARS | HEAD | NOSE
 	armor_class = ARMOR_CLASS_LIGHT
 	toggle_icon_state = TRUE
@@ -262,7 +262,7 @@
 	desc = "A light piece of plated armor. Powerful Baothan Magycks protect the exposed flesh yet grants the armor some lighter properties at the cost of durability.."
 	icon_state = "baothaplate"
 	item_state = "baothaplate"
-	max_integrity = ARMOR_INT_CHEST_PLATE_ANTAG - 350 //Halved durability, compared to traditional Ascendant-tier armor.
+	max_integrity = ARMOR_INT_CHEST_PLATE_ANTAG - (350 * ARMOR_INT_MULT) //Halved durability, compared to traditional Ascendant-tier armor.
 	armor_class = ARMOR_CLASS_LIGHT //The big, big thing.
 	color = null
 	body_parts_covered = COVERAGE_FULL
@@ -280,7 +280,7 @@
 	armor = ARMOR_PADDED
 	color = null
 	item_flags = DROPDEL
-	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + 150
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + (150 * ARMOR_INT_MULT)
 	armor_class = ARMOR_CLASS_LIGHT
 	resistance_flags = FIRE_PROOF
 	body_parts_covered = CHEST | GROIN | ARMS
@@ -301,7 +301,7 @@
 	icon_state = "baothabracers"
 	armor = ARMOR_PADDED
 	resistance_flags = FIRE_PROOF
-	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + 150
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + (150 * ARMOR_INT_MULT)
 	smeltresult = null
 
 /obj/item/clothing/wrists/roguetown/bracers/leather/baotha/Initialize(mapload)
@@ -315,7 +315,7 @@
 	icon_state = "baothaskirt"
 	resistance_flags = FIRE_PROOF
 	armor_class = ARMOR_CLASS_LIGHT
-	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + 150
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + (150 * ARMOR_INT_MULT)
 	body_parts_covered = GROIN | LEGS
 	smeltresult = null
 
@@ -328,7 +328,7 @@
 	desc = "Powerful Baothan magicks woven to protect the flesh under soft hands.."
 	icon_state = "baothagloves"
 	item_state = "baothagloves"
-	max_integrity = ARMOR_INT_SIDE_ANTAG - 150
+	max_integrity = ARMOR_INT_SIDE_ANTAG - (150 * ARMOR_INT_MULT)
 	armor_class = ARMOR_CLASS_LIGHT
 	smeltresult = null
 
@@ -341,7 +341,7 @@
 	desc = "Baothan Magicks strung around the explosed flesh.. Fashioned into a pair of heels, to protect the soft supple flesh underneath.."
 	icon_state = "baothaboots"
 	item_state = "baothaboots"
-	max_integrity = ARMOR_INT_SIDE_ANTAG - 150
+	max_integrity = ARMOR_INT_SIDE_ANTAG - (150 * ARMOR_INT_MULT)
 	armor_class = ARMOR_CLASS_LIGHT
 	smeltresult = null
 

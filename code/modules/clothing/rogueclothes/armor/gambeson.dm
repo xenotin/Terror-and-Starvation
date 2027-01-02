@@ -124,7 +124,7 @@
 	boobed_detail = FALSE
 	detail_tag = "_detail"
 	detail_color = "#e2ab32"
-	max_integrity = 250 //Same as grenzelshirt
+	max_integrity = 250 * ARMOR_INT_MULT //Same as grenzelshirt
 	shiftable = FALSE
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/house_colored/update_icon()
@@ -235,7 +235,7 @@
 	var/shiftable = FALSE
 	var/picked = FALSE
 	armor = ARMOR_PADDED
-	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + 35
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER + (35 * ARMOR_INT_MULT)
 	sellprice = 25
 	blocksound = SOFTUNDERHIT
 	boobed = FALSE
@@ -252,7 +252,7 @@
 /obj/item/clothing/suit/roguetown/shirt/freifechter/shepherd
 	name = "shepherd's shirt"
 	desc = "A strong loosely worn quilted shirt that places little weight on the arms."
-	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER - 35
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MASTER - (35 * ARMOR_INT_MULT)
 
 /obj/item/clothing/suit/roguetown/shirt/freifechter/attack_right(mob/user)
 	..()
@@ -400,7 +400,7 @@
 	allowed_race = NON_DWARVEN_RACE_TYPES
 	icon_state = "shadowrobe"
 	armor = ARMOR_PADDED
-	max_integrity = ARMOR_INT_CHEST_LIGHT_MEDIUM + 30 //280
+	max_integrity = ARMOR_INT_CHEST_LIGHT_MEDIUM + (30 * ARMOR_INT_MULT) //280
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/arbiter
 	name = "arbiter vestments"

@@ -160,7 +160,7 @@
 	desc = "Form-fitting silk tights layered over fine drowsmithed maille."
 	armor = ARMOR_MAILLE
 	armor_class = ARMOR_CLASS_MEDIUM
-	max_integrity = ARMOR_INT_LEG_HARDLEATHER + 25//slight boost cause it's maille or something
+	max_integrity = ARMOR_INT_LEG_HARDLEATHER + (25 * ARMOR_INT_MULT)//slight boost cause it's maille or something
 	blocksound = CHAINHIT
 	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
 	pickup_sound = 'sound/foley/equip/equip_armor_chain.ogg'

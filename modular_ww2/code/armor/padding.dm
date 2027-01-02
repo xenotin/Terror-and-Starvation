@@ -85,6 +85,7 @@
 	bruise_padding = 0
 	bullet_softening = 0
 	fragment_rating_bonus = 0
+	is_reproduction = TRUE
 	if(!isnull(reproduction_rating))
 		ballistic_rating = reproduction_rating
 

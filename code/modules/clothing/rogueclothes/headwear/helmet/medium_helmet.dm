@@ -229,21 +229,21 @@
 	name = "steel shishak"
 	desc = "A flat decorated steel helmet of Aavnic make with a spike at the top end. A hanging layer of chainmail protects the sides of the head and even the neck."
 	body_parts_covered = HEAD|EARS|HAIR|NECK
-	max_integrity = ARMOR_INT_HELMET_STEEL + 50
+	max_integrity = ARMOR_INT_HELMET_STEEL + (50 * ARMOR_INT_MULT)
 	icon_state = "shishak"
 
 /obj/item/clothing/head/roguetown/helmet/sallet/shishak
 	name = "steel shishak"
 	desc = "A flat decorated steel helmet of Aavnic make with a spike at the top end. A hanging layer of chainmail protects the sides of the head and even the neck."
 	body_parts_covered = HEAD|EARS|HAIR|NECK
-	max_integrity = ARMOR_INT_HELMET_STEEL + 50
+	max_integrity = ARMOR_INT_HELMET_STEEL + (50 * ARMOR_INT_MULT)
 	icon_state = "shishak"
 
 /obj/item/clothing/head/roguetown/helmet/sallet/hussarhelm
 	name = "Hussar's Helmet"
 	desc = "A helm worn by the Czwarteki Hussars, ornate in its design and made to protect the user from stray bolts and arrows during charge."
 	body_parts_covered = HEAD|EARS|HAIR|NECK
-	max_integrity = ARMOR_INT_HELMET_STEEL + 50
+	max_integrity = ARMOR_INT_HELMET_STEEL + (50 * ARMOR_INT_MULT)
 	icon_state = "hussarhelm"
 
 /obj/item/clothing/head/roguetown/helmet/sallet/visored/attackby(obj/item/W, mob/living/user, params)
@@ -330,7 +330,7 @@
 	sparked scholarly debates for the better part of a millennium; is it a star, a vortex, or the Sun? </br>A notch behind the sigil \
 	allows for the joint mounting of a plume. Nock a feather into it to show off your alliegence's colors."
 	armor = ARMOR_PLATE
-	max_integrity = ARMOR_INT_HELMET_HEAVY_BRONZE - 25 //Close, but no cigar.
+	max_integrity = ARMOR_INT_HELMET_HEAVY_BRONZE - (25 * ARMOR_INT_MULT) //Close, but no cigar.
 	body_parts_covered = HEAD|HAIR|EARS
 	icon_state = "bronzehelmet"
 	item_state = "bronzehelmet"
@@ -369,7 +369,7 @@
 	the reenactment of Ravox's duel against Graggar atop Ur-Syon's ruins - mythologized not as a tentacled star, but as a towering doppelganger-champion; \
 	sculpted by the Archdevil to be the inverse to all who stood for justice and chivalry."
 	armor = ARMOR_PLATE
-	max_integrity = ARMOR_INT_HELMET_HEAVY_BRONZE - 100
+	max_integrity = ARMOR_INT_HELMET_HEAVY_BRONZE - (100 * ARMOR_INT_MULT)
 	armor_class = ARMOR_CLASS_LIGHT
 	body_parts_covered = FULL_HEAD
 	icon_state = "bronzemurmillo"
@@ -406,7 +406,7 @@
 	desc = "The skull of a horned beast, carved and fashioned into a helmet. An steel skull cap has been inserted on the inside."
 	icon_state = "marauder_head"
 	body_parts_covered = HEAD|EARS|HAIR
-	max_integrity = ARMOR_INT_HELMET_STEEL + 50
+	max_integrity = ARMOR_INT_HELMET_STEEL + (50 * ARMOR_INT_MULT)
 	smeltresult = /obj/item/ingot/steel
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/64x64/head.dmi'
 	worn_x_dimension = 64
@@ -876,7 +876,7 @@
 /obj/item/clothing/head/roguetown/helmet/bascinet/antler/melee
 	name = "forester's antler helm"
 	desc = "A beastly snouted armet with the large horns of an elder saiga, reinforced with additional steel plating for front-line combat."
-	max_integrity = ARMOR_INT_HELMET_HEAVY_IRON + 50
+	max_integrity = ARMOR_INT_HELMET_HEAVY_IRON + (50 * ARMOR_INT_MULT)
 
 /obj/item/clothing/head/roguetown/helmet/sallet/warden
 	flags_inv = HIDEFACE
@@ -915,22 +915,22 @@
 /obj/item/clothing/head/roguetown/helmet/sallet/warden/wolf/melee
 	name = "forester's volfskull helm"
 	desc = "The large, intimidating skull of an elusive white volf, plated with extra steel reinforcement for front-line combat - paired together with a steel maille mask and worn with a linen shroud. Such trophies are associated with life-long hunters and their descendants."
-	max_integrity = ARMOR_INT_HELMET_HEAVY_IRON + 50
+	max_integrity = ARMOR_INT_HELMET_HEAVY_IRON + (50 * ARMOR_INT_MULT)
 
 /obj/item/clothing/head/roguetown/helmet/sallet/warden/goat/melee
 	name = "forester's ramskull helm"
 	desc = "The large, intimidating horned skull of an elusive vale great ram, plated with extra steel reinforcement for front-line combat - paired together with a steel maille mask and worn with a linen shroud. Such trophies are associated with life-long hunters and their descendants."
-	max_integrity = ARMOR_INT_HELMET_HEAVY_IRON + 50
+	max_integrity = ARMOR_INT_HELMET_HEAVY_IRON + (50 * ARMOR_INT_MULT)
 
 /obj/item/clothing/head/roguetown/helmet/sallet/warden/bear/melee
 	name = "forester's bearskull helm"
 	desc = "The large, intimidating skull of a common direbear, plated with extra steel reinforcement for front-line combat - paired together with a steel maille mask and worn with a linen shroud. Such trophies are associated with life-long hunters and their descendants."
-	max_integrity = ARMOR_INT_HELMET_HEAVY_IRON + 50
+	max_integrity = ARMOR_INT_HELMET_HEAVY_IRON + (50 * ARMOR_INT_MULT)
 
 /obj/item/clothing/head/roguetown/helmet/sallet/warden/rat/melee
 	name = "forester's rouskull helm"
 	desc = "The large, intimidating skull of the rare giant rous, plated with extra steel reinforcement for front-line combat - paired together with a steel maille mask and worn with a linen shroud. Such trophies are associated with life-long sewer dwellers and their descendants."
-	max_integrity = ARMOR_INT_HELMET_HEAVY_IRON + 50
+	max_integrity = ARMOR_INT_HELMET_HEAVY_IRON + (50 * ARMOR_INT_MULT)
 
 /obj/item/clothing/head/roguetown/roguehood/warden
 	name = "warden's hood"

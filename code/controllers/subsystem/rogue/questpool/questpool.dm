@@ -372,6 +372,7 @@ SUBSYSTEM_DEF(questpool)
 	if(!Q.preview(landmark))
 		qdel(Q)
 		return null
+	Q.reward_amount = round(Q.reward_amount * Q.faction.reward_mult)
 	Q.issued_at = world.time
 	var/obj/item/quest_writ/blockade/scroll = new(get_turf(requester))
 	scroll.base_icon_state = Q.get_scroll_icon()
@@ -411,7 +412,7 @@ SUBSYSTEM_DEF(questpool)
 	if(!Q.preview(landmark))
 		qdel(Q)
 		return null
-	Q.reward_amount = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
+	Q.reward_amount = round((BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee) * Q.faction.reward_mult)
 	Q.funding_fund = source_fund
 	Q.funding_cost = cost
 	Q.issued_at = world.time

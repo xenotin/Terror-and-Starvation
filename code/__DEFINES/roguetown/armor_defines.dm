@@ -64,97 +64,99 @@
 // For now. Steel vs Iron will be a difference of 75% integrity without rating differences.
 // So Iron will actually be pretty decent and there shouldn't be a compulsive need to upgrade.
 
+/// Every armor lasts this many times longer than it used to. Not cloth, gold or anything from the loadout menu.
+#define ARMOR_INT_MULT 3
 #define ARMOR_INTEG_FAILURE 0.1	//Percentage of damage the armor breaks at. 0.1 = 10%
 
 // Helmet
-#define ARMOR_INT_HELMET_ANTAG 600
-#define ARMOR_INT_HELMET_BLACKSTEEL 500
-#define ARMOR_INT_HELMET_HEAVY_BRONZE 450
-#define ARMOR_INT_HELMET_HEAVY_STEEL 400
-#define ARMOR_INT_HELMET_HEAVY_IRON 300
-#define ARMOR_INT_HELMET_HEAVY_DECREPIT 200
-#define ARMOR_INT_HELMET_HEAVY_ADJUSTABLE_PENALTY 50 // Integrity reduction, if a helmet is adjustable
-#define ARMOR_INT_HELMET_BRONZE 350 //More integrity, less protection.
-#define ARMOR_INT_HELMET_STEEL 300
-#define ARMOR_INT_HELMET_IRON 225
-#define ARMOR_INT_HELMET_DECREPIT 100
-#define ARMOR_INT_HELMET_HARDLEATHER 250
-#define ARMOR_INT_HELMET_LEATHER 200
+#define ARMOR_INT_HELMET_ANTAG (600 * ARMOR_INT_MULT)
+#define ARMOR_INT_HELMET_BLACKSTEEL (500 * ARMOR_INT_MULT)
+#define ARMOR_INT_HELMET_HEAVY_BRONZE (450 * ARMOR_INT_MULT)
+#define ARMOR_INT_HELMET_HEAVY_STEEL (400 * ARMOR_INT_MULT)
+#define ARMOR_INT_HELMET_HEAVY_IRON (300 * ARMOR_INT_MULT)
+#define ARMOR_INT_HELMET_HEAVY_DECREPIT (200 * ARMOR_INT_MULT)
+#define ARMOR_INT_HELMET_HEAVY_ADJUSTABLE_PENALTY (50 * ARMOR_INT_MULT) // Integrity reduction, if a helmet is adjustable
+#define ARMOR_INT_HELMET_BRONZE (350 * ARMOR_INT_MULT) //More integrity, less protection.
+#define ARMOR_INT_HELMET_STEEL (300 * ARMOR_INT_MULT)
+#define ARMOR_INT_HELMET_IRON (225 * ARMOR_INT_MULT)
+#define ARMOR_INT_HELMET_DECREPIT (100 * ARMOR_INT_MULT)
+#define ARMOR_INT_HELMET_HARDLEATHER (250 * ARMOR_INT_MULT)
+#define ARMOR_INT_HELMET_LEATHER (200 * ARMOR_INT_MULT)
 #define ARMOR_INT_HELMET_CLOTH 100
 
 // Chest / Armor Pieces
 
 // HEAVY
-#define ARMOR_INT_CHEST_PLATE_ANTAG 700
-#define ARMOR_INT_CHEST_PLATE_BLACKSTEEL 600
-#define ARMOR_INT_CHEST_PLATE_BRONZE 550 //More integrity, less protection.
-#define ARMOR_INT_CHEST_PLATE_STEEL 500
-#define ARMOR_INT_CHEST_PLATE_BRIGANDINE 400
-#define ARMOR_INT_CHEST_PLATE_BRIGANDINE_WEIGHT_MODIFIER 60 //Deducted from Light AC brigandine parts, added to Heavy AC brigandine parts.
-#define ARMOR_INT_CHEST_PLATE_STEELLIGHT 450
-#define ARMOR_INT_CHEST_PLATE_PSYDON 400 // You get free training, less int
-#define ARMOR_INT_CHEST_PLATE_IRON 375
+#define ARMOR_INT_CHEST_PLATE_ANTAG (700 * ARMOR_INT_MULT)
+#define ARMOR_INT_CHEST_PLATE_BLACKSTEEL (600 * ARMOR_INT_MULT)
+#define ARMOR_INT_CHEST_PLATE_BRONZE (550 * ARMOR_INT_MULT) //More integrity, less protection.
+#define ARMOR_INT_CHEST_PLATE_STEEL (500 * ARMOR_INT_MULT)
+#define ARMOR_INT_CHEST_PLATE_BRIGANDINE (400 * ARMOR_INT_MULT)
+#define ARMOR_INT_CHEST_PLATE_BRIGANDINE_WEIGHT_MODIFIER (60 * ARMOR_INT_MULT) //Deducted from Light AC brigandine parts, added to Heavy AC brigandine parts.
+#define ARMOR_INT_CHEST_PLATE_STEELLIGHT (450 * ARMOR_INT_MULT)
+#define ARMOR_INT_CHEST_PLATE_PSYDON (400 * ARMOR_INT_MULT) // You get free training, less int
+#define ARMOR_INT_CHEST_PLATE_IRON (375 * ARMOR_INT_MULT)
 // tier protection since you are light AC
-#define ARMOR_INT_CHEST_PLATE_IRONLIGHT 325
-#define ARMOR_INT_CHEST_PLATE_DECREPIT 250
-#define ARMOR_INT_CHEST_PLATE_DECREPITLIGHT 200
+#define ARMOR_INT_CHEST_PLATE_IRONLIGHT (325 * ARMOR_INT_MULT)
+#define ARMOR_INT_CHEST_PLATE_DECREPIT (250 * ARMOR_INT_MULT)
+#define ARMOR_INT_CHEST_PLATE_DECREPITLIGHT (200 * ARMOR_INT_MULT)
 
 // MEDIUM
-#define ARMOR_INT_CHEST_MEDIUM_BRONZE 350 //More integrity, less protection.
-#define ARMOR_INT_CHEST_MEDIUM_STEEL 300
-#define ARMOR_INT_CHEST_MEDIUM_IRON 225
-#define ARMOR_INT_CHEST_MEDIUM_SCALE 200 // More coverage, less integrity
-#define ARMOR_INT_CHEST_MEDIUM_DECREPIT 150
+#define ARMOR_INT_CHEST_MEDIUM_BRONZE (350 * ARMOR_INT_MULT) //More integrity, less protection.
+#define ARMOR_INT_CHEST_MEDIUM_STEEL (300 * ARMOR_INT_MULT)
+#define ARMOR_INT_CHEST_MEDIUM_IRON (225 * ARMOR_INT_MULT)
+#define ARMOR_INT_CHEST_MEDIUM_SCALE (200 * ARMOR_INT_MULT) // More coverage, less integrity
+#define ARMOR_INT_CHEST_MEDIUM_DECREPIT (150 * ARMOR_INT_MULT)
 
 // LIGHT
-#define ARMOR_INT_CHEST_LIGHT_ELITE 350 // Highest tier cloth / leather for some snowflake AP port armor.
-#define ARMOR_INT_CHEST_LIGHT_MASTER 300 // High tier cloth / leather armor
-#define ARMOR_INT_CHEST_LIGHT_MEDIUM 250 // Medium tier cloth / leather armor
-#define ARMOR_INT_CHEST_LIGHT_BASE 200
-#define ARMOR_INT_CHEST_LIGHT_STEEL 180
+#define ARMOR_INT_CHEST_LIGHT_ELITE (350 * ARMOR_INT_MULT) // Highest tier cloth / leather for some snowflake AP port armor.
+#define ARMOR_INT_CHEST_LIGHT_MASTER (300 * ARMOR_INT_MULT) // High tier cloth / leather armor
+#define ARMOR_INT_CHEST_LIGHT_MEDIUM (250 * ARMOR_INT_MULT) // Medium tier cloth / leather armor
+#define ARMOR_INT_CHEST_LIGHT_BASE (200 * ARMOR_INT_MULT)
+#define ARMOR_INT_CHEST_LIGHT_STEEL (180 * ARMOR_INT_MULT)
 #define ARMOR_INT_CHEST_CIVILIAN 100
 
 // LEG PIECES - Leg Armor
-#define ARMOR_INT_LEG_ANTAG 600
-#define ARMOR_INT_LEG_BLACKSTEEL 500
-#define ARMOR_INT_LEG_STEEL_PLATE 400
-#define ARMOR_INT_LEG_IRON_PLATE 300
-#define ARMOR_INT_LEG_BRONZE 250
-#define ARMOR_INT_LEG_DECREPIT_PLATE 200
-#define ARMOR_INT_LEG_STEEL_CHAIN 300
-#define ARMOR_INT_LEG_BRIGANDINE 250 // Iron grade but whatever.
-#define ARMOR_INT_LEG_IRON_CHAIN 225
-#define ARMOR_INT_LEG_DECREPIT_CHAIN 150
-#define ARMOR_INT_LEG_HARDLEATHER 250
-#define ARMOR_INT_LEG_LEATHER 200
+#define ARMOR_INT_LEG_ANTAG (600 * ARMOR_INT_MULT)
+#define ARMOR_INT_LEG_BLACKSTEEL (500 * ARMOR_INT_MULT)
+#define ARMOR_INT_LEG_STEEL_PLATE (400 * ARMOR_INT_MULT)
+#define ARMOR_INT_LEG_IRON_PLATE (300 * ARMOR_INT_MULT)
+#define ARMOR_INT_LEG_BRONZE (250 * ARMOR_INT_MULT)
+#define ARMOR_INT_LEG_DECREPIT_PLATE (200 * ARMOR_INT_MULT)
+#define ARMOR_INT_LEG_STEEL_CHAIN (300 * ARMOR_INT_MULT)
+#define ARMOR_INT_LEG_BRIGANDINE (250 * ARMOR_INT_MULT) // Iron grade but whatever.
+#define ARMOR_INT_LEG_IRON_CHAIN (225 * ARMOR_INT_MULT)
+#define ARMOR_INT_LEG_DECREPIT_CHAIN (150 * ARMOR_INT_MULT)
+#define ARMOR_INT_LEG_HARDLEATHER (250 * ARMOR_INT_MULT)
+#define ARMOR_INT_LEG_LEATHER (200 * ARMOR_INT_MULT)
 #define ARMOR_INT_LEG_CLOTH 10
 
 // SIDE PIECES - Non-Chest armor
-#define ARMOR_INT_SIDE_ANTAG 500 // Integrity for antag pieces
-#define ARMOR_INT_SIDE_BLACKSTEEL 400 // Integrity for blacksteel pieces
-#define ARMOR_INT_SIDE_BRONZE 350 // Integrity for bronze pieces
-#define ARMOR_INT_SIDE_STEEL 300 // Integrity for steel pieces
-#define ARMOR_INT_SIDE_IRON 225 // Integrity for iron pieces
-#define ARMOR_INT_SIDE_HARDLEATHER 250 // Integrity for hardened leather pieces
-#define ARMOR_INT_SIDE_LEATHER 200 // Integrity for leather / copper pieces
-#define ARMOR_INT_SIDE_DECREPIT 150 // Integrity for decrepit pieces
+#define ARMOR_INT_SIDE_ANTAG (500 * ARMOR_INT_MULT) // Integrity for antag pieces
+#define ARMOR_INT_SIDE_BLACKSTEEL (400 * ARMOR_INT_MULT) // Integrity for blacksteel pieces
+#define ARMOR_INT_SIDE_BRONZE (350 * ARMOR_INT_MULT) // Integrity for bronze pieces
+#define ARMOR_INT_SIDE_STEEL (300 * ARMOR_INT_MULT) // Integrity for steel pieces
+#define ARMOR_INT_SIDE_IRON (225 * ARMOR_INT_MULT) // Integrity for iron pieces
+#define ARMOR_INT_SIDE_HARDLEATHER (250 * ARMOR_INT_MULT) // Integrity for hardened leather pieces
+#define ARMOR_INT_SIDE_LEATHER (200 * ARMOR_INT_MULT) // Integrity for leather / copper pieces
+#define ARMOR_INT_SIDE_DECREPIT (150 * ARMOR_INT_MULT) // Integrity for decrepit pieces
 #define ARMOR_INT_SIDE_CLOTH 100 // Integrity for cloth / aesthetic oriented pieces
 #define ARMOR_INT_SIDE_GOLDPLUS 10 // Integrity for royal variants of golden / cermemonial pieces
 #define ARMOR_INT_SIDE_GOLD 5 // Integrity for golden / ceremonial pieces
-#define ARMOR_INT_SIDE_COVERAGE_BONUS 50 //bonus integrity for side pieces lacking coverage, eg. gorgets
+#define ARMOR_INT_SIDE_COVERAGE_BONUS (50 * ARMOR_INT_MULT) //bonus integrity for side pieces lacking coverage, eg. gorgets
 
 //MASKS - Facemasks
-#define ARMOR_INT_MASK_BRONZE 150 //Integrity for bronze facemasks.
-#define ARMOR_INT_MASK_STEEL 200 //Integrity for steel facemasks.
-#define ARMOR_INT_MASK_IRON 100 //Integrity for iron facemasks.
+#define ARMOR_INT_MASK_BRONZE (150 * ARMOR_INT_MULT) //Integrity for bronze facemasks.
+#define ARMOR_INT_MASK_STEEL (200 * ARMOR_INT_MULT) //Integrity for steel facemasks.
+#define ARMOR_INT_MASK_IRON (100 * ARMOR_INT_MULT) //Integrity for iron facemasks.
 #define ARMOR_INT_MASK_GOLD 150 //Integrity for gold facemasks. No idea why so durable when they have iron protection also.
-#define ARMOR_INT_MASK_STEEL_MAILLE 250 //Integrity for steel maille facemasks. Less defence than plate masks, more integ.
-#define ARMOR_INT_MASK_IRON_MAILLE 150 //Integrity for iron maille facemasks.
-#define ARMOR_INT_MASK_LEATHER 180 //Integrity for leather facemasks.
+#define ARMOR_INT_MASK_STEEL_MAILLE (250 * ARMOR_INT_MULT) //Integrity for steel maille facemasks. Less defence than plate masks, more integ.
+#define ARMOR_INT_MASK_IRON_MAILLE (150 * ARMOR_INT_MULT) //Integrity for iron maille facemasks.
+#define ARMOR_INT_MASK_LEATHER (180 * ARMOR_INT_MULT) //Integrity for leather facemasks.
 #define ARMOR_INT_MASK_CLOTH 150 //Integrity for cloth facemasks.
-#define ARMOR_INT_MASK_WOOD 100 //Integrity for carved wood facemasks.
-#define ARMOR_INT_MASK_BONE 100 //Integrity for bone/skull facemasks.
-#define ARMOR_INT_MASK_STONE 50 //Integrity for carved stone facemasks.
+#define ARMOR_INT_MASK_WOOD (100 * ARMOR_INT_MULT) //Integrity for carved wood facemasks.
+#define ARMOR_INT_MASK_BONE (100 * ARMOR_INT_MULT) //Integrity for bone/skull facemasks.
+#define ARMOR_INT_MASK_STONE (50 * ARMOR_INT_MULT) //Integrity for carved stone facemasks.
 
 /*--------------------\
 | ARMOR VALUE DEFINES |

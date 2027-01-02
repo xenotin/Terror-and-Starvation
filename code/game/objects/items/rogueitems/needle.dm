@@ -147,7 +147,7 @@
 			if(!do_after(user, sewtime, target = I))
 				return
 
-			var/total_repair = BASE_SEW_REPAIR + skill * SEW_REPAIR_PER_LEVEL
+			var/total_repair = (BASE_SEW_REPAIR + skill * SEW_REPAIR_PER_LEVEL) * ARMOR_INT_MULT // armor has that much more to mend
 			var/repair_line = "[user] repairs [cloth]!"
 			var/total_XP = failed ? XP_ON_FAIL : XP_ON_SUCCESS
 

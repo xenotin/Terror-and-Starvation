@@ -275,7 +275,7 @@
 	armor_class = ARMOR_CLASS_HEAVY
 	detail_color = CLOTHING_WHITE
 	body_parts_covered = COVERAGE_ALL_BUT_HANDFEET
-	max_integrity = ARMOR_INT_CHEST_PLATE_STEEL - 75 //heavy brig
+	max_integrity = ARMOR_INT_CHEST_PLATE_STEEL - (75 * ARMOR_INT_MULT) //heavy brig
 	var/picked = FALSE
 
 /obj/item/clothing/suit/roguetown/armor/brigandine/samsibsa/attack_right(mob/user)
@@ -646,7 +646,7 @@
 	name = "steel heavy lamellar"
 	desc = "A chestpiece of Aavnic make composed of easily-replaced small rectangular plates of layered steel laced together in rows with wire. Malleable and protective, perfect for cavalrymen."
 	icon_state = "hudesutu"
-	max_integrity = ARMOR_INT_CHEST_MEDIUM_STEEL + 50
+	max_integrity = ARMOR_INT_CHEST_MEDIUM_STEEL + (50 * ARMOR_INT_MULT)
 
 /obj/item/clothing/suit/roguetown/armor/plate/scale/bronze
 	name = "bronze lamellar"
@@ -885,7 +885,7 @@
 	desc = "An iron chestplate, pauldrons and tassets worn over a fur vest and padded with heavy leathers. It's primarily worn in \
 	the cold north, where armor has to sometimes be cobbled together due to logistical shortages. It leaves the stomach exposed for \
 	maneuverability."
-	max_integrity = ARMOR_INT_CHEST_PLATE_IRON + 25
+	max_integrity = ARMOR_INT_CHEST_PLATE_IRON + (25 * ARMOR_INT_MULT)
 	icon_state = "ibandedarmor"
 	item_state = "ibandedarmor"
 	armor_class = ARMOR_CLASS_HEAVY

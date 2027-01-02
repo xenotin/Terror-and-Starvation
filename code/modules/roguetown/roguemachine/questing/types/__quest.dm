@@ -213,7 +213,7 @@
 /datum/quest/proc/calculate_reward(turf/origin_turf, turf/target_turf)
 	var/base = get_base_reward()
 	var/additional = get_additional_reward(origin_turf, target_turf)
-	return round((base + additional) * QUEST_REWARD_GLOBAL_MULT)
+	return round((base + additional) * QUEST_REWARD_GLOBAL_MULT * (faction ? faction.reward_mult : 1))
 
 /// Calculate deposit based on difficulty
 /datum/quest/proc/calculate_deposit()

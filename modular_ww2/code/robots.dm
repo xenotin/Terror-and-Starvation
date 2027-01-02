@@ -152,7 +152,7 @@
 
 /// Replaces the parent, which never says where on the body it aims. Armor and gunshot wounds both need to know.
 /mob/living/simple_animal/hostile/rogue/robot/gunner/Shoot(atom/targeted_atom)
-	if(stat == DEAD || QDELETED(targeted_atom) || !projectiletype)
+	if(stat == DEAD || !isturf(loc) || QDELETED(targeted_atom) || !projectiletype) // a contract keeps them inside a spawner until someone comes
 		return
 	var/turf/muzzle_turf = get_turf(src)
 	if(!muzzle_turf || targeted_atom == muzzle_turf || targeted_atom == src)

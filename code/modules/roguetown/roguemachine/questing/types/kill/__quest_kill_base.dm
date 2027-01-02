@@ -127,6 +127,7 @@
 	if(!faction)
 		return FALSE
 	faction_id = faction.id
+	set_contract_waves() // modular_ww2/code/machine_contracts.dm
 	// Scale by regional danger, then roll per-quest variance so two same-difficulty quests differ.
 	tp_budget = roll_tp_budget(tp_budget, TR.tp_budget_multiplier)
 	// target_mob_type is picked here for display purposes only — the actual composition is
@@ -178,7 +179,7 @@
 		return 1
 	var/avg_tp = weighted_tp / total_weight
 	// Match compose_warband's min/max so the preview count and the actual spawn agree.
-	return clamp(round(tp_budget / avg_tp), min_mobs, QUEST_KILL_MAX_MOBS)
+	return clamp(round(tp_budget / avg_tp), min_mobs, faction.max_mobs || QUEST_KILL_MAX_MOBS)
 
 /proc/initial_threat_point(mob_path)
 	var/mob/living/M = mob_path
@@ -187,6 +188,8 @@
 
 /datum/quest/kill/proc/spawn_kill_mobs(obj/effect/landmark/quest_spawner/landmark)
 	var/list/to_spawn = compose_warband()
+	if(faction?.max_mobs && length(to_spawn) > faction.max_mobs)
+		to_spawn.Cut(faction.max_mobs + 1)
 	var/spawned = 0
 	total_spawned_tp = 0
 	for(var/mob_path in to_spawn)

@@ -255,7 +255,7 @@
 	icon_state = "studhood" //make into new sprite
 	item_state = "studhood"
 	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_NECK
-	max_integrity = 280
+	max_integrity = 280 * ARMOR_INT_MULT
 	//closer to metal helmet but still quite behind, same blunt resist of hardened leather helmet though.
 	armor = ARMOR_LEATHER
 

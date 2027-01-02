@@ -383,7 +383,7 @@
 	desc = "A jutting slab of bronze, traditionally mounted atop a panoplic assembly to veil the neck from precise strikes. </br>To tip the chin up while grounded is an ancient gesture; one which willingly beckons for the 'gift of mercy'."
 	icon_state = "bbevor"
 	armor = ARMOR_PLATE
-	max_integrity = ARMOR_INT_SIDE_BRONZE + 25//275, -25 compared to bronze neckguard
+	max_integrity = ARMOR_INT_SIDE_BRONZE + (25 * ARMOR_INT_MULT)//275, -25 compared to bronze neckguard
 	smeltresult = /obj/item/ingot/bronze
 	anvilrepair = /datum/skill/craft/armorsmithing
 
@@ -396,7 +396,7 @@
 	anvilrepair = /datum/skill/craft/armorsmithing
 	equip_sound = 'sound/foley/equip/equip_armor.ogg'
 	drop_sound = 'sound/foley/dropsound/armor_drop.ogg'
-	max_integrity = ARMOR_INT_SIDE_IRON + 50
+	max_integrity = ARMOR_INT_SIDE_IRON + (50 * ARMOR_INT_MULT)
 	resistance_flags = FIRE_PROOF
 	body_parts_inherent = NECK
 	slot_flags = ITEM_SLOT_NECK
@@ -410,7 +410,7 @@
 /obj/item/clothing/neck/roguetown/gorget/steel
 	name = "steel gorget"
 	smeltresult = /obj/item/ingot/steel
-	max_integrity = ARMOR_INT_SIDE_STEEL + 100
+	max_integrity = ARMOR_INT_SIDE_STEEL + (100 * ARMOR_INT_MULT)
 	icon_state = "sgorget"
 
 /obj/item/clothing/neck/roguetown/gorget/aventail
@@ -420,7 +420,7 @@
 	icon_state = "aventailbase"
 	body_parts_covered = NECK|MOUTH
 	slot_flags = ITEM_SLOT_NECK
-	max_integrity = ARMOR_INT_SIDE_STEEL + 50 //In essence, a chainmail gorget.
+	max_integrity = ARMOR_INT_SIDE_STEEL + (50 * ARMOR_INT_MULT) //In essence, a chainmail gorget.
 	armor_class = ARMOR_CLASS_MEDIUM
 	armor = ARMOR_MAILLE
 	blocksound = CHAINHIT
