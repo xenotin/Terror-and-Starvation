@@ -11,6 +11,9 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  07:41  All armor is back to Roguetown's own integrity times 1.4, down from times
+         3. Sacrificial armor has the same integrity as steel. Mage wards follow:
+         420 for Arcyne Ward, 700 for Dragonhide.
   07:37  The temple's sacrificial set comes with the strapped gas mask instead of
          the beaked one, and the 117th Crusade wears the same mask.
   07:37  Sacrificial cuirasses cover the legs as well as the groin. Every

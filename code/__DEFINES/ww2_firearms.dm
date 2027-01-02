@@ -88,7 +88,7 @@
 
 /// Takes 60% off 7.62mmR (90 damage, 35 piercing). Steel plate is 60 and blacksteel is 90.
 #define WW2_RATING_SACRIFICIAL 89
-/// Bullets below full-power rifle rounds wear it down this much as fast as other armor. The weakest piece survives more than 40 hits from a .44.
+/// Bullets below full-power rifle rounds wear it down this much as fast as other armor. Its integrity is the same as steel.
 #define WW2_SACRIFICIAL_WEAR 0.3
 /// Armor rated this high (steel mail) or higher clangs when shot.
 #define WW2_RATING_CLANG 50

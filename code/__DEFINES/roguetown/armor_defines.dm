@@ -65,7 +65,7 @@
 // So Iron will actually be pretty decent and there shouldn't be a compulsive need to upgrade.
 
 /// Every armor lasts this many times longer than it used to. Not cloth, gold or anything from the loadout menu.
-#define ARMOR_INT_MULT 3
+#define ARMOR_INT_MULT 1.4
 #define ARMOR_INTEG_FAILURE 0.1	//Percentage of damage the armor breaks at. 0.1 = 10%
 
 // Helmet

@@ -1,6 +1,6 @@
 #define ARCYNE_WARD_FILTER "arcyne_ward_glow"
-#define BASE_ARCYNE_INTEGRITY ARMOR_INT_SIDE_STEEL // 900, like steel gauntlets
-#define UPGRADE_ARCYNE_INTEGRITY ARMOR_INT_CHEST_PLATE_STEEL // 1500, like steel plate
+#define BASE_ARCYNE_INTEGRITY ARMOR_INT_SIDE_STEEL // 420, like steel gauntlets
+#define UPGRADE_ARCYNE_INTEGRITY ARMOR_INT_CHEST_PLATE_STEEL // 700, like steel plate
 #define CRYSTALHIDE_INTEGRITY 600
 
 /datum/action/cooldown/spell/conjure_arcyne_ward
@@ -11,7 +11,7 @@
 	a helmet replaces head coverage, a mask replaces face coverage, gauntlets replace hand coverage, \
 	arm armor replaces arm coverage, leg armor replaces leg coverage, and boots replace foot coverage. \
 	Chest, vitals and groin coverage is only replaced when both your armor and shirt slots are filled. \
-	The ward stops every bullet completely, but each one wears it down. It has 900 integrity. The ward does not regenerate - once broken it must be recast. \
+	The ward stops every bullet completely, but each one wears it down. It has 420 integrity. The ward does not regenerate - once broken it must be recast. \
 	Dismissing the ward refunds cooldown based on remaining integrity - a full health ward has no cooldown, a destroyed ward has full cooldown. \
 	While channeling this spell, I cannot parry or dodge - my focus is entirely on the conjuration. \
 	While a ward is active, a paired Regenerate Ward action appears on my spell bar, letting me mend it over a full 6-second channel at a cost proportional to how damaged the ward is."
@@ -148,7 +148,7 @@
 /datum/action/cooldown/spell/conjure_arcyne_ward/dragonhide
 	name = "Conjure Dragonhide Ward"
 	desc = "Conjure a dragonhide ward - an upgraded arcyne ward hardened with draconic scales. \
-	Grants fire resistance, halving fire damage and causing flames to burn out faster. Stops every bullet completely, but each one wears it down. 1500 integrity. \
+	Grants fire resistance, halving fire damage and causing flames to burn out faster. Stops every bullet completely, but each one wears it down. 700 integrity. \
 	Otherwise functions as a standard arcyne ward - yields coverage to real armor, does not regenerate. \
 	Cast again to dismiss. Cooldown begins when dismissed or destroyed."
 	button_icon_state = "conjure_dragonhide"

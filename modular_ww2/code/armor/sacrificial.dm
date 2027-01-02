@@ -4,10 +4,10 @@
 
 /// Iron and steel plate both have slash and stab at DBLOCK_HEAVY and blunt at DR_LIGHT. This matches them except against thrusts.
 #define ARMOR_SACRIFICIAL list("blunt" = DR_LIGHT, "slash" = DBLOCK_HEAVY, "stab" = DBLOCK_MEDIUM, "piercing" = DBLOCK_MEDIUM, "fire" = DR_LIGHT, "acid" = DR_NONE, "bullet" = DR_NONE)
-// A tenth or so above the steel piece each one is based on.
-#define ARMOR_INT_SACRIFICIAL_CHEST (330 * ARMOR_INT_MULT)
-#define ARMOR_INT_SACRIFICIAL_HELMET (430 * ARMOR_INT_MULT)
-#define ARMOR_INT_SACRIFICIAL_SIDE (325 * ARMOR_INT_MULT)
+// The same as the steel cuirass, steel heavy helmet, and steel gauntlets and boots.
+#define ARMOR_INT_SACRIFICIAL_CHEST ARMOR_INT_CHEST_MEDIUM_STEEL
+#define ARMOR_INT_SACRIFICIAL_HELMET ARMOR_INT_HELMET_HEAVY_STEEL
+#define ARMOR_INT_SACRIFICIAL_SIDE ARMOR_INT_SIDE_STEEL
 
 // ---------- Shared parents
 
