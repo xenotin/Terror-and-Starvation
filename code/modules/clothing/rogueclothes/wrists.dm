@@ -317,7 +317,7 @@
 	of jealousy and frustration; released all at once. Through flowing tears, He disemboweled the divine filament and shattered His chains once and for all.. \
 	for if He would not be loved, then He would settle for hatred instead."
 	icon_state = "graggarplatebracer_heavy"
-	max_integrity = ARMOR_INT_SIDE_ANTAG
+	max_integrity = ARMOR_INT_SIDE_BLACKSTEEL * ARMOR_INT_GRAGGAR_MULT
 	armor = ARMOR_PLATE_BSTEEL
 
 /obj/item/clothing/wrists/roguetown/bracers/graggar/heavy/Initialize(mapload)

@@ -1316,7 +1316,7 @@
 	name = "vicious helmet"
 	desc = "A rugged helmet which stirs with the same violence which drives our world."
 	icon_state = "graggarplatehelm"
-	max_integrity = ARMOR_INT_HELMET_ANTAG
+	max_integrity = ARMOR_INT_HELMET_BLACKSTEEL * ARMOR_INT_GRAGGAR_MULT
 	armor = ARMOR_PLATE_BSTEEL
 	flags_inv = HIDEEARS|HIDEFACE|HIDESNOUT|HIDEHAIR|HIDEFACIALHAIR
 	var/active_item = FALSE
@@ -1349,7 +1349,7 @@
 	desc = "Nigh lyke a crushed skull worn with pride; as sturdy as one that has seen fractures.. and survived them, too. Godliness \
 	was never meant to be tainted with minds so fragile and passionate."
 	icon_state = "graggarplatehelm_heavy"
-	max_integrity = ARMOR_INT_HELMET_ANTAG
+	max_integrity = ARMOR_INT_HELMET_BLACKSTEEL * ARMOR_INT_GRAGGAR_MULT
 	armor = ARMOR_PLATE_BSTEEL
 	flags_inv = HIDEEARS|HIDEFACE|HIDESNOUT|HIDEHAIR|HIDEFACIALHAIR
 

@@ -11,6 +11,9 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  10:38  Graggar's plate lasts only slightly longer than blacksteel: 882 for the
+         full plate (was 980), 735 for the helmets and greaves (was 840), 588 for
+         the smaller pieces (was 700).
   10:17  Softer, less saturated colors for the names of the Ten.
   10:10  The names of the Ten glow softly and steadily instead of blinking, except
          Astrata's. Hers and Psydon's still brighten and fade.

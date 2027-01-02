@@ -388,7 +388,7 @@
 /obj/item/clothing/shoes/roguetown/boots/armor/graggar
 	name = "vicious boots"
 	desc = "Plated boots which stir with the same violence driving our world. They have treaded a thousand skulls."
-	max_integrity = ARMOR_INT_SIDE_ANTAG
+	max_integrity = ARMOR_INT_SIDE_BLACKSTEEL * ARMOR_INT_GRAGGAR_MULT
 	armor = ARMOR_PLATE_BSTEEL
 	icon_state = "graggarplateboots"
 

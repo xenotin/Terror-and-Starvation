@@ -54,7 +54,7 @@
 	icon_state = "graggarplatelegs"
 	armor = ARMOR_PLATE_BSTEEL
 	armor_class = ARMOR_CLASS_MEDIUM
-	max_integrity = ARMOR_INT_LEG_ANTAG
+	max_integrity = ARMOR_INT_LEG_BLACKSTEEL * ARMOR_INT_GRAGGAR_MULT
 
 /obj/item/clothing/under/roguetown/platelegs/graggar/Initialize(mapload)
 	. = ..()

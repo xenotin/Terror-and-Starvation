@@ -66,6 +66,8 @@
 
 /// Every armor lasts this many times longer than it used to. Not cloth, gold or anything from the loadout menu.
 #define ARMOR_INT_MULT 1.4
+/// How much longer a piece of Graggar's plate lasts than the same piece in blacksteel.
+#define ARMOR_INT_GRAGGAR_MULT 1.05
 #define ARMOR_INTEG_FAILURE 0.1	//Percentage of damage the armor breaks at. 0.1 = 10%
 
 // Helmet

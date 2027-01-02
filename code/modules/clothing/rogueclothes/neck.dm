@@ -364,7 +364,7 @@
 	desc = "Curled plate, cradling the neck. Once, they were chains - now, they've allowed you to break free."
 	icon_state = "graggargorget"
 	item_state = "graggargorget"
-	max_integrity = ARMOR_INT_SIDE_ANTAG
+	max_integrity = ARMOR_INT_SIDE_BLACKSTEEL * ARMOR_INT_GRAGGAR_MULT
 	armor = ARMOR_PLATE_BSTEEL	
 
 /obj/item/clothing/neck/roguetown/gorget/steel/graggar/Initialize(mapload)

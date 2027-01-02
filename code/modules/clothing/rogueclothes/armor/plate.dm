@@ -214,7 +214,7 @@
 	desc = "Shorn together plate, curated from hand-crafted bones and ligaments - combined under an unholy spirit of violence. It \
 	drools with the distilled essence of worldlux; the afterbirth of ascensionism."
 	icon_state = "graggarplate_heavy"
-	max_integrity = ARMOR_INT_CHEST_PLATE_ANTAG
+	max_integrity = ARMOR_INT_CHEST_PLATE_BLACKSTEEL * ARMOR_INT_GRAGGAR_MULT
 	armor = ARMOR_PLATE_BSTEEL
 
 /obj/item/clothing/suit/roguetown/armor/plate/full/graggar/Initialize(mapload)
