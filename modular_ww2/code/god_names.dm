@@ -178,6 +178,21 @@ GLOBAL_LIST_INIT(ascendant_names, list("Zizo", "Graggar", "Matthios", "Baotha"))
 /mob/living/proc/follows_the_ten()
 	return istype(patron, /datum/patron/divine)
 
+/// Hearing somebody else name an Ascendant troubles all who follow the Ten or Psydon, if they understood it.
+/mob/living/proc/recoil_from_god_names(datum/language/message_language, raw_message)
+	if(stat != CONSCIOUS || !can_hear() || !(follows_the_ten() || istype(patron, /datum/patron/old_god)))
+		return
+	if(message_language && !has_language(message_language) && !check_language_hear(message_language))
+		return
+	if(find_god_name(raw_message, GLOB.ascendant_names))
+		add_stress(/datum/stressevent/heard_ascendant)
+
+// Hearing another one only starts the time over.
+/datum/stressevent/heard_ascendant
+	timer = 5 MINUTES
+	stressadd = 3
+	desc = span_red("Someone spoke the name of an Ascendant. It chills me.")
+
 /// The world turns strange for this mob alone, in the manner of the Ascendant they named. Starts over if it already has.
 /mob/proc/waver_world(god)
 	if(!client || !hud_used)

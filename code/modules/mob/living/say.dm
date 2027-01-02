@@ -419,6 +419,8 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		return
 	last_heard_raw_message = raw_message
 	last_heard_raw_message_time = world.time
+	if(speaker != src)
+		recoil_from_god_names(message_language, raw_message) // modular_ww2: see god_names.dm
 	// Recompose message for AI hrefs, language incomprehension.
 	message = compose_message(speaker, message_language, raw_message, radio_freq, spans, message_mode)
 	show_message(message, MSG_AUDIBLE, deaf_message, deaf_type)
