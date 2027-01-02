@@ -47,7 +47,7 @@ GLOBAL_LIST_INIT(ascendant_name_styles, list(
 	// Drawn up once, so that every layer of the world jerks the same way
 	var/list/jerks = list()
 	for(var/i in 1 to (ASCENDANT_WAVER_TIME / 2) - 1)
-		jerks += list(list(pick(0, 0, 3, 7, 12), rand(0, 100) / 100))
+		jerks += list(list(pick(0, 0, 1, 2, 4), rand(0, 100) / 100))
 	for(var/plane_number in WAVERING_PLANES)
 		var/atom/movable/screen/plane_master/layer_master = hud_used.plane_masters["[plane_number]"]
 		if(!layer_master)
@@ -71,10 +71,10 @@ GLOBAL_LIST_INIT(ascendant_name_styles, list(
 /atom/movable/screen/plane_master/proc/waver_zizo(list/jerks)
 	filters += filter(type = "wave", x = 0, y = 22, size = 0, offset = 0, flags = WAVE_SIDEWAYS)
 	filters += filter(type = "color", color = NO_TINT)
-	var/list/violet = list(0.55,0.05,0.5,0, 0.25,0.3,0.45,0, 0.15,0,1,0, 0,0,0,1)
+	var/list/violet = list(0.84,0.02,0.17,0, 0.09,0.76,0.16,0, 0.05,0,1,0, 0,0,0,1)
 	var/wave = filters[length(filters) - 1]
 	var/tint = filters[length(filters)]
-	animate(wave, size = 8, offset = 0.3, time = 2, easing = JUMP_EASING, flags = ANIMATION_PARALLEL)
+	animate(wave, size = 3, offset = 0.3, time = 2, easing = JUMP_EASING, flags = ANIMATION_PARALLEL)
 	for(var/list/jerk as anything in jerks)
 		animate(size = jerk[1], offset = jerk[2], time = 2, easing = JUMP_EASING)
 	animate(tint, color = violet, time = 2, flags = ANIMATION_PARALLEL)
@@ -88,13 +88,13 @@ GLOBAL_LIST_INIT(ascendant_name_styles, list(
 /atom/movable/screen/plane_master/proc/waver_graggar()
 	filters += filter(type = "wave", x = 0, y = 260, size = 0, offset = 0, flags = WAVE_SIDEWAYS)
 	filters += filter(type = "color", color = NO_TINT)
-	var/list/blood = list(1.15,0,0,0, 0.45,0.2,0.05,0, 0.3,0,0.2,0, 0,0,0,1)
-	var/list/fading = list(1.05,0,0,0, 0.25,0.65,0.05,0, 0.15,0,0.65,0, 0,0,0,1)
+	var/list/blood = list(1.05,0,0,0, 0.16,0.72,0.02,0, 0.1,0,0.72,0, 0,0,0,1)
+	var/list/fading = list(1.02,0,0,0, 0.09,0.88,0.02,0, 0.05,0,0.88,0, 0,0,0,1)
 	var/wave = filters[length(filters) - 1]
 	var/tint = filters[length(filters)]
-	animate(wave, size = 6, offset = 0.5, time = 1, flags = ANIMATION_PARALLEL)
+	animate(wave, size = 2, offset = 0.5, time = 1, flags = ANIMATION_PARALLEL)
 	for(var/i in 2 to ASCENDANT_WAVER_TIME)
-		animate(size = 6 * (1 - i / ASCENDANT_WAVER_TIME), offset = 0.5 * i, time = 1) // half a wave each tick throws it from side to side
+		animate(size = 2 * (1 - i / ASCENDANT_WAVER_TIME), offset = 0.5 * i, time = 1) // half a wave each tick throws it from side to side
 	animate(tint, color = blood, time = 1, flags = ANIMATION_PARALLEL)
 	for(var/i in 1 to 2)
 		animate(color = fading, time = 8)
@@ -103,10 +103,10 @@ GLOBAL_LIST_INIT(ascendant_name_styles, list(
 
 /// Matthios: everything turns to gold, and rings run outward over it like over water in a wishing well.
 /atom/movable/screen/plane_master/proc/waver_matthios()
-	filters += filter(type = "ripple", x = 0, y = 0, size = 24, radius = 0, repeat = 90, falloff = 1)
+	filters += filter(type = "ripple", x = 0, y = 0, size = 9, radius = 0, repeat = 90, falloff = 1)
 	filters += filter(type = "color", color = NO_TINT)
-	var/list/gold = list(0.95,0.7,0.1,0, 0.6,0.5,0.1,0, 0.2,0.1,0.15,0, 0,0,0,1)
-	var/list/gleam = list(1.35,1.05,0.25,0, 0.85,0.75,0.2,0, 0.3,0.2,0.25,0, 0,0,0,1)
+	var/list/gold = list(0.98,0.24,0.03,0, 0.21,0.82,0.03,0, 0.07,0.03,0.7,0, 0,0,0,1)
+	var/list/gleam = list(1.12,0.37,0.09,0, 0.3,0.91,0.07,0, 0.1,0.07,0.74,0, 0,0,0,1)
 	var/ripple = filters[length(filters) - 1]
 	var/tint = filters[length(filters)]
 	animate(ripple, radius = 360, time = ASCENDANT_WAVER_TIME - 5, flags = ANIMATION_PARALLEL)
@@ -122,15 +122,15 @@ GLOBAL_LIST_INIT(ascendant_name_styles, list(
 	filters += filter(type = "wave", x = 90, y = 120, size = 0, offset = 0)
 	filters += filter(type = "blur", size = 0)
 	filters += filter(type = "color", color = NO_TINT)
-	var/list/pink = list(1,0.1,0.35,0, 0.35,0.6,0.35,0, 0.25,0.1,0.85,0, 0,0,0,1)
+	var/list/pink = list(1,0.04,0.14,0, 0.14,0.84,0.14,0, 0.1,0.04,0.94,0, 0,0,0,1)
 	var/wave = filters[length(filters) - 2]
 	var/haze = filters[length(filters) - 1]
 	var/tint = filters[length(filters)]
-	animate(wave, size = 14, offset = 0.5, time = 8, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+	animate(wave, size = 5, offset = 0.5, time = 8, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
 	animate(offset = 1.3, time = ASCENDANT_WAVER_TIME - 16)
 	animate(size = 0, offset = 1.8, time = 8, easing = SINE_EASING)
-	animate(haze, size = 2, time = 10, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
-	animate(size = 0.5, time = 8, easing = SINE_EASING)
+	animate(haze, size = 0.7, time = 10, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+	animate(size = 0.3, time = 8, easing = SINE_EASING)
 	animate(size = 0, time = ASCENDANT_WAVER_TIME - 18)
 	animate(tint, color = pink, time = 8, flags = ANIMATION_PARALLEL)
 	animate(color = pink, time = ASCENDANT_WAVER_TIME - 16)

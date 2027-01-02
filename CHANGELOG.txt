@@ -11,6 +11,8 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  05:55  The distortions from naming an Ascendant are much more subtle: about a
+         third as strong, with only a light tint.
   05:53  Each Ascendant's name distorts your view in its own way for 3 seconds: Zizo
          tears it in violet, Graggar shakes it in blood red, Matthios sends ripples
          through gold, Baotha makes it sway and blur in pink.
