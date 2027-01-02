@@ -340,6 +340,8 @@ SUBSYSTEM_DEF(migrants)
 	else
 		// Apply a special if we're not applying an adv class, otherwise let the adv class apply it afterwards
 		try_apply_character_post_equipment(character, character.client)
+		if(humanc)
+			INVOKE_ASYNC(humanc, TYPE_PROC_REF(/mob/living/carbon/human, ww2_equip_role)) // modular_ww2/code/role_arms.dm
 
 /datum/controller/subsystem/migrants/proc/get_priority_players(list/players, role_type, wave_type)
 	var/list/weighted = list()

@@ -129,6 +129,12 @@ GLOBAL_LIST_INIT(ww2_unstamped_classes, list(
 	var/list/jobs
 	/// Or the exact classes it applies to. These win over job titles.
 	var/list/classes
+	/// Or migrant roles, for those who have no class.
+	var/list/migrant_roles
+	/// Firearms skill it teaches, if they don't have more already.
+	var/firearms_skill
+	/// The gun and ammunition never went past the Crown.
+	var/unstamped = FALSE
 	/// Label shown in the menu = gun. With only one, no menu is shown.
 	var/list/arms
 	/// Gun = list(ammunition = how many).
@@ -634,7 +640,7 @@ GLOBAL_LIST_INIT(ww2_unstamped_classes, list(
 		if(role_class && (role_class.type in issue.classes))
 			chosen = issue
 			break
-		if(job in issue.jobs)
+		if((job in issue.jobs) || (migrant_type in issue.migrant_roles))
 			chosen = issue
 	if(!chosen)
 		return
@@ -649,7 +655,9 @@ GLOBAL_LIST_INIT(ww2_unstamped_classes, list(
 		return
 	if(ww2_issue_choice)
 		chosen = new ww2_issue_choice
-	chosen.hand_over(src, stamped)
+	if(chosen.firearms_skill)
+		adjust_skillrank_up_to(/datum/skill/combat/firearms, chosen.firearms_skill, TRUE)
+	chosen.hand_over(src, stamped && !chosen.unstamped)
 
 /// The black powder guns some classes come with are handed out by their own job files. Marks those too.
 /mob/living/carbon/human/proc/ww2_stamp_old_guns(stamped)
