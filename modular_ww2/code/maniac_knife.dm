@@ -3,7 +3,7 @@
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/maniac
 	name = "Waking Edge"
-	desc = "A heavy, black-hearted blade with blood dried along the edge. The guard is an old rune cast in bone-pale metal: a stave with two arms raised, and the blade standing between them."
+	desc = "A steel dagger with a blade that winds like a snake, clean enough to see a face in. The guard curls into two claws. It feels like something out of a dream."
 	icon = 'modular_ww2/icons/maniac_knife.dmi'
 	icon_state = "maniac_knife"
 	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/thrust, /datum/intent/peculate)

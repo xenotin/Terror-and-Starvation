@@ -11,6 +11,8 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  05:23  The Maniac's Waking Edge now looks like a clean steel dagger with a wavy
+         blade and a clawed guard.
   05:18  The Maniac's Waking Edge has another new sprite: a dark, bloodied blade
          with an Algiz rune for a guard.
   05:17  New sprite for the Maniac's Waking Edge.
