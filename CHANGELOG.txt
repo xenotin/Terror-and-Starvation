@@ -11,6 +11,8 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  06:25  Psydon's name shines in a clearer blue-white, which was hard to tell from
+         plain text.
   06:23  The golden rings from naming Matthios now spread from the middle of your
          view, not from left of it.
   06:05  Psydon's name only trembles for followers of the Ascendants, instead of
