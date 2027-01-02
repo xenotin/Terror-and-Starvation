@@ -62,10 +62,10 @@
 #define WW2_LIGHTNING_STUN_IMMUNITY (8 SECONDS)
 /// How long the world wavers for somebody who says the name of an Ascendant. See modular_ww2/code/god_names.dm.
 #define ASCENDANT_WAVER_TIME (3 SECONDS)
-/// Contracts against machines: the most that come at once, how much more they pay than others, and how common they are next to all a region's other foes together.
+/// Contracts against machines: the most that come at once, how much more they pay than others, and the share of a region's contracts of these kinds that is against them.
 #define MACHINE_CONTRACT_MAX 3
 #define MACHINE_CONTRACT_REWARD_MULT 5
-#define MACHINE_CONTRACT_SHARE 0.25
+#define MACHINE_CONTRACT_SHARE 0.4
 /// Share that metal armor takes off whatever damage gets past it, other than from bullets and mage spells. See modular_ww2/code/armor/absorption.dm.
 #define WW2_ABSORB_IRON 0.25
 #define WW2_ABSORB_STEEL 0.4

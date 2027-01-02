@@ -32,11 +32,21 @@
 /// Every region has them, next to its own foes.
 /datum/threat_region/New()
 	. = ..()
-	var/total = 0
-	for(var/id in faction_weights)
-		total += faction_weights[id]
-	if(total)
-		faction_weights[QUEST_FACTION_MACHINE] = max(1, round(total * MACHINE_CONTRACT_SHARE))
+	if(!length(faction_weights))
+		return
+	faction_weights[QUEST_FACTION_MACHINE] = 1
+	balance_machine_weight(faction_weights)
+
+/// Gives the machines their share against whichever other foes are in the list. Called again once foes that don't do this kind of contract are left out.
+/proc/balance_machine_weight(list/weights)
+	if(!weights[QUEST_FACTION_MACHINE])
+		return
+	var/others = 0
+	for(var/id in weights)
+		if(id != QUEST_FACTION_MACHINE)
+			others += weights[id]
+	if(others)
+		weights[QUEST_FACTION_MACHINE] = max(1, round(others * MACHINE_CONTRACT_SHARE / (1 - MACHINE_CONTRACT_SHARE), 1))
 
 /datum/quest/kill
 	/// Waves still to come after the one being fought.

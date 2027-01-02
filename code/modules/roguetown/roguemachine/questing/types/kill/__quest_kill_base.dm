@@ -159,6 +159,7 @@
 		weights[id] = TR.faction_weights[id]
 	if(!length(weights))
 		return null
+	balance_machine_weight(weights) // modular_ww2/code/machine_contracts.dm
 	var/picked_id = pickweight(weights)
 	return get_quest_faction(picked_id)
 

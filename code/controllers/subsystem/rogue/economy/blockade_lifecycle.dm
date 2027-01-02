@@ -23,6 +23,7 @@
 		eligible[fid] = TR.faction_weights[fid]
 	if(!length(eligible))
 		return null
+	balance_machine_weight(eligible) // modular_ww2/code/machine_contracts.dm
 	return pickweight(eligible)
 
 /datum/controller/subsystem/economy/proc/roll_blockade(replenish = FALSE)
