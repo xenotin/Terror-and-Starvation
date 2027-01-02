@@ -1,0 +1,58 @@
+TERROR AND STARVATION - CHANGELOG
+
+Newest at the top. Dates are year-month-day, times are US Eastern.
+
+Is the server up to date? Compare the top entry here with the top entry of
+CHANGELOG.txt on the server, which is copied there only after the code builds.
+If the server's is older or missing, it is running old code. On Physgun: Stop,
+Reinstall, Start. If that does not help, look for errors in the console.
+
+
+2027-01-01 (Friday)
+
+  23:20  Added this changelog.
+  22:53  Guns use IS12's sounds when taken in hand and when stowed on the back,
+         hip or cloak slot. Taking one in hand shows "[name] grabs a weapon!".
+         No sound or message while sneaking.
+  22:51  Cloak slot: only guns that go on the back fit. Pistols no longer do.
+  10:37  Ammo belts and webbing hold about twice as much, and can go in the
+         belt or cloak slot. Only one can be worn at a time.
+  10:22  Sacrificial armor: coats, scarves and linings can be dyed at the Dye
+         Station.
+  10:19  Gambesons and padded coifs soak up most of the bruise from a stopped
+         bullet.
+  10:07  Trench building: entrenching tool, brustwehr earthworks, sandbags and
+         barbed wire. Sold under "Fortifications" in the GOLDFACE.
+  09:59  Mercenaries who started with crossbows start with rifles and ammo
+         pouches instead. Crossbow bolts do more damage and get through more
+         armor.
+  09:42  One in ten blockade raiders carries a filthy, unstamped .22 or .380.
+  09:38  Shots aimed at the head lose accuracy with distance.
+  09:31  Long guns can be slung in the cloak slot. Every starting gun has a
+         Crown serial number except the Bathmaster's and the Thugs'.
+  09:10  New gun prices based on penetration. Expert Dodgers can dodge some gunfire.
+         Some ambushers carry small guns.
+  08:48  Garrison (except squires) and mercenaries start with Expert firearms.
+  08:45  Acolyte miracles heal 3x as fast. Wounds close 2x as fast from any
+         healing.
+  08:39  Shots aimed at yourself always land where you aim.
+  08:31  Starting guns carry the Crown's serial number.
+  08:16  Elves, dark elves, half-elves, tieflings and aasimar are playable
+         again.
+  07:57  EXHUMATION suit: half the regeneration, integrity down to 5x
+         blacksteel.
+  07:42  EXHUMATION suit: every body part heals at once, shown on the visor.
+  07:17  EXHUMATION suit regenerates its wearer. Bullets have 10% less armor
+         penetration.
+  07:11  Torn heart: 5 seconds on your feet, then out cold from blood loss
+         until it is closed.
+  06:25  Normal run and walk speed on dedicated servers.
+  05:27  The whitelist is read from config/whitelist.txt, which stays off
+  to     GitHub. Server setup fixes for hosting on Linux and Physgun.
+  06:02
+
+
+Before 2027-01-01
+
+  The WW2 conversion itself: firearms, ammunition, armor and everything else
+  listed in modular_ww2/README.md.

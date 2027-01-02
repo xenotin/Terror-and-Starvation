@@ -18,6 +18,11 @@ fi
 
 cp roguetown.dmb roguetown.rsc $1/
 
+#shows which version the server was last built from
+if [ -f CHANGELOG.txt ]; then
+	cp CHANGELOG.txt "$1/"
+fi
+
 #hosts with a ready-made SS13 setup (Physgun) start tgstation.dmb, so give them that name too
 for ext in dmb rsc; do
 	ln -f "$1/roguetown.$ext" "$1/tgstation.$ext" || cp -f "$1/roguetown.$ext" "$1/tgstation.$ext"
