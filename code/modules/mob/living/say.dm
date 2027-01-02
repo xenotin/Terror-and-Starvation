@@ -271,7 +271,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		send_speech_sign(message, message_range, src, bubble_type, spans, language, message_mode, original_message)
 	else
 		send_speech(message, message_range, src, bubble_type, spans, language, message_mode, original_message)
-		var/named_ascendant = (client && dreads_ascendants()) ? find_god_name(message, GLOB.ascendant_names) : null // modular_ww2: see god_names.dm
+		var/named_ascendant = (client && follows_the_ten()) ? find_god_name(message, GLOB.ascendant_names) : null // modular_ww2: see god_names.dm
 		if(named_ascendant)
 			waver_world(named_ascendant)
 

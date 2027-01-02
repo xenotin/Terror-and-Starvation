@@ -1,6 +1,7 @@
 // The names of the gods, said out loud, have a look of their own in the chat and in the words over the speaker's head.
 // Naming an Ascendant also turns the world strange before the speaker's eyes, if they follow the Ten. Naming Psydon or one of the Ten never does.
 // Psydonites hear all four Ascendants in the same blood red, since they are all enemies of Psydon.
+// To followers of the Ten, Psydon is dead, and his name is only a word.
 
 /// How each god's name looks in the chat. The animations are in tgui/packages/tgui-panel/styles/tgchat/chat-dark.scss.
 GLOBAL_LIST_INIT(god_name_styles, list(
@@ -44,6 +45,12 @@ GLOBAL_LIST_INIT(ascendant_names, list("Zizo", "Graggar", "Matthios", "Baotha"))
 			first = position
 			. = god
 
+/// The gods whose names mean something to this listener.
+/proc/god_names_felt_by(mob/living/listener)
+	if(isliving(listener) && listener.follows_the_ten())
+		return GLOB.god_name_styles - "Psydon"
+	return GLOB.god_name_styles
+
 /// Whose colors and movement this god's name takes for the listener.
 /proc/god_style_for(god, mob/living/listener)
 	if((god in GLOB.ascendant_names) && isliving(listener) && istype(listener.patron, /datum/patron/old_god))
@@ -52,7 +59,7 @@ GLOBAL_LIST_INIT(ascendant_names, list("Zizo", "Graggar", "Matthios", "Baotha"))
 
 /// Dresses up every god's name in a message that is ready for the chat. Speech in a language the listener doesn't know is garbled by now, names and all.
 /proc/mark_god_names(message, mob/listener)
-	for(var/god in GLOB.god_name_styles)
+	for(var/god in god_names_felt_by(listener))
 		if(!findtext(message, god))
 			continue
 		var/style = god_style_for(god, listener)
@@ -153,8 +160,8 @@ GLOBAL_LIST_INIT(ascendant_names, list("Zizo", "Graggar", "Matthios", "Baotha"))
 /// Leaves every color as it is. The tints below start from this and go back to it.
 #define NO_TINT list(1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1)
 
-/// Only followers of the Ten are shaken by naming an Ascendant.
-/mob/living/proc/dreads_ascendants()
+/// Only they are shaken by naming an Ascendant, and only to them is Psydon dead.
+/mob/living/proc/follows_the_ten()
 	return istype(patron, /datum/patron/divine)
 
 /// The world turns strange for this mob alone, in the manner of the Ascendant they named. Starts over if it already has.

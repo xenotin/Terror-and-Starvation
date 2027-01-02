@@ -201,7 +201,7 @@
 	owned_by.images |= message
 	animate(message, alpha = 150, time = CHAT_MESSAGE_SPAWN_TIME)
 	if(findtext(complete_text, "class='god_name")) // modular_ww2: see god_names.dm
-		move_like_god(god_style_for(find_god_name(complete_text, GLOB.god_name_styles), owner))
+		move_like_god(god_style_for(find_god_name(complete_text, god_names_felt_by(owner)), owner))
 
 	// Prepare for destruction
 	scheduled_destruction = world.time + (lifespan - CHAT_MESSAGE_EOL_FADE)
