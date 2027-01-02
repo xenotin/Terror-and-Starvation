@@ -56,21 +56,22 @@
 		to_chat(H, span_warning("Astrata, the Absolute Order of the lands embraces me; We shall take what is rightfully ours, For she wills it."))
 		H.set_patron(/datum/patron/divine/astrata)
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/crusader
-	wrists = /obj/item/clothing/neck/roguetown/psicross/astrata
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	cloak = /obj/item/clothing/cloak/cape/crusader
 	backr = /obj/item/rogueweapon/shield/tower/metal
 	id = /obj/item/clothing/ring/silver
 	gloves = /obj/item/clothing/gloves/roguetown/plate
-	neck = /obj/item/clothing/neck/roguetown/chaincoif/full
+	neck = /obj/item/clothing/neck/roguetown/coif/padded
 	pants = /obj/item/clothing/under/roguetown/platelegs
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
 	belt = /obj/item/storage/belt/rogue/leather/plaquegold
 	beltl = /obj/item/rogueweapon/scabbard/sword/noble
 	r_hand = /obj/item/rogueweapon/sword/long/kriegmesser/silver
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
-	armor = /obj/item/clothing/suit/roguetown/armor/plate/full/fluted
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/temple
 	backl = /obj/item/storage/backpack/rogue/satchel
 	backpack_contents = list(
+		/obj/item/clothing/neck/roguetown/psicross/astrata = 1, // the bracers took its place on the wrist
 		/obj/item/storage/belt/rogue/pouch/coins/veryrich = 1,
 		/obj/item/flashlight/flare/torch/lantern = 1,
 		/obj/item/reagent_containers/glass/bottle/alchemical/healthpotnew = 2,
@@ -125,21 +126,22 @@
 	..()
 	to_chat(H, span_warning("Astrata, the Absolute Order of the lands embraces me; We shall take what is rightfully ours, For she wills it."))
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/crusader
-	wrists = /obj/item/clothing/neck/roguetown/psicross/astrata
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	cloak = /obj/item/clothing/cloak/cape/crusader
 	id = /obj/item/clothing/ring/silver
 	gloves = /obj/item/clothing/gloves/roguetown/chain
-	neck = /obj/item/clothing/neck/roguetown/chaincoif/full
-	pants = /obj/item/clothing/under/roguetown/chainlegs
-	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
+	neck = /obj/item/clothing/neck/roguetown/coif/padded
+	pants = /obj/item/clothing/under/roguetown/platelegs/skirt // they have no training in heavy armor
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
 	belt = /obj/item/storage/belt/rogue/leather/plaquegold
 	beltl = /obj/item/rogueweapon/scabbard/sword/noble
 	beltr = /obj/item/storage/belt/rogue/surgery_bag/full
 	r_hand = /obj/item/rogueweapon/sword
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
-	armor = /obj/item/clothing/cloak/tabard/crusader/astrata
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/temple
 	backl = /obj/item/storage/backpack/rogue/satchel
 	backpack_contents = list(
+		/obj/item/clothing/neck/roguetown/psicross/astrata = 1, // the bracers took its place on the wrist
 		/obj/item/storage/belt/rogue/pouch/coins/mid = 1,
 		/obj/item/flashlight/flare/torch/lantern = 1,
 		/obj/item/reagent_containers/glass/bottle/alchemical/healthpotnew = 3,
@@ -201,21 +203,22 @@
 		to_chat(H, span_warning("Astrata, the Absolute Order of the lands embraces me; We shall take what is rightfully ours, For she wills it."))
 		H.set_patron(/datum/patron/divine/astrata)
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/crusader
-	wrists = /obj/item/clothing/neck/roguetown/psicross/astrata
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	cloak = /obj/item/clothing/cloak/cape/crusader
 	backr = /obj/item/rogueweapon/shield/tower/metal
 	id = /obj/item/clothing/ring/silver
 	gloves = /obj/item/clothing/gloves/roguetown/chain
-	neck = /obj/item/clothing/neck/roguetown/chaincoif/full
-	pants = /obj/item/clothing/under/roguetown/chainlegs
-	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
+	neck = /obj/item/clothing/neck/roguetown/coif/padded
+	pants = /obj/item/clothing/under/roguetown/platelegs
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
 	belt = /obj/item/storage/belt/rogue/leather/plaquegold
 	beltl = /obj/item/rogueweapon/scabbard/sword/noble
 	r_hand = /obj/item/rogueweapon/sword/decorated
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
-	armor = /obj/item/clothing/suit/roguetown/armor/plate/fluted
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/temple
 	backl = /obj/item/storage/backpack/rogue/satchel
 	backpack_contents = list(
+		/obj/item/clothing/neck/roguetown/psicross/astrata = 1, // the bracers took its place on the wrist
 		/obj/item/storage/belt/rogue/pouch/coins/rich = 1,
 		/obj/item/flashlight/flare/torch/lantern = 1,
 		/obj/item/reagent_containers/glass/bottle/alchemical/healthpotnew = 1,
@@ -265,22 +268,23 @@
 		H.set_patron(/datum/patron/divine/astrata)
 
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/crusader
-	wrists = /obj/item/clothing/neck/roguetown/psicross/astrata
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	cloak = /obj/item/clothing/cloak/cape/crusader
 	backr = /obj/item/rogueweapon/shield/tower/metal
 	id = /obj/item/clothing/ring/silver
 	gloves = /obj/item/clothing/gloves/roguetown/chain
-	neck = /obj/item/clothing/neck/roguetown/chaincoif/full
-	pants = /obj/item/clothing/under/roguetown/chainlegs
-	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
+	neck = /obj/item/clothing/neck/roguetown/coif/padded
+	pants = /obj/item/clothing/under/roguetown/platelegs
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
 	belt = /obj/item/storage/belt/rogue/leather/plaquegold
 	beltl = /obj/item/rogueweapon/scabbard/sword
 	r_hand = /obj/item/rogueweapon/sword/short
 	l_hand = /obj/item/rogueweapon/spear/boar
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
-	armor = /obj/item/clothing/suit/roguetown/armor/plate/half/fluted
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/temple
 	backl = /obj/item/storage/backpack/rogue/satchel
 	backpack_contents = list(
+		/obj/item/clothing/neck/roguetown/psicross/astrata = 1, // the bracers took its place on the wrist
 		/obj/item/storage/belt/rogue/pouch/coins/mid = 1,
 		/obj/item/flashlight/flare/torch/lantern = 1,
 	)
@@ -328,23 +332,24 @@
 		to_chat(H, span_warning("Astrata, the Absolute Order of the lands embraces me; We shall take what is rightfully ours, For she wills it."))
 		H.set_patron(/datum/patron/divine/astrata)
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/crusader
-	wrists = /obj/item/clothing/neck/roguetown/psicross/astrata
+	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	cloak = /obj/item/clothing/cloak/cape/crusader
 	backr = /obj/item/rogueweapon/shield/tower/metal
 	id = /obj/item/clothing/ring/silver
 	gloves = /obj/item/clothing/gloves/roguetown/chain
-	neck = /obj/item/clothing/neck/roguetown/chaincoif/full
-	pants = /obj/item/clothing/under/roguetown/chainlegs
-	shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
+	neck = /obj/item/clothing/neck/roguetown/coif/padded
+	pants = /obj/item/clothing/under/roguetown/platelegs/skirt // they have no training in heavy armor
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
 	belt = /obj/item/storage/belt/rogue/leather/plaquegold
 	beltl = /obj/item/rogueweapon/scabbard/sword
 	r_hand = /obj/item/rogueweapon/sword/short
 	beltl = /obj/item/quiver/bolts
 	l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor
-	armor = /obj/item/clothing/cloak/tabard/crusader/astrata
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/temple
 	backl = /obj/item/storage/backpack/rogue/satchel
 	backpack_contents = list(
+		/obj/item/clothing/neck/roguetown/psicross/astrata = 1, // the bracers took its place on the wrist
 		/obj/item/storage/belt/rogue/pouch/coins/mid = 1,
 		/obj/item/flashlight/flare/torch/lantern = 1,
 	)
