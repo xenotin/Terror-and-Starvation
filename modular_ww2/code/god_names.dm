@@ -101,12 +101,12 @@ GLOBAL_LIST_INIT(ascendant_names, list("Zizo", "Graggar", "Matthios", "Baotha"))
 				animate(pixel_x = -3, time = 5, easing = SINE_EASING)
 				animate(pixel_x = 3, time = 5, easing = SINE_EASING)
 			animate(pixel_x = 0, time = 3, easing = SINE_EASING)
-		if(HATED_NAME) // thrashes
-			animate(message, pixel_x = 4, time = 0.5, flags = ANIMATION_PARALLEL)
-			for(var/i in 1 to 22)
-				animate(pixel_x = rand(-5, 5), pixel_y = rest + rand(-3, 3), time = 0.5)
-				animate(pixel_x = rand(-5, 5), pixel_y = rest + rand(-3, 3), time = 0.5)
-			animate(pixel_x = 0, pixel_y = rest, time = 0.5)
+		if(HATED_NAME) // trembles
+			animate(message, pixel_x = 1, time = 1, flags = ANIMATION_PARALLEL)
+			for(var/i in 1 to 7)
+				animate(pixel_x = -1, pixel_y = rest + rand(-1, 1), time = 1)
+				animate(pixel_x = 1, pixel_y = rest + rand(-1, 1), time = 1)
+			animate(pixel_x = 0, pixel_y = rest, time = 1)
 		// Psydon and the Ten are gentler
 		if("Psydon") // like Astrata, but brighter and slower to fade
 			animate(message, pixel_y = rest + 3, color = "#d6ecff", alpha = 255, time = 8, easing = SINE_EASING, flags = ANIMATION_PARALLEL)

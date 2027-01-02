@@ -11,6 +11,8 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  06:05  Psydon's name only trembles for followers of the Ascendants, instead of
+         shaking violently.
   06:05  Followers of the Ascendants hear Psydon's name in red, thrashing violently.
   06:04  To followers of the Ten, Psydon's name is plain text, because they believe
          he is dead. Everyone else sees it shine.
