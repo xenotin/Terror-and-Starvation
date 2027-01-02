@@ -45,8 +45,6 @@ GLOBAL_LIST_INIT(ww2_role_names, list(
 	"Towner" = "Civilian",
 	"Vagabond" = "War Orphan",
 	// Outsiders
-	"Mercenary" = "Legionnaire",
-	"Adventurer" = "Irregular",
 	"Bandit" = "Partisan",
 	"Wretch" = "Outlaw",
 	"Court Agent" = "Secret Service",

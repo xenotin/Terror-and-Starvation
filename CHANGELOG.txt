@@ -11,6 +11,8 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  10:03  Mercenary and Adventurer have their old names back, instead of Legionnaire
+         and Irregular.
   09:57  The names of the Ten and Psydon no longer move or glow, in the chat or
          overhead. They only have their own color. The Ascendants' names are
          unchanged.
