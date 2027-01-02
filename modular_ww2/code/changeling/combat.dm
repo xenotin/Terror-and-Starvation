@@ -566,7 +566,7 @@
 	ballistic_rating = WW2_RATING_SACRIFICIAL
 	ballistic_wear_mult = WW2_SACRIFICIAL_WEAR
 	armor_class = ARMOR_CLASS_NONE
-	max_integrity = ARMOR_INT_HELMET_HEAVY_STEEL
+	max_integrity = ARMOR_INT_CHEST_PLATE_STEEL
 	resistance_flags = FIRE_PROOF|ACID_PROOF
 	allowed_race = null
 	sleeved = null
@@ -606,7 +606,7 @@
 	ballistic_rating = WW2_RATING_SACRIFICIAL
 	ballistic_wear_mult = WW2_SACRIFICIAL_WEAR
 	armor_class = ARMOR_CLASS_NONE
-	max_integrity = ARMOR_INT_CHEST_PLATE_STEEL
+	max_integrity = ARMOR_INT_HELMET_HEAVY_STEEL
 	resistance_flags = FIRE_PROOF|ACID_PROOF
 	allowed_race = null
 	smeltresult = null
