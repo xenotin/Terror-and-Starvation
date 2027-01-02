@@ -124,6 +124,49 @@
 		/obj/item/ammo_box/magazine/modern/dp47 = 2,
 	)
 
+/datum/ww2_requisition/fortifications
+	category = "Fortifications"
+
+/datum/ww2_requisition/fortifications/etool
+	name = "Entrenching tool (1)"
+	cooldown = 2 MINUTES
+	contents = list(/obj/item/rogueweapon/shovel/small/etool = 1)
+
+/datum/ww2_requisition/fortifications/sandbags
+	name = "Sandbags (3)"
+	cooldown = 2 MINUTES
+	contents = list(/obj/item/sandbag = 3)
+
+/datum/ww2_requisition/fortifications/barbed_wire
+	name = "Barbed wire (3)"
+	cooldown = 3 MINUTES
+	contents = list(/obj/item/barbed_wire = 3)
+
+/datum/ww2_requisition/fortifications/etool_crate
+	name = "Crate of entrenching tools (5)"
+	cooldown = 5 MINUTES
+	contents = list(/obj/item/rogueweapon/shovel/small/etool = 5)
+
+/datum/ww2_requisition/fortifications/sandbag_crate
+	name = "Crate of sandbags (15)"
+	cooldown = 8 MINUTES
+	contents = list(/obj/item/sandbag = 15)
+
+/datum/ww2_requisition/fortifications/barbed_wire_crate
+	name = "Crate of barbed wire (10)"
+	cooldown = 10 MINUTES
+	contents = list(/obj/item/barbed_wire = 10)
+
+// A chest holds 30 things at most if it is to be closed again.
+/datum/ww2_requisition/fortifications/trench_crate
+	name = "Trench crate (3 entrenching tools, 12 sandbags, 6 barbed wire)"
+	cooldown = 15 MINUTES
+	contents = list(
+		/obj/item/rogueweapon/shovel/small/etool = 3,
+		/obj/item/sandbag = 12,
+		/obj/item/barbed_wire = 6,
+	)
+
 /obj/structure/closet/crate/chest/ww2_requisition
 	name = "requisition chest"
 	desc = "Stencilled with the Crown's seal and a balloon."

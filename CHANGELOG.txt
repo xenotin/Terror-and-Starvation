@@ -10,6 +10,9 @@ Reinstall, Start. If that does not help, look for errors in the console.
 
 2027-01-01 (Friday)
 
+  23:31  The requisition machine in the Royal Armory has a "Fortifications"
+         section: entrenching tools, sandbags and barbed wire, singly or by the
+         crate, and a mixed trench crate.
   23:20  Added this changelog.
   22:53  Guns use IS12's sounds when taken in hand and when stowed on the back,
          hip or cloak slot. Taking one in hand shows "[name] grabs a weapon!".

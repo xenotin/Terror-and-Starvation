@@ -16,7 +16,7 @@ Code is AGPL-3.0; Temperance's licence text and copyright notice are kept in LIC
 - `code/robots.dm`: machines with guns. An ambush is 10% likely to be one to three of them instead of the usual locals (`GLOB.robot_ambush_pct` in `code/modules/mob/living/ambush.dm`).
 - `code/armor/sacrificial.dm`: armor that stops bullets but not thrusts. The Dye Station recolors its coats, scarves and linings.
 - `code/ammo/ammo_pouch.dm`: the ammo pouch, and ammo belts and rigs that hold two or three times as much. Belts and rigs go in the belt slot or the cloak slot, one per person.
-- `code/trenches.dm`: an entrenching tool, earthworks dug with any shovel, sandbags and barbed wire, sold under "Fortifications" at the GOLDFACE. Unlike in Temperance, earthworks can be dug away, sandbags taken down and wire cut.
+- `code/trenches.dm`: an entrenching tool, earthworks dug with any shovel, sandbags and barbed wire, sold under "Fortifications" at the GOLDFACE and free from the requisition machine. Unlike in Temperance, earthworks can be dug away, sandbags taken down and wire cut.
 - `code/crossbow_bolts.dm`: crossbow bolts get through more armor than arrows do, but always less than a 7.62mmR. Mercenaries no longer start with crossbows; those who did have a rifle or carbine and an ammo pouch (`code/role_arms.dm`).
 - `code/armed_ambushers.dm`: one in ten of the people who ambush travellers carries a gun of 9mm or less (`GLOB.armed_ambusher_pct`, same file). It is filthy, and empty once they drop it. The same goes for raiders in blockade contracts, with .22 and .380 guns only (`GLOB.armed_blockader_pct`).
 - `code/expert_dodger.dm`: in light armor or none, Expert Dodgers run faster and some gunshots miss them.
