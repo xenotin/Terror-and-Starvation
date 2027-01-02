@@ -486,8 +486,8 @@
 /// Better than blacksteel at everything. Slash, stab and piercing block one tier more than any weapon can penetrate.
 #define ARMOR_EXHUMATION list("blunt" = DR_ULTRA, "slash" = 5, "stab" = 5, "piercing" = 5, "fire" = DR_ULTRA, "acid" = DR_ULTRA, "bullet" = DR_ULTRA)
 #define EXHUMATION_RATING 95
-/// Each piece has this many times the integrity of its blacksteel counterpart.
-#define EXHUMATION_INTEGRITY_MULT 5
+/// Each piece has this many times the original integrity of its blacksteel counterpart: 1800 for the plate, 1500 helm, 1200 gauntlets and boots.
+#define EXHUMATION_INTEGRITY_MULT 3
 
 /obj/item/clothing/head/roguetown/helmet/exhumation
 	name = "EXHUMATION helm"

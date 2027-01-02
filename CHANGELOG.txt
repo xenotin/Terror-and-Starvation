@@ -11,6 +11,8 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  07:45  The casket's EXHUMATION armor has less integrity: 1800 for the plate, 1500
+         for the helm, 1200 for the gauntlets and boots. It was 3000, 2500 and 2000.
   07:41  All armor is back to Roguetown's own integrity times 1.4, down from times
          3. Sacrificial armor has the same integrity as steel. Mage wards follow:
          420 for Arcyne Ward, 700 for Dragonhide.
