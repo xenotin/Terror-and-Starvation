@@ -39,7 +39,6 @@ GLOBAL_LIST_INIT(ww2_role_names, list(
 	"Guildmaster" = list("Foreman", "Forewoman"),
 	"Guildsman" = "Machinist",
 	"Guild Apprentice" = "Apprentice Machinist",
-	"Town Crier" = list("Newspaperman", "Newspaperwoman"),
 	"Innkeeper" = "Publican",
 	"Tapster" = "Barkeep",
 	"Soilson" = "Farmhand",

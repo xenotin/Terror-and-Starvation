@@ -11,6 +11,7 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  04:31  The Town Crier is the Town Crier again.
   04:25  Modern names for the sub-classes too, in every role that got a new name:
          Rifleman, Dragoon, Cavalry Officer, Jäger Marksman, Bayonet Fighter and so
          on.
