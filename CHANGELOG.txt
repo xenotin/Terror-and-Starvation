@@ -11,6 +11,9 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  03:38  The Maniac is back, from Ratwood-Keep: visions, four wonders, keys cut into
+         hearts, and the prayer that wakes him up and ends the round. Like there,
+         he only appears when an admin makes one. New hallucination pictures.
   03:33  Mage attack spells do 90 damage at once, as much as a 7.62mmR round, and
          armor weakens them by the same share. Big ones still do more, and lobbed
          ones do 68. Creatures casting them are unchanged.

@@ -121,6 +121,8 @@
 #define CHANNEL_WATER_AMBIENCE 1005
 /// River ambience
 #define CHANNEL_RIVER_AMBIENCE 1004
+/// The maniac waking up
+#define CHANNEL_IMSICK 1003
 
 //THIS SHOULD ALWAYS BE THE LOWEST ONE!
 //KEEP IT UPDATED
@@ -131,7 +133,7 @@
  * Fixed channels must stay above this bound. Lower it before reserving additional fixed channels
  * within the pool.
  */
-#define CHANNEL_HIGHEST_AVAILABLE 1003
+#define CHANNEL_HIGHEST_AVAILABLE 1002
 
 
 #define SOUND_MINIMUM_PRESSURE 10

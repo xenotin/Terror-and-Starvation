@@ -773,8 +773,15 @@
 
 	if(maniac)
 		var/obj/item/organ/heart/heart = getorganslot(ORGAN_SLOT_HEART)
-		if(heart?.inscryption && (heart.inscryption_key in maniac.key_nums))
-			. += span_danger("[t_He] know[p_s()] [heart.inscryption_key], I AM SURE OF IT!")
+		var/inscryption_key = LAZYACCESS(heart?.inscryption_keys, maniac) // SPECIFICALLY the key that WE wrote
+		if(inscryption_key && (inscryption_key in maniac.key_nums))
+			. += span_danger("[t_He] know[p_s()] [inscryption_key], I AM SURE OF IT!")
+
+	if(isobserver(user) && user.client?.holder)
+		var/obj/item/organ/heart/marked_heart = getorganslot(ORGAN_SLOT_HEART)
+		for(var/datum/antagonist/maniac/M in marked_heart?.maniacs)
+			var/wonder_number = LAZYACCESS(marked_heart.maniacs2wonder_ids, M)
+			. += span_notice("Inscryption[M.owner ? " by [M.owner.name]'s" : ""] Wonder[wonder_number ? " #[wonder_number]" : ""]: [LAZYACCESS(marked_heart.inscryptions, M)]")
 
 	if(!HAS_TRAIT(src, TRAIT_GUARD_RAISED) && user != src)
 		if(isliving(user))

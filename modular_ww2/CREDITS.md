@@ -65,3 +65,4 @@ Everything in `sound/is12`, `icons/is12_bullet.dmi` and `icons/splint.dmi`, come
 IS12-Warfare gave this project permission to use them in December 2026. IS12-Warfare sampled audio from elsewhere, and who first recorded the sounds is not known.
 
 These files are **not** covered by the CC BY-SA or AGPL licenses above. If you reuse this module in another project, ask IS12-Warfare yourself or replace them. If you made one of these and want it credited or removed, please contact this project.
+- The Maniac antagonist: [Ratwood-Keep](https://github.com/Rotwood-Vale/Ratwood-Keep) at commit 74f55d7, AGPL-3.0. Its full-screen hallucination pictures are not included.

@@ -32,6 +32,11 @@
 	if(!prayer)
 		return
 
+	var/datum/antagonist/maniac/maniac = follower.mind?.has_antag_datum(/datum/antagonist/maniac)
+	if(maniac?.hear_sum(prayer))
+		follower.whisper(prayer)
+		return
+
 	//If God can hear your prayer (long enough, no bad words, etc.)
 	if(patron.hear_prayer(follower, prayer))
 		if(follower.has_flaw(/datum/charflaw/addiction/godfearing))

@@ -739,8 +739,8 @@
 		// The area loop as well, which entering the area skipped in combat mode
 		SSdroning.play_loop(get_area(src), client)
 		clear_fullscreen("CMODE")
-		if(client && HAS_TRAIT(src, TRAIT_SCREENSHAKE))
-			animate(client, pixel_y)
+		if(client && HAS_TRAIT(src, TRAIT_PSYCHOSIS) && !HAS_TRAIT(src, TRAIT_SCREENSHAKE))
+			animate(client, pixel_y) // the final tremors never stop
 	else
 		cmode = TRUE
 		playsound_local(src, 'sound/misc/combon.ogg', 100)
