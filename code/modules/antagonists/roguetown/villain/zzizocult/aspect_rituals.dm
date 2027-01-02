@@ -854,7 +854,7 @@ GLOBAL_LIST_EMPTY(zizo_bestow_areas)
 	desc = "An arcyne ward hardened with dark magic."
 	arcyne_armor_tier = ARCYNE_WARD_TIER_GREATER + 1
 	armor = ARMOR_BRIGANDINE
-	max_integrity = ARMOR_INT_CHEST_PLATE_BLACKSTEEL
+	max_integrity = ARMOR_INT_CHEST_PLATE_STEEL
 	hidden = TRUE
 	ward_color = "#7a1fa2"
 

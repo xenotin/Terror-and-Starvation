@@ -11,6 +11,12 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  05:53  Each Ascendant's name distorts your view in its own way for 3 seconds: Zizo
+         tears it in violet, Graggar shakes it in blood red, Matthios sends ripples
+         through gold, Baotha makes it sway and blur in pink.
+  05:53  Self-cast wards have steel integrity instead of blacksteel: the Arcyne Ward
+         900 (was 1200), Dragonhide and Crystalhide 1500 (were 1800). They still
+         stop every bullet.
   05:42  Say the name of an Ascendant (Zizo, Graggar, Matthios or Baotha) and the
          world wavers before your eyes for 3 seconds. Their names glow and move in
          the chat for everyone who understands you.

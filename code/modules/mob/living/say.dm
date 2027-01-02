@@ -271,8 +271,9 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 		send_speech_sign(message, message_range, src, bubble_type, spans, language, message_mode, original_message)
 	else
 		send_speech(message, message_range, src, bubble_type, spans, language, message_mode, original_message)
-		if(client && names_ascendant(message)) // modular_ww2
-			waver_world()
+		var/named_ascendant = client && names_ascendant(message) // modular_ww2: see ascendant_names.dm
+		if(named_ascendant)
+			waver_world(named_ascendant)
 
 	if(succumbed)
 		succumb(1)
