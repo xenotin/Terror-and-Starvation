@@ -152,7 +152,7 @@
 		return
 	if(ishuman(L))
 		if(arcyne_strike(H, L, null, dmg, H.zone_selected || BODY_ZONE_CHEST, BCLASS_BLUNT, \
-			spell_name = name, damage_type = BRUTE, skip_animation = TRUE) == ARCYNE_STRIKE_WARDED)
+			spell_name = name, damage_type = BRUTE, skip_animation = TRUE, spell_power = TRUE) == ARCYNE_STRIKE_WARDED)
 			return
 	else
 		L.adjustBruteLoss(dmg)

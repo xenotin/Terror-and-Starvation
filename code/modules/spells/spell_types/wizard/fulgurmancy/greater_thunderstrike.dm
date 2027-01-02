@@ -1,4 +1,4 @@
-#define GTSTRIKE_DAMAGE 80
+#define GTSTRIKE_DAMAGE 90
 #define GTSTRIKE_TELEGRAPH 16
 
 /datum/action/cooldown/spell/greater_thunderstrike

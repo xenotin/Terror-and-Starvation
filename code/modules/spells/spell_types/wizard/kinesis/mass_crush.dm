@@ -35,8 +35,8 @@
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
 	var/telegraph_delay = TELEGRAPH_HIGH_IMPACT
-	var/crush_damage = 60
-	displayed_damage = 60
+	var/crush_damage = WW2_SPELL_DAMAGE
+	displayed_damage = WW2_SPELL_DAMAGE
 	var/crush_intdamage_factor = 2
 	var/aoe_range = 2 // 5x5
 
@@ -84,7 +84,7 @@
 			if(arcyne_strike(caster, L, null, crush_damage, target_zone, BCLASS_BLUNT, \
 				spell_name = "Mass Crush", damage_type = BRUTE, \
 				skip_animation = TRUE, \
-				intdamage_factor = crush_intdamage_factor) == ARCYNE_STRIKE_WARDED)
+				intdamage_factor = crush_intdamage_factor, spell_power = TRUE) == ARCYNE_STRIKE_WARDED)
 				continue
 			L.Slowdown(1)
 			to_chat(L, span_userdanger("Gravitational force compresses around me!"))

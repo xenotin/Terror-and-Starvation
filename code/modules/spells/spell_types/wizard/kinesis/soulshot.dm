@@ -1,4 +1,4 @@
-#define SOULSHOT_BASE_DAMAGE 80
+#define SOULSHOT_BASE_DAMAGE 90
 #define SOULSHOT_PIERCE_DAMAGE_MULT 0.75
 /datum/action/cooldown/spell/projectile/soulshot
 	button_icon = 'icons/mob/actions/mage_shared.dmi'

@@ -22,7 +22,8 @@
 	spell_impact_intensity = SPELL_IMPACT_MEDIUM
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
 
-	damage = 60
+	damage = WW2_SPELL_DAMAGE
+	spell_power = TRUE
 	strike_damage_type = BRUTE
 	blade_class = BCLASS_BLUNT
 	committed_strike = TRUE

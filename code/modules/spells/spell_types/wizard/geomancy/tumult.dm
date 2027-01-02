@@ -39,7 +39,7 @@
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
-	displayed_damage = 40
+	displayed_damage = WW2_SPELL_DAMAGE
 
 	var/geo_mode = TUMULT_MODE_ERUPT
 	var/static/list/mode_labels = list(TUMULT_MODE_ERUPT = "CAIRN", TUMULT_MODE_CHARGE = "RAMSTAM")
@@ -47,8 +47,8 @@
 	var/charge_cooldown = 12 SECONDS
 
 	var/telegraph_delay = TELEGRAPH_SKILLSHOT
-	var/erupt_direct = 40
-	var/erupt_aoe = 20
+	var/erupt_direct = WW2_SPELL_DAMAGE
+	var/erupt_aoe = 45
 	var/erupt_push = 1
 	var/pillar_integrity = 150
 	var/vuln_duration = 5 SECONDS
@@ -56,7 +56,7 @@
 	var/max_tiles = 7
 	var/telegraph_time = 3
 	var/roll_speed = 1
-	var/barrel_damage = 15
+	var/barrel_damage = WW2_SPELL_DAMAGE
 	var/knock_dist = 1
 	var/charge_frag_count = 8
 	var/charge_frag_damage = 12
@@ -144,7 +144,7 @@
 			victim.visible_message(span_warning("[victim] braces against the eruption!"))
 			continue
 		if(arcyne_strike(caster, victim, null, erupt_direct, target_zone, BCLASS_BLUNT, \
-			spell_name = "Cairn", damage_type = BRUTE, skip_animation = TRUE) == ARCYNE_STRIKE_WARDED)
+			spell_name = "Cairn", damage_type = BRUTE, skip_animation = TRUE, spell_power = TRUE) == ARCYNE_STRIKE_WARDED)
 			continue
 		victim.apply_status_effect(/datum/status_effect/debuff/vulnerable, vuln_duration)
 		to_chat(victim, span_userdanger("Stone erupts beneath me!"))
@@ -164,7 +164,7 @@
 			if(spell_guard_check(victim, TRUE))
 				continue
 			if(arcyne_strike(caster, victim, null, erupt_aoe, target_zone, BCLASS_BLUNT, \
-				spell_name = "Cairn", damage_type = BRUTE, skip_animation = TRUE) == ARCYNE_STRIKE_WARDED)
+				spell_name = "Cairn", damage_type = BRUTE, skip_animation = TRUE, spell_power = TRUE) == ARCYNE_STRIKE_WARDED)
 				continue
 			victim.apply_status_effect(/datum/status_effect/debuff/vulnerable, vuln_duration)
 			var/push_dir = get_dir(T, victim) || get_dir(caster, victim) || pick(GLOB.cardinals)
@@ -172,7 +172,7 @@
 
 	for(var/turf/struct_turf in get_hear(1, T))
 		for(var/obj/structure/S in struct_turf)
-			S.take_damage_from(caster, erupt_direct * 2, BRUTE, "blunt", cause = "with [name]")
+			S.take_damage_from(caster, erupt_direct, BRUTE, "blunt", cause = "with [name]")
 
 	new /obj/effect/temp_visual/kinetic_blast(T)
 	var/obj/structure/earthen_pillar/pillar = new(T)
@@ -322,7 +322,7 @@
 		return
 	if(ishuman(L))
 		if(arcyne_strike(H, L, null, barrel_damage, H.zone_selected || BODY_ZONE_CHEST, BCLASS_BLUNT, \
-			spell_name = "Ramstam", damage_type = BRUTE, skip_animation = TRUE) == ARCYNE_STRIKE_WARDED)
+			spell_name = "Ramstam", damage_type = BRUTE, skip_animation = TRUE, spell_power = TRUE) == ARCYNE_STRIKE_WARDED)
 			return
 	else
 		L.adjustBruteLoss(barrel_damage)

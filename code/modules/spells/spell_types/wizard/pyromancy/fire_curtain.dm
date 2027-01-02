@@ -1,4 +1,4 @@
-#define CURTAIN_TICK_DAMAGE 50
+#define CURTAIN_TICK_DAMAGE 30 // it goes through armor now
 #define CURTAIN_SCORCH_PER_TICK 2
 #define CURTAIN_THROWN_BURN_COOLDOWN (2 SECONDS)
 #define CURTAIN_THROWN_GRACE (1 SECONDS)
@@ -185,7 +185,7 @@
 	var/hit_zone = aim_zone || BODY_ZONE_CHEST
 	var/mob/living/carbon/human/caster = caster_ref?.resolve()
 	if(istype(caster) && !QDELETED(caster))
-		if(arcyne_strike(caster, L, null, tick_damage, hit_zone, BCLASS_BURN, spell_name = "Fire Curtain", damage_type = BURN, skip_animation = TRUE, exact_zone = TRUE) == ARCYNE_STRIKE_WARDED)
+		if(arcyne_strike(caster, L, null, tick_damage, hit_zone, BCLASS_BURN, spell_name = "Fire Curtain", damage_type = BURN, skip_animation = TRUE, exact_zone = TRUE, spell_power = TRUE) == ARCYNE_STRIKE_WARDED)
 			return
 	else
 		var/fallback_zone = check_zone(hit_zone)

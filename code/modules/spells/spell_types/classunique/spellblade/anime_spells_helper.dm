@@ -2,9 +2,14 @@
 These mirror the species.dm melee attack flow (armor check -> apply_damage -> bodypart_attacked_by)
 without going through the click pipeline, so spells can deliver weapon-style strikes. */
 
-/proc/arcyne_strike(mob/living/user, mob/living/target, obj/item/weapon, damage, def_zone, blade_class_override, armor_penetration = 0, spell_name = "Arcyne Strike", skip_animation = FALSE, skip_message = FALSE, allow_shield_check = FALSE, damage_type = BRUTE, intdamage_factor, exact_zone = FALSE)
+/proc/arcyne_strike(mob/living/user, mob/living/target, obj/item/weapon, damage, def_zone, blade_class_override, armor_penetration = 0, spell_name = "Arcyne Strike", skip_animation = FALSE, skip_message = FALSE, allow_shield_check = FALSE, damage_type = BRUTE, intdamage_factor, exact_zone = FALSE, spell_power = FALSE)
 	if(!user || !target || QDELETED(user) || QDELETED(target))
 		return FALSE
+
+	// modular_ww2: mage spells hit like a 7.62mmR round, but not those of creatures
+	if(spell_power && !user.client)
+		spell_power = FALSE
+		damage = round(damage * WW2_SPELL_CREATURE_MULT)
 
 	var/blade_class = BCLASS_CUT
 	var/attack_flag = "slash"
@@ -101,7 +106,11 @@ without going through the click pipeline, so spells can deliver weapon-style str
 	// Default intdamage factor: blunt gets 1.6x (same as melee blunt), others get 1.0
 	if(isnull(intdamage_factor))
 		intdamage_factor = (blade_class == BCLASS_BLUNT) ? BLUNT_DEFAULT_INT_DAMAGEFACTOR : 1
-	var/armor_block = target.run_armor_check(def_zone, attack_flag, blade_dulling = blade_class, armor_penetration = armor_penetration, damage = damage, intdamfactor = intdamage_factor, no_debuff = TRUE)
+	var/armor_block
+	if(spell_power)
+		armor_block = target.run_spell_armor_check(def_zone, damage)
+	else
+		armor_block = target.run_armor_check(def_zone, attack_flag, blade_dulling = blade_class, armor_penetration = armor_penetration, damage = damage, intdamfactor = intdamage_factor, no_debuff = TRUE)
 	var/damage_dealt = target.apply_damage(damage, damage_type, def_zone, armor_block)
 	SEND_SIGNAL(target, COMSIG_ATOM_WAS_ATTACKED, user, damage)
 

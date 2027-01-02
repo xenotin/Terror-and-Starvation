@@ -150,7 +150,7 @@
 	for(var/i in stats.Copy())
 		if(findtext(i, "Damage:") || findtext(i, "Arc Mode"))
 			stats -= i
-	stats += span_info("Firing mode (Shift+G): Cascade (4x20 stream) / Seeker (3x20 homing, marks) / Soulshot (80 piercing beam).")
+	stats += span_info("Firing mode (Shift+G): Cascade (4x23 stream) / Seeker (5x18 homing, marks) / Soulshot (90 piercing beam).")
 	return stats
 
 /obj/projectile/magic/greater_arcyne_bolt/flurry

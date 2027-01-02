@@ -186,7 +186,7 @@
 				if(arcyne_strike(caster, L, null, aoe_damage, BODY_ZONE_CHEST, \
 					BCLASS_BURN, spell_name = "Ice Burst (Shatter)", \
 					allow_shield_check = TRUE, damage_type = BURN, \
-					skip_animation = TRUE) == ARCYNE_STRIKE_WARDED)
+					skip_animation = TRUE, spell_power = TRUE) == ARCYNE_STRIKE_WARDED)
 					continue
 				apply_frost_stack(L, 1)
 				new /obj/effect/temp_visual/spell_impact(get_turf(L), GLOW_COLOR_ICE, SPELL_IMPACT_MEDIUM)

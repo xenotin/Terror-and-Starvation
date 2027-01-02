@@ -124,7 +124,7 @@
 			if(arcyne_strike(caster, L, null, actual_damage, pick(random_zones), \
 				BCLASS_BLUNT, spell_name = "Meteor Strike", \
 				damage_type = BRUTE, \
-				skip_animation = TRUE) == ARCYNE_STRIKE_WARDED)
+				skip_animation = TRUE, spell_power = TRUE) == ARCYNE_STRIKE_WARDED)
 				continue
 		else
 			L.adjustBruteLoss(actual_damage)
@@ -144,7 +144,7 @@
 				if(arcyne_strike(caster, L, null, actual_damage, pick(random_zones), \
 					BCLASS_BLUNT, spell_name = "Meteor Strike", \
 					damage_type = BRUTE, \
-					skip_animation = TRUE) == ARCYNE_STRIKE_WARDED)
+					skip_animation = TRUE, spell_power = TRUE) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
 				L.adjustBruteLoss(actual_damage)

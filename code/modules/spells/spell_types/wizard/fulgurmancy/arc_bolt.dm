@@ -177,7 +177,7 @@
 	if(istype(caster) && ishuman(L))
 		if(arcyne_strike(caster, L, null, actual_damage, def_zone, BCLASS_BURN, \
 			spell_name = "Arc Bolt", damage_type = BURN, \
-			skip_animation = TRUE) == ARCYNE_STRIKE_WARDED)
+			skip_animation = TRUE, spell_power = TRUE) == ARCYNE_STRIKE_WARDED)
 			return
 	else
 		L.electrocute_act(actual_damage, src, 1, SHOCK_NOSTUN)

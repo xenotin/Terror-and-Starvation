@@ -28,6 +28,16 @@
 #define WW2_RATING_STEEL_PLATE 60
 #define WW2_RATING_BLACKSTEEL 90
 // Sacrificial armor, and what matches it: goblin plate and the changeling's chitin.
+/// Mage spells do the damage of a 7.62mmR round and pierce armor as well as one. See modular_ww2/code/spellpower.dm.
+#define WW2_SPELL_DAMAGE 90
+/// Lobbed over obstacles: 25% less.
+#define WW2_SPELL_DAMAGE_ARC 68
+#define WW2_SPELL_PIERCING (35 * WW2_PIERCING_MULT)
+/// Creatures that use the same spells as players deal this share of the damage.
+#define WW2_SPELL_CREATURE_MULT 0.67
+/// Integrity of each piece of an Arrow Ward or Arcyne Fortress. It was 120, little more than one rifle round.
+#define WW2_ARROW_WARD_INTEGRITY 10000
+
 /// Takes 60% off 7.62mmR (90 damage, 35 piercing). Steel plate is 60 and blacksteel is 90.
 #define WW2_RATING_SACRIFICIAL 89
 /// Bullets below full-power rifle rounds wear it down this much as fast as other armor. The weakest piece survives 14 hits from a .44 and breaks on the next.

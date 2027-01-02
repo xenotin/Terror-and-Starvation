@@ -1,6 +1,6 @@
 #define FIREBALL_DAMAGE 90
 #define FIREBALL_AOE_DAMAGE 50
-#define ARTILLERY_FIREBALL_DAMAGE 80
+#define ARTILLERY_FIREBALL_DAMAGE 90
 #define ARTILLERY_FIREBALL_AOE_DAMAGE 50
 #define PILLAR_OF_FLAME_DAMAGE 110
 #define PILLAR_OF_FLAME_CURTAIN_LIFE (5 SECONDS)
@@ -117,7 +117,7 @@
 				if(arcyne_strike(caster, L, null, aoe_damage, BODY_ZONE_CHEST, \
 					BCLASS_BURN, spell_name = "Fireball (Blast)", \
 					allow_shield_check = TRUE, damage_type = BURN, \
-					skip_animation = TRUE) == ARCYNE_STRIKE_WARDED)
+					skip_animation = TRUE, spell_power = TRUE) == ARCYNE_STRIKE_WARDED)
 					continue
 				apply_scorch_stack(L, 1)
 				L.apply_status_effect(/datum/status_effect/debuff/vulnerable, WYRMFIRE_VULNERABLE_DURATION)
@@ -145,7 +145,7 @@
 	name = "Wyrmfire"
 	desc = "Loose a devastating barrage of fire. Every strikes leave its victim Vulnerable. Toggle firing mode (Shift+G) to switch:\n\
 	Fireball: Direct fire for 90 damage and 50 area damage around the target.\n\
-	Artillery Fireball: Arced bombardment with heavy structural damage and smoke for 80 damage and 50 area damage.\n\
+	Artillery Fireball: Arced bombardment with heavy structural damage and smoke for 90 damage and 50 area damage.\n\
 	Pillar of Flame: Ground-target a delayed eruption dealing 110 damage across a 3x3 after a short warning, leaving a lingering curtain of flame across the whole area.\n\
 	Fire spells apply scorched effects - at 4 scorched, an armor piercing wound is applied to the head or chest: whichever you are aiming at, and randomly if aiming elsewhere."
 	charge_swingdelay_type = SWINGDELAY_PENALTY
@@ -253,7 +253,7 @@
 			if(L.guard_deflect_spell("Pillar of Flame", TRUE, caster, punish_caster = FALSE))
 				continue
 			if(istype(caster) && !QDELETED(caster))
-				if(arcyne_strike(caster, L, null, damage, aim_zone || BODY_ZONE_CHEST, BCLASS_BURN, spell_name = "Pillar of Flame", damage_type = BURN, skip_animation = TRUE, exact_zone = TRUE) == ARCYNE_STRIKE_WARDED)
+				if(arcyne_strike(caster, L, null, damage, aim_zone || BODY_ZONE_CHEST, BCLASS_BURN, spell_name = "Pillar of Flame", damage_type = BURN, skip_animation = TRUE, exact_zone = TRUE, spell_power = TRUE) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
 				L.adjustFireLoss(damage)
@@ -459,7 +459,7 @@
 			if(L.anti_magic_check())
 				continue
 			if(istype(caster) && !QDELETED(caster))
-				if(arcyne_strike(caster, L, null, blast_damage, BODY_ZONE_CHEST, BCLASS_BURN, spell_name = "Pyroclasm", damage_type = BURN, skip_animation = TRUE) == ARCYNE_STRIKE_WARDED)
+				if(arcyne_strike(caster, L, null, blast_damage, BODY_ZONE_CHEST, BCLASS_BURN, spell_name = "Pyroclasm", damage_type = BURN, skip_animation = TRUE, spell_power = TRUE) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
 				L.adjustFireLoss(blast_damage)

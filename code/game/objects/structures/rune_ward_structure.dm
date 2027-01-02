@@ -119,7 +119,7 @@
 /obj/structure/rune_ward/damage
 	name = "force rune"
 	icon_state = RUNE_WARD_ICON_DAMAGE
-	var/rune_damage = 80
+	var/rune_damage = WW2_SPELL_DAMAGE
 
 /obj/structure/rune_ward/damage/rune_effect(mob/living/L)
 	to_chat(L, span_danger("<B>Arcyne blades erupt from the rune!</B>"))
@@ -131,7 +131,7 @@
 	if(ishuman(owner) && ishuman(L))
 		arcyne_strike(owner, L, null, rune_damage, BODY_ZONE_CHEST, \
 			BCLASS_STAB, armor_penetration = PEN_HEAVY, spell_name = "Force Rune", \
-			damage_type = BRUTE, skip_animation = TRUE)
+			damage_type = BRUTE, skip_animation = TRUE, spell_power = TRUE)
 	else
 		L.adjustBruteLoss(rune_damage)
 

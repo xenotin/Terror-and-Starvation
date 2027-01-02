@@ -174,7 +174,7 @@
 				if(arcyne_strike(caster, L, null, damage, caster.zone_selected, \
 					BCLASS_PIERCE, spell_name = spell_name, \
 					damage_type = BRUTE, \
-					skip_animation = TRUE) == ARCYNE_STRIKE_WARDED)
+					skip_animation = TRUE, spell_power = TRUE) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
 				L.adjustBruteLoss(damage)

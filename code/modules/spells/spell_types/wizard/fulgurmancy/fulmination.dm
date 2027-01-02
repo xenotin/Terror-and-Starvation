@@ -35,10 +35,10 @@
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
 
-	var/hs_damage = 80
+	var/hs_damage = WW2_SPELL_DAMAGE
 	var/hs_telegraph = TELEGRAPH_SKILLSHOT
 
-	var/ts_damage = 60
+	var/ts_damage = WW2_SPELL_DAMAGE
 	var/ts_radius = 2
 	var/ts_telegraph = TELEGRAPH_AREA_DENIAL
 
@@ -139,7 +139,7 @@
 			if(arcyne_strike(caster, L, null, actual_damage, target_zone, \
 				BCLASS_BURN, spell_name = "Heaven's Strike", \
 				damage_type = BURN, \
-				skip_animation = TRUE) == ARCYNE_STRIKE_WARDED)
+				skip_animation = TRUE, spell_power = TRUE) == ARCYNE_STRIKE_WARDED)
 				continue
 		else
 			L.electrocute_act(actual_damage, src, 1, SHOCK_NOSTUN)
@@ -179,7 +179,7 @@
 				if(arcyne_strike(caster, L, null, damage, pick(random_zones), \
 					BCLASS_BURN, spell_name = spell_name, \
 					damage_type = BURN, \
-					skip_animation = TRUE) == ARCYNE_STRIKE_WARDED)
+					skip_animation = TRUE, spell_power = TRUE) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
 				L.electrocute_act(damage, caster, 1, SHOCK_NOSTUN)

@@ -1,13 +1,13 @@
 #define BLADE_DANCE_RADIUS 1
 #define BLADE_DANCE_DURATION 10 SECONDS
-#define BLADE_DANCE_TICK_DAMAGE 20
+#define BLADE_DANCE_TICK_DAMAGE 30
 
 /datum/action/cooldown/spell/blade_dance
 	button_icon = 'icons/mob/actions/mage_ferramancy.dmi'
 	name = "Blade Dance"
 	expose_caster_on_deflect = FALSE
 	desc = "Wreathe yourself in a whirling storm of arcyne blades that moves with you, slashing everything in the tiles around you.\n\n\
-	Deals 20 brute damage per second for 10 seconds to everything in the tiles adjacent to you."
+	Deals 30 brute damage per second for 10 seconds to everything in the tiles adjacent to you."
 	button_icon_state = "blade_dance"
 	sound = 'sound/magic/scrapeblade.ogg'
 	spell_color = GLOW_COLOR_METAL
@@ -154,7 +154,7 @@
 					BCLASS_CUT, spell_name = "Blade Dance", \
 					damage_type = BRUTE, \
 					skip_animation = TRUE, skip_message = TRUE, \
-					allow_shield_check = TRUE) == ARCYNE_STRIKE_WARDED)
+					allow_shield_check = TRUE, spell_power = TRUE) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
 				L.adjustBruteLoss(tick_damage)

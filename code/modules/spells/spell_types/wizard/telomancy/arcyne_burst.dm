@@ -30,13 +30,13 @@
 	associated_skill = /datum/skill/magic/arcane
 	spell_tier = 2
 	spell_impact_intensity = SPELL_IMPACT_MEDIUM
-	displayed_damage = 75
+	displayed_damage = WW2_SPELL_DAMAGE
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
 	var/blast_radius = 1
 	var/blast_delay = 2 SECONDS
-	var/blast_damage = 75
+	var/blast_damage = WW2_SPELL_DAMAGE
 	var/push_dist = 3
 
 /datum/action/cooldown/spell/arcyne_burst/cast(atom/cast_on)
@@ -84,7 +84,7 @@
 				if(arcyne_strike(caster, L, null, damage, caster.zone_selected, \
 					BCLASS_BLUNT, spell_name = spell_name, \
 					damage_type = BRUTE, \
-					skip_animation = TRUE) == ARCYNE_STRIKE_WARDED)
+					skip_animation = TRUE, spell_power = TRUE) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
 				L.adjustBruteLoss(damage)

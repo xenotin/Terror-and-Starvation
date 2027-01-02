@@ -1,7 +1,7 @@
 /datum/action/cooldown/spell/arrow_ward
 	button_icon = 'icons/mob/actions/mage_battlewardry.dmi'
 	name = "Arrow Ward"
-	desc = "Conjure a wide barrier of arcyne force in front of you. The barrier blocks incoming projectiles from the front but allows allies and the caster to shoot and walk through freely."
+	desc = "Conjure a wide barrier of arcyne force in front of you. The barrier blocks arrows, bullets and spells from the front, except .50 rounds, but allows allies and the caster to shoot and walk through freely."
 	button_icon_state = "arrow_ward"
 	sound = 'sound/magic/whiteflame.ogg'
 	spell_color = GLOW_COLOR_WARD
@@ -82,7 +82,7 @@
 	opacity = FALSE
 	density = FALSE
 	anchored = TRUE
-	max_integrity = 120
+	max_integrity = WW2_ARROW_WARD_INTEGRITY
 	layer = ABOVE_MOB_LAYER
 	attacked_sound = list('sound/combat/hits/onstone/wallhit.ogg', 'sound/combat/hits/onstone/wallhit2.ogg', 'sound/combat/hits/onstone/wallhit3.ogg')
 	break_sound = 'sound/magic/magic_nulled.ogg'
@@ -107,6 +107,8 @@
 /obj/structure/arrow_ward/CanPass(atom/movable/mover, turf/target)
 	if(isprojectile(mover))
 		var/obj/projectile/proj = mover
+		if(proj.unstoppable) // modular_ww2: nothing stops a .50
+			return TRUE
 		// Let through if firer is anywhere in the behind arc (e.g. S, SW, SE all pass a N-facing shield)
 		if(proj.firer)
 			var/behind = REVERSE_DIR(shield_dir)

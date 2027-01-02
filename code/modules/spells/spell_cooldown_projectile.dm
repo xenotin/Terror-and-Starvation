@@ -31,7 +31,7 @@
 
 /datum/action/cooldown/spell/projectile/generate_wiki_html(mob/user)
 	if(!displayed_damage && projectile_type)
-		displayed_damage = initial(projectile_type.damage)
+		displayed_damage = initial(projectile_type.mage_damage) || initial(projectile_type.damage)
 	return ..()
 
 /datum/action/cooldown/spell/projectile/set_ai_aim_lock(turf/locked_turf)
@@ -96,6 +96,8 @@
 	to_fire.fired_from = get_turf(user)
 	to_fire.def_zone = user.zone_selected
 	to_fire.source_spell = src
+	if(to_fire.mage_damage && user.client) // modular_ww2: see spellpower.dm
+		to_fire.damage = to_fire.mage_damage
 
 	// Propagate spell impact intensity to the projectile
 	if(istype(to_fire, /obj/projectile/magic))
@@ -163,7 +165,7 @@
 	if(proj_range)
 		stats.Insert(1, span_info("Projectile range: [proj_range] tiles"))
 	// Auto-display projectile damage
-	var/proj_damage = initial(projectile_type.damage)
+	var/proj_damage = initial(projectile_type.mage_damage) || initial(projectile_type.damage)
 	if(proj_damage > 0)
 		if(projectiles_per_fire > 1)
 			stats += span_info("Damage: [proj_damage] x[projectiles_per_fire]")
