@@ -144,7 +144,7 @@
 	if(extra_classes.Find("mindlink"))
 		font_size = 5
 	if(!extra_classes.Find("emote")) // modular_ww2: only speech. After the clipping above, which would cut the tags in half
-		text = mark_ascendant_names(text, owner)
+		text = mark_god_names(text, owner)
 	// Approximate text height
 	// Note we have to replace HTML encoded metacharacters otherwise MeasureText will return a zero height
 	// BYOND Bug #2563917
@@ -200,8 +200,8 @@
 	LAZYADDASSOC(owned_by.seen_messages, message_loc, src)
 	owned_by.images |= message
 	animate(message, alpha = 150, time = CHAT_MESSAGE_SPAWN_TIME)
-	if(findtext(complete_text, "class='ascendant")) // modular_ww2: see ascendant_names.dm
-		move_like_ascendant(ascendant_style_for(names_ascendant(complete_text), owner))
+	if(findtext(complete_text, "class='god_name")) // modular_ww2: see god_names.dm
+		move_like_god(god_style_for(find_god_name(complete_text, GLOB.god_name_styles), owner))
 
 	// Prepare for destruction
 	scheduled_destruction = world.time + (lifespan - CHAT_MESSAGE_EOL_FADE)

@@ -824,29 +824,29 @@ h2.alert {
   }
 }
 
-// Names of the Ascendants in speech. They move for a while, then only glow, so that an old chat log stays still.
-// Colors and glow are inline, see modular_ww2/code/ascendant_names.dm.
-.ascendant {
+// Names of the gods in speech. They move for a while, then only glow, so that an old chat log stays still.
+// Colors and glow are inline, see modular_ww2/code/god_names.dm.
+.god_name {
   display: inline-block;
 }
 
-.ascendant_zizo {
-  animation: ascendant-flicker 900ms steps(1, end) 8;
+.god_zizo {
+  animation: god-flicker 900ms steps(1, end) 8;
 }
 
-.ascendant_graggar {
-  animation: ascendant-shake 160ms linear 45;
+.god_graggar {
+  animation: god-shake 160ms linear 45;
 }
 
-.ascendant_matthios {
-  animation: ascendant-shimmer 1200ms ease-in-out 6;
+.god_matthios {
+  animation: god-shimmer 1200ms ease-in-out 6;
 }
 
-.ascendant_baotha {
-  animation: ascendant-sway 1400ms ease-in-out 5;
+.god_baotha {
+  animation: god-sway 1400ms ease-in-out 5;
 }
 
-@keyframes ascendant-flicker {
+@keyframes god-flicker {
   0% {
     opacity: 1;
     transform: skewX(0deg);
@@ -869,7 +869,7 @@ h2.alert {
   }
 }
 
-@keyframes ascendant-shake {
+@keyframes god-shake {
   0%,
   100% {
     transform: translate(0, 0);
@@ -885,7 +885,7 @@ h2.alert {
   }
 }
 
-@keyframes ascendant-shimmer {
+@keyframes god-shimmer {
   0%,
   100% {
     filter: brightness(1);
@@ -895,13 +895,209 @@ h2.alert {
   }
 }
 
-@keyframes ascendant-sway {
+@keyframes god-sway {
   0%,
   100% {
     transform: rotate(-4deg);
   }
   50% {
     transform: rotate(4deg) scale(1.08);
+  }
+}
+
+// The Ten, gentler than the Ascendants
+.god_astrata {
+  animation: god-astrata 1800ms ease-in-out 2;
+}
+
+@keyframes god-astrata {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.35);
+    text-shadow: 0 0 6px #ffb347, 0 0 16px #ffcf70, 0 0 24px #e07b00;
+  }
+}
+
+.god_noc {
+  animation: god-noc 2000ms ease-in-out 2;
+}
+
+@keyframes god-noc {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.god_dendor {
+  animation: god-dendor 1800ms ease-out 2;
+}
+
+@keyframes god-dendor {
+  0%,
+  100% {
+    transform: skewX(0deg) scaleY(1);
+  }
+  20% {
+    transform: skewX(-6deg) scaleY(1.12);
+  }
+  45% {
+    transform: skewX(5deg) scaleY(1.2);
+  }
+  70% {
+    transform: skewX(-3deg) scaleY(1.25);
+  }
+}
+
+.god_abyssor {
+  animation: god-abyssor 1600ms ease-in-out 3;
+}
+
+@keyframes god-abyssor {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-2px) rotate(-3deg);
+  }
+  75% {
+    transform: translateY(2px) rotate(3deg);
+  }
+}
+
+.god_ravox {
+  animation: god-ravox 1400ms ease-out 1;
+}
+
+@keyframes god-ravox {
+  0% {
+    transform: translateX(-5px);
+    filter: brightness(1);
+  }
+  20% {
+    transform: translateX(3px);
+    filter: brightness(2);
+  }
+  35% {
+    transform: translateX(0);
+    filter: brightness(1.6);
+  }
+  100% {
+    transform: translateX(0);
+    filter: brightness(1);
+  }
+}
+
+.god_necra {
+  animation: god-necra 2400ms ease-in-out 2;
+}
+
+@keyframes god-necra {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+  50% {
+    opacity: 0.35;
+    transform: translateY(-3px);
+    filter: blur(1px);
+  }
+}
+
+.god_xylix {
+  animation: god-xylix 1000ms ease-in-out 4;
+}
+
+@keyframes god-xylix {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+    filter: hue-rotate(0deg);
+  }
+  25% {
+    transform: translateY(-4px) rotate(7deg);
+    filter: hue-rotate(90deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg);
+    filter: hue-rotate(180deg);
+  }
+  75% {
+    transform: translateY(-4px) rotate(-7deg);
+    filter: hue-rotate(270deg);
+  }
+}
+
+.god_pestra {
+  animation: god-pestra 1900ms ease-in-out 2;
+}
+
+@keyframes god-pestra {
+  0%,
+  100% {
+    transform: scale(1,1);
+  }
+  30% {
+    transform: scale(1.06,0.86) translateY(1px);
+  }
+  45% {
+    transform: scale(0.96,1.1);
+  }
+  60% {
+    transform: scale(1.05,0.9) translateY(1px);
+  }
+  80% {
+    transform: scale(0.98,1.04);
+  }
+}
+
+.god_malum {
+  animation: god-malum 600ms ease-in 4;
+}
+
+@keyframes god-malum {
+  0%,
+  100% {
+    transform: translateY(-2px);
+    filter: brightness(1);
+  }
+  40% {
+    transform: translateY(2px);
+    filter: brightness(1.8);
+  }
+  50% {
+    transform: translateY(1px);
+    filter: brightness(1.5);
+  }
+}
+
+.god_eora {
+  animation: god-eora 1100ms ease-in-out 4;
+}
+
+@keyframes god-eora {
+  0%,
+  45%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.1);
+  }
+  22% {
+    transform: scale(1);
+  }
+  32% {
+    transform: scale(1.07);
   }
 }
 

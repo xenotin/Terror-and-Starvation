@@ -60,7 +60,7 @@
 #define WW2_LIGHTNING_STUN (3 SECONDS)
 #define WW2_LIGHTNING_STUN_GREAT (4 SECONDS)
 #define WW2_LIGHTNING_STUN_IMMUNITY (8 SECONDS)
-/// How long the world wavers for somebody who says the name of an Ascendant. See modular_ww2/code/ascendant_names.dm.
+/// How long the world wavers for somebody who says the name of an Ascendant. See modular_ww2/code/god_names.dm.
 #define ASCENDANT_WAVER_TIME (3 SECONDS)
 /// Contracts against machines: the most that come at once, how much more they pay than others, and how common they are next to all a region's other foes together.
 #define MACHINE_CONTRACT_MAX 3

@@ -1,47 +1,66 @@
-// Saying the name of an Ascendant out loud: the name burns in everyone's chat, and the world turns strange before the speaker's eyes if they follow the Ten.
-// Psydonites hear all four in the same blood red, since they are all enemies of Psydon.
+// The names of the gods, said out loud, have a look of their own in the chat and in the words over the speaker's head.
+// Naming an Ascendant also turns the world strange before the speaker's eyes, if they follow the Ten. Naming one of the Ten never does.
+// Psydonites hear all four Ascendants in the same blood red, since they are all enemies of Psydon.
 
-/// Each Ascendant's name and how it looks in the chat. The animations are in tgui/packages/tgui-panel/styles/tgchat/chat-dark.scss.
-GLOBAL_LIST_INIT(ascendant_name_styles, list(
+/// How each god's name looks in the chat. The animations are in tgui/packages/tgui-panel/styles/tgchat/chat-dark.scss.
+GLOBAL_LIST_INIT(god_name_styles, list(
+	// The Ascendants
 	"Zizo" = "color:#b14cff;text-shadow:0 0 4px #7a1fa2,0 0 9px #4b0082;",
 	"Graggar" = "color:#ff2a1a;text-shadow:0 0 4px #a30000,0 0 9px #5c0000;",
 	"Matthios" = "color:#ffd24a;text-shadow:0 0 4px #c98a00,0 0 9px #6b4700;",
 	"Baotha" = "color:#ff6ad5;text-shadow:0 0 4px #d1149a,0 0 9px #7a005a;",
+	// The Ten
+	"Astrata" = "color:#fff3c4;text-shadow:0 0 4px #ffb347,0 0 9px #e07b00;",
+	"Noc" = "color:#b9ccff;text-shadow:0 0 4px #5a78d6,0 0 9px #24357a;",
+	"Dendor" = "color:#7ed957;text-shadow:0 0 4px #3a7d22,0 0 9px #1d4210;",
+	"Abyssor" = "color:#3fd0d9;text-shadow:0 0 4px #0c7f94,0 0 9px #06404f;",
+	"Ravox" = "color:#e3e9ee;text-shadow:0 0 4px #8d2f2f,0 0 9px #4a1414;",
+	"Necra" = "color:#a9a3b8;text-shadow:0 0 4px #55506a,0 0 9px #1c1a26;",
+	"Xylix" = "color:#ff9f43;text-shadow:0 0 4px #a34b00,0 0 9px #4d2300;",
+	"Pestra" = "color:#c6d63a;text-shadow:0 0 4px #6f7d0e,0 0 9px #383f05;",
+	"Malum" = "color:#ff7b2e;text-shadow:0 0 4px #b33600,0 0 9px #5e1a00;",
+	"Eora" = "color:#ffc2cf;text-shadow:0 0 4px #d9637f,0 0 9px #82304a;",
 ))
 
+/// The ones that are enemies of everybody else's gods.
+GLOBAL_LIST_INIT(ascendant_names, list("Zizo", "Graggar", "Matthios", "Baotha"))
+
 /// Name = regex for it as a whole word, so that Zizoids and Graggarites don't count.
-/proc/get_ascendant_name_patterns()
+/proc/get_god_name_patterns()
 	var/static/list/patterns
 	if(!patterns)
 		patterns = list()
-		for(var/god in GLOB.ascendant_name_styles)
+		for(var/god in GLOB.god_name_styles)
 			patterns[god] = regex("\\b([god])\\b", "gi")
 	return patterns
 
-/// Which Ascendant this names first, or null.
-/proc/names_ascendant(message)
+/// Which of these gods the message names first, or null.
+/proc/find_god_name(message, list/gods)
 	var/first = 0
-	for(var/god in GLOB.ascendant_name_styles)
-		var/position = findtext(message, get_ascendant_name_patterns()[god])
+	for(var/god in gods)
+		var/position = findtext(message, get_god_name_patterns()[god])
 		if(position && (!first || position < first))
 			first = position
 			. = god
 
 /// Whose colors and movement this god's name takes for the listener.
-/proc/ascendant_style_for(god, mob/living/listener)
-	return (isliving(listener) && istype(listener.patron, /datum/patron/old_god)) ? "Graggar" : god
+/proc/god_style_for(god, mob/living/listener)
+	if((god in GLOB.ascendant_names) && isliving(listener) && istype(listener.patron, /datum/patron/old_god))
+		return "Graggar"
+	return god
 
-/// Dresses up every Ascendant's name in a message that is ready for the chat. Speech in a language the listener doesn't know is garbled by now, names and all.
-/proc/mark_ascendant_names(message, mob/listener)
-	for(var/god in GLOB.ascendant_name_styles)
+/// Dresses up every god's name in a message that is ready for the chat. Speech in a language the listener doesn't know is garbled by now, names and all.
+/proc/mark_god_names(message, mob/listener)
+	for(var/god in GLOB.god_name_styles)
 		if(!findtext(message, god))
 			continue
-		var/style = ascendant_style_for(god, listener)
-		message = replacetext(message, get_ascendant_name_patterns()[god], "<span class='ascendant ascendant_[lowertext(style)]' style='font-weight:bold;[GLOB.ascendant_name_styles[style]]'>$1</span>")
+		var/style = god_style_for(god, listener)
+		message = replacetext(message, get_god_name_patterns()[god], "<span class='god_name god_[lowertext(style)]' style='font-weight:bold;[GLOB.god_name_styles[style]]'>$1</span>")
 	return message
 
 /// The words over somebody's head can't move one by one like in the chat, so all of them do, for about two seconds. Each ends where it began.
-/datum/chatmessage/proc/move_like_ascendant(god)
+/datum/chatmessage/proc/move_like_god(god)
+	var/rest = message.pixel_y
 	switch(god)
 		if("Zizo") // jumps and fades in and out
 			animate(message, pixel_x = 2, time = 2, easing = JUMP_EASING, flags = ANIMATION_PARALLEL)
@@ -66,6 +85,62 @@ GLOBAL_LIST_INIT(ascendant_name_styles, list(
 				animate(pixel_x = -3, time = 5, easing = SINE_EASING)
 				animate(pixel_x = 3, time = 5, easing = SINE_EASING)
 			animate(pixel_x = 0, time = 3, easing = SINE_EASING)
+		// The Ten are gentler
+		if("Astrata") // rises and brightens like the sun
+			animate(message, pixel_y = rest + 3, color = "#fff0b8", alpha = 255, time = 9, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			animate(pixel_y = rest, color = "#ffffff", alpha = 150, time = 9, easing = SINE_EASING)
+		if("Noc") // wanes and waxes
+			animate(message, alpha = 50, time = 7, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			animate(alpha = 230, time = 7, easing = SINE_EASING)
+			animate(alpha = 150, time = 5, easing = SINE_EASING)
+		if("Dendor") // sprouts in spurts
+			animate(message, pixel_y = rest + 1, time = 2, easing = BACK_EASING, flags = ANIMATION_PARALLEL)
+			animate(pixel_y = rest + 1, time = 2)
+			animate(pixel_y = rest + 3, pixel_x = 1, time = 2, easing = BACK_EASING)
+			animate(pixel_y = rest + 3, time = 2)
+			animate(pixel_y = rest + 4, pixel_x = -1, time = 2, easing = BACK_EASING)
+			animate(pixel_y = rest, pixel_x = 0, time = 8, easing = SINE_EASING)
+		if("Abyssor") // rides the swell
+			animate(message, pixel_y = rest + 2, pixel_x = 1, time = 4, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			for(var/i in 1 to 2)
+				animate(pixel_y = rest - 2, pixel_x = -1, time = 5, easing = SINE_EASING)
+				animate(pixel_y = rest + 2, pixel_x = 1, time = 5, easing = SINE_EASING)
+			animate(pixel_y = rest, pixel_x = 0, time = 3, easing = SINE_EASING)
+		if("Ravox") // strikes once
+			animate(message, pixel_x = -3, time = 3, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			animate(pixel_x = 4, alpha = 255, time = 1)
+			animate(pixel_x = 0, time = 2)
+			animate(alpha = 150, time = 8)
+		if("Necra") // drifts up like a ghost
+			animate(message, pixel_y = rest + 5, alpha = 50, time = 11, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			animate(pixel_y = rest, alpha = 150, time = 8, easing = SINE_EASING)
+		if("Xylix") // hops about, changing color
+			animate(message, pixel_y = rest + 4, pixel_x = 2, color = "#a8ffd0", time = 2, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			animate(pixel_y = rest, pixel_x = 3, color = "#ffd0f4", time = 2, easing = SINE_EASING)
+			animate(pixel_y = rest + 4, pixel_x = -1, color = "#b9d4ff", time = 2, easing = SINE_EASING)
+			animate(pixel_y = rest, pixel_x = -3, color = "#fff6a8", time = 2, easing = SINE_EASING)
+			animate(pixel_y = rest + 4, pixel_x = -1, color = "#ffc2b0", time = 2, easing = SINE_EASING)
+			animate(pixel_y = rest, pixel_x = 0, color = "#ffffff", time = 2, easing = SINE_EASING)
+		if("Pestra") // sags and twitches
+			animate(message, pixel_y = rest - 3, color = "#dfeb9a", time = 8, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			for(var/i in 1 to 3)
+				animate(pixel_x = pick(-1, 1), time = 1)
+				animate(pixel_x = 0, time = 2)
+			animate(pixel_y = rest, color = "#ffffff", time = 4, easing = SINE_EASING)
+		if("Malum") // three blows of a hammer
+			animate(message, pixel_y = rest + 2, time = 2, flags = ANIMATION_PARALLEL)
+			for(var/i in 1 to 3)
+				animate(pixel_y = rest - 2, color = "#ffd0a0", alpha = 255, time = 1)
+				animate(pixel_y = rest + 2, color = "#ffffff", alpha = 150, time = 4, easing = SINE_EASING)
+			animate(pixel_y = rest, time = 2)
+		if("Eora") // a heartbeat
+			animate(message, alpha = 255, pixel_y = rest + 1, time = 1.5, flags = ANIMATION_PARALLEL)
+			for(var/i in 1 to 2)
+				animate(alpha = 170, pixel_y = rest, time = 1.5)
+				animate(alpha = 255, pixel_y = rest + 1, time = 1.5)
+				animate(alpha = 150, pixel_y = rest, time = 5, easing = SINE_EASING)
+				animate(alpha = 255, pixel_y = rest + 1, time = 1.5)
+			animate(alpha = 150, pixel_y = rest, time = 2)
 
 /// What wavers: floors, walls and everything standing on them. Not the screen's buttons.
 #define WAVERING_PLANES list(FLOOR_PLANE, WALL_PLANE, GAME_PLANE_LOWER, GAME_PLANE, GAME_PLANE_FOV_HIDDEN, GAME_PLANE_UPPER)
