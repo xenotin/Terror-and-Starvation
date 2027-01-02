@@ -62,6 +62,17 @@
 #define WW2_LIGHTNING_STUN_IMMUNITY (8 SECONDS)
 /// How long the world wavers for somebody who says the name of an Ascendant. See modular_ww2/code/god_names.dm.
 #define ASCENDANT_WAVER_TIME (3 SECONDS)
+/// The Sleeping Carp, see modular_ww2/code/sleeping_carp.dm. How soon a combo has to be finished, and how long Keelhaul and the nerve pinch last.
+#define CARP_STREAK_TIME (5 SECONDS)
+#define CARP_KNOCKDOWN_TIME (2 SECONDS)
+#define CARP_PINCH_TIME (5 SECONDS)
+/// Share of their stamina somebody must have spent before the nerve pinch works.
+#define CARP_PINCH_EXHAUSTION 0.9
+/// Stamina it costs to swat a projectile aside, per point of its damage. At 0.1, a 7.62mmR round costs 9.
+#define CARP_DEFLECT_STAMINA 0.1
+/// Taken off the 100% chance to swat a projectile aside.
+#define CARP_MEDIUM_ARMOR_PENALTY 40
+#define CARP_HEAVY_ARMOR_PENALTY 80
 /// Contracts against machines: the most that come at once, how much more they pay than others, and the share of a region's contracts of these kinds that is against them.
 #define MACHINE_CONTRACT_MAX 3
 #define MACHINE_CONTRACT_REWARD_MULT 5

@@ -742,6 +742,10 @@
 			owner.balloon_alert(owner, "my magicka has left me...")
 		return FALSE
 
+	var/mob/living/mage = owner
+	if(istype(mage) && primary_resource_type != SPELL_COST_DEVOTION && mage.is_magic_inhibited(associated_skill, feedback)) // modular_ww2/code/firearm_aversion.dm
+		return FALSE
+
 	if(owner.mind?.has_spellmiracle_block_antag())
 		if(primary_resource_type == SPELL_COST_DEVOTION || secondary_resource_type == SPELL_COST_DEVOTION)
 			if(feedback)

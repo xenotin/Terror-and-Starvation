@@ -14,6 +14,10 @@
 /obj/item/clothing/proc/get_ballistic_rating()
 	return has_armor_value() ? ballistic_rating : 0
 
+/// What to call whatever just stopped a bullet completely.
+/mob/living/carbon/human/proc/get_bulletproof_cover(def_zone)
+	return skin_armor?.stops_all_bullets ? "My ward" : "My armor"
+
 /// Steel and better clangs. Iron, mail of iron, padding and hides do not.
 /obj/item/clothing/proc/rings_when_shot()
 	return get_ballistic_rating() >= WW2_RATING_CLANG

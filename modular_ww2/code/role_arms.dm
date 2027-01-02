@@ -620,6 +620,7 @@ GLOBAL_LIST_INIT(ww2_unstamped_classes, list(
 		return
 	var/stamped = !(job in GLOB.ww2_unstamped_jobs) && !(role_class?.type in GLOB.ww2_unstamped_classes)
 	INVOKE_ASYNC(src, PROC_REF(ww2_stamp_old_guns), stamped)
+	addtimer(CALLBACK(src, PROC_REF(explain_firearm_aversion)), 10 SECONDS)
 	if(role_class?.type in GLOB.ww2_gunless_classes)
 		return
 	ww2_teach_firearms()
@@ -644,6 +645,8 @@ GLOBAL_LIST_INIT(ww2_unstamped_classes, list(
 		if(QDELETED(src))
 			return
 	ww2_teach_firearms() // that menu can teach archery too
+	if(get_firearm_aversion()) // mages and pugilists, see firearm_aversion.dm
+		return
 	if(ww2_issue_choice)
 		chosen = new ww2_issue_choice
 	chosen.hand_over(src, stamped)

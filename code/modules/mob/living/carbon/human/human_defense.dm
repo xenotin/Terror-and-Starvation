@@ -188,6 +188,9 @@
 		retaliate(P.firer)
 		return ..(P, def_zone)
 
+	if(try_carp_deflect(P)) // modular_ww2/code/sleeping_carp.dm
+		return BULLET_ACT_FORCE_PIERCE
+
 	if(dna && dna.species)
 		var/spec_return = dna.species.bullet_act(P, src, def_zone)
 		if(spec_return)

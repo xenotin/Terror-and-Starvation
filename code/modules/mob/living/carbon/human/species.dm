@@ -1865,7 +1865,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	if(!istype(M)) //sanity check for drones.
 		return
 	if(M.mind)
-		attacker_style = M.mind.martial_art
+		attacker_style = M.get_carp_style() || M.mind.martial_art // modular_ww2/code/sleeping_carp.dm
 	if((M != H) && M.used_intent.type != INTENT_HELP && H.check_shields(M, 0, M.name, attack_type = UNARMED_ATTACK))
 		log_combat(M, H, "attempted to touch")
 		H.visible_message(span_warning("[M] attempts to touch [H]!"), \

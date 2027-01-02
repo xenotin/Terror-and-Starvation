@@ -11,6 +11,14 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  07:10  Mages, pugilists and anyone wearing Graggar's plate can't fire firearms,
+         and mages and pugilists don't start with one. To a mage a firearm is an
+         inhibitor: no arcyne spell works with one in hand or stowed.
+  07:10  No bullet gets through Graggar's plate anymore, .50 included, but each one
+         wears it down.
+  07:10  Pugilists know the Sleeping Carp: four combos, and in combat mode they swat
+         bullets aside at the cost of stamina, except a .50. See Recall Teachings in
+         the IC tab.
   07:01  The Crystalhide ward has 600 integrity (was 1500).
   06:48  A changeling's Spread Infestation hatches a Gorewidow instead of a skallax
          spider: blood red, more than twice as fast, and alive after five 7.62mmR

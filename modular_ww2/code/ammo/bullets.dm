@@ -86,7 +86,7 @@
 	victim.suppress(WW2_SUPPRESSION_PER_HIT, TRUE)
 	if(warded)
 		if(!istype(src, /obj/projectile/bullet/modern/pellet)) // one line per shot, not per pellet
-			to_chat(victim, span_notice("My ward stops the [caliber_name] round."))
+			to_chat(victim, span_notice("[victim.get_bulletproof_cover(def_zone)] stops the [caliber_name] round."))
 		return
 	if(penetrating_damage <= 0)
 		stopped_by_armor(victim, base_damage, armor_rating)

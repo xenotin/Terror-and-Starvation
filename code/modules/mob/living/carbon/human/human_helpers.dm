@@ -301,6 +301,12 @@
 		if(HAS_TRAIT(src, TRAIT_CHUNKYFINGERS) || HAS_TRAIT(src, TRAIT_GNARLYDIGITS))
 			to_chat(src, span_warning("My meaty finger is much too large for the trigger guard!"))
 			return FALSE
+	var/obj/item/gun/firearm = G
+	if(istype(firearm) && firearm.is_firearm()) // modular_ww2/code/firearm_aversion.dm
+		var/aversion = get_firearm_aversion()
+		if(aversion)
+			to_chat(src, span_warning(aversion))
+			return FALSE
 	if(HAS_TRAIT(src, TRAIT_NOGUNS))
 		to_chat(src, span_warning("I can't bring myself to use a ranged weapon!"))
 		return FALSE

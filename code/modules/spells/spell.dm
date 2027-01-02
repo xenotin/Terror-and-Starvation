@@ -424,6 +424,10 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 		to_chat(user, span_warning("My magicka has left me..."))
 		return FALSE
 
+	var/mob/living/mage = user
+	if(istype(mage) && mage.is_magic_inhibited(associated_skill)) // modular_ww2/code/firearm_aversion.dm
+		return FALSE
+
 	if(!antimagic_allowed)
 		var/antimagic = user.anti_magic_check(TRUE, FALSE, FALSE, 0, TRUE)
 		if(antimagic && !HAS_TRAIT(user, TRAIT_SPELL_DISPERSION))
