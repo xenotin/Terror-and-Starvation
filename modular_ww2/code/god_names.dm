@@ -1,5 +1,5 @@
-// The names of the gods, said out loud, have a color of their own in the chat and in the words over the speaker's head.
-// Only the Ascendants' names glow and move.
+// The names of the gods, said out loud, have a look of their own in the chat and in the words over the speaker's head.
+// They all glow. Only the Ascendants' names shake and sway: Psydon and the Ten have calm effects, made of light.
 // Naming an Ascendant also turns the world strange before the speaker's eyes, if they follow the Ten. Naming Psydon or one of the Ten never does.
 // Psydonites hear all four Ascendants in the same blood red, since they are all enemies of Psydon.
 // To followers of the Ten, Psydon is dead, and his name is only a word. To followers of the Ascendants it is hateful.
@@ -11,18 +11,18 @@ GLOBAL_LIST_INIT(god_name_styles, list(
 	"Graggar" = "color:#ff2a1a;text-shadow:0 0 4px #a30000,0 0 9px #5c0000;",
 	"Matthios" = "color:#ffd24a;text-shadow:0 0 4px #c98a00,0 0 9px #6b4700;",
 	"Baotha" = "color:#ff6ad5;text-shadow:0 0 4px #d1149a,0 0 9px #7a005a;",
-	"Psydon" = "color:#a8d8ff;",
+	"Psydon" = "color:#c4e6ff;text-shadow:0 0 3px #5cb4ff,0 0 8px #2b8cff,0 0 14px #1a6cff;",
 	// The Ten
-	"Astrata" = "color:#fff3c4;",
-	"Noc" = "color:#b9ccff;",
-	"Dendor" = "color:#7ed957;",
-	"Abyssor" = "color:#3fd0d9;",
-	"Ravox" = "color:#e3e9ee;",
-	"Necra" = "color:#a9a3b8;",
-	"Xylix" = "color:#ff9f43;",
-	"Pestra" = "color:#c6d63a;",
-	"Malum" = "color:#ff7b2e;",
-	"Eora" = "color:#ffc2cf;",
+	"Astrata" = "color:#fff3c4;text-shadow:0 0 4px #ffb347,0 0 9px #e07b00;",
+	"Noc" = "color:#b9ccff;text-shadow:0 0 4px #5a78d6,0 0 9px #24357a;",
+	"Dendor" = "color:#7ed957;text-shadow:0 0 4px #3a7d22,0 0 9px #1d4210;",
+	"Abyssor" = "color:#3fd0d9;text-shadow:0 0 4px #0c7f94,0 0 9px #06404f;",
+	"Ravox" = "color:#e3e9ee;text-shadow:0 0 4px #8d2f2f,0 0 9px #4a1414;",
+	"Necra" = "color:#a9a3b8;text-shadow:0 0 4px #55506a,0 0 9px #1c1a26;",
+	"Xylix" = "color:#ff9f43;text-shadow:0 0 4px #a34b00,0 0 9px #4d2300;",
+	"Pestra" = "color:#c6d63a;text-shadow:0 0 4px #6f7d0e,0 0 9px #383f05;",
+	"Malum" = "color:#ff7b2e;text-shadow:0 0 4px #b33600,0 0 9px #5e1a00;",
+	"Eora" = "color:#ffc2cf;text-shadow:0 0 4px #d9637f,0 0 9px #82304a;",
 ))
 
 /// The ones that are enemies of everybody else's gods.
@@ -75,7 +75,7 @@ GLOBAL_LIST_INIT(ascendant_names, list("Zizo", "Graggar", "Matthios", "Baotha"))
 		message = replacetext(message, get_god_name_patterns()[god], "<span class='god_name god_[lowertext(style)]' style='font-weight:bold;[style == HATED_NAME ? HATED_NAME_STYLE : GLOB.god_name_styles[style]]'>$1</span>")
 	return message
 
-/// The words over somebody's head can't move one by one like in the chat, so all of them do, for about two seconds. Each ends where it began. The Ten, and Psydon to those who love him, keep still.
+/// The words over somebody's head can't move one by one like in the chat, so all of them do, for about two seconds. Each ends where it began.
 /datum/chatmessage/proc/move_like_god(god)
 	var/rest = message.pixel_y
 	switch(god)
@@ -108,6 +108,57 @@ GLOBAL_LIST_INIT(ascendant_names, list("Zizo", "Graggar", "Matthios", "Baotha"))
 				animate(pixel_x = -1, pixel_y = rest + rand(-1, 1), time = 1)
 				animate(pixel_x = 1, pixel_y = rest + rand(-1, 1), time = 1)
 			animate(pixel_x = 0, pixel_y = rest, time = 1)
+		// Psydon and the Ten are gentler. Only light and color, but for Astrata, Necra and Psydon, who drift slowly
+		if("Psydon") // like Astrata, but brighter and slower to fade
+			animate(message, pixel_y = rest + 4, color = "#8fcbff", alpha = 255, time = 8, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			animate(alpha = 255, time = 6)
+			animate(pixel_y = rest, color = "#ffffff", alpha = 150, time = 10, easing = SINE_EASING)
+		if("Astrata") // rises and brightens like the sun
+			animate(message, pixel_y = rest + 3, color = "#fff0b8", alpha = 255, time = 9, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			animate(pixel_y = rest, color = "#ffffff", alpha = 150, time = 9, easing = SINE_EASING)
+		if("Noc") // wanes and waxes
+			animate(message, alpha = 50, time = 7, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			animate(alpha = 230, time = 7, easing = SINE_EASING)
+			animate(alpha = 150, time = 5, easing = SINE_EASING)
+		if("Necra") // drifts up like a ghost
+			animate(message, pixel_y = rest + 5, alpha = 50, time = 11, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			animate(pixel_y = rest, alpha = 150, time = 8, easing = SINE_EASING)
+		if("Dendor") // greens over slowly
+			animate(message, color = "#b4ffa0", alpha = 220, time = 10, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			animate(color = "#ffffff", alpha = 150, time = 12, easing = SINE_EASING)
+		if("Abyssor") // ebbs and flows
+			animate(message, color = "#8ff3ff", alpha = 220, time = 6, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			animate(color = "#ffffff", alpha = 150, time = 6, easing = SINE_EASING)
+			animate(color = "#8ff3ff", alpha = 220, time = 6, easing = SINE_EASING)
+			animate(color = "#ffffff", alpha = 150, time = 6, easing = SINE_EASING)
+		if("Ravox") // flashes once like a blade
+			animate(message, color = "#ffffff", alpha = 255, time = 1, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			animate(color = "#ffffff", alpha = 150, time = 14, easing = SINE_EASING)
+		if("Xylix") // changes color
+			animate(message, color = "#a8ffd0", time = 4, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			animate(color = "#ffd0f4", time = 4, easing = SINE_EASING)
+			animate(color = "#b9d4ff", time = 4, easing = SINE_EASING)
+			animate(color = "#fff6a8", time = 4, easing = SINE_EASING)
+			animate(color = "#ffffff", time = 4, easing = SINE_EASING)
+		if("Pestra") // pales like the sick
+			animate(message, color = "#dfeb9a", alpha = 80, time = 8, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			animate(alpha = 110, time = 5, easing = SINE_EASING)
+			animate(color = "#ffffff", alpha = 150, time = 7, easing = SINE_EASING)
+		if("Malum") // embers under a bellows
+			animate(message, color = "#ffd0a0", alpha = 255, time = 2, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			for(var/i in 1 to 2)
+				animate(color = "#ffffff", alpha = 150, time = 5, easing = SINE_EASING)
+				animate(color = "#ffd0a0", alpha = 255, time = 2)
+			animate(color = "#ffffff", alpha = 150, time = 6, easing = SINE_EASING)
+		if("Eora") // a heartbeat of light
+			animate(message, alpha = 255, time = 1.5, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			animate(alpha = 170, time = 1.5)
+			animate(alpha = 255, time = 1.5)
+			animate(alpha = 150, time = 6, easing = SINE_EASING)
+			animate(alpha = 255, time = 1.5)
+			animate(alpha = 170, time = 1.5)
+			animate(alpha = 255, time = 1.5)
+			animate(alpha = 150, time = 6, easing = SINE_EASING)
 
 /// What wavers: floors, walls and everything standing on them. Not the screen's buttons.
 #define WAVERING_PLANES list(FLOOR_PLANE, WALL_PLANE, GAME_PLANE_LOWER, GAME_PLANE, GAME_PLANE_FOV_HIDDEN, GAME_PLANE_UPPER)
