@@ -11,6 +11,9 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  04:40  Wards mages cast on themselves stop bullets like blacksteel, and last 4
+         times longer: the Arcyne Ward has 900 integrity (was 225), Dragonhide and
+         Crystalhide 1200 (were 300).
   04:31  The Town Crier is the Town Crier again.
   04:25  Modern names for the sub-classes too, in every role that got a new name:
          Rifleman, Dragoon, Cavalry Officer, Jäger Marksman, Bayonet Fighter and so

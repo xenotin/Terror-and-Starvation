@@ -699,7 +699,7 @@
 	ballistic_rating = 20
 
 /obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward
-	ballistic_rating = 8
+	ballistic_rating = 90
 
 /obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward/bestowed
 	ballistic_rating = 40
@@ -708,10 +708,10 @@
 	ballistic_rating = 90
 
 /obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward/crystalhide
-	ballistic_rating = 40
+	ballistic_rating = 90
 
 /obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward/zizo
-	ballistic_rating = 40
+	ballistic_rating = 90
 
 /obj/item/clothing/suit/roguetown/armor/manual/meditation/body/easttats/mistwalker
 	ballistic_rating = 8
