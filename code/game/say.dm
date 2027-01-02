@@ -88,7 +88,7 @@ GLOBAL_LIST_INIT(freqtospan, list(
 	var/list/processed_spans = handle_language_spans(length(spans) ? spans.Copy() : null)
 
 	//Message
-	var/messagepart = " <span class='message'>[lang_treat(speaker, message_language, raw_message, processed_spans, message_mode)]</span></span>"
+	var/messagepart = " <span class='message'>[mark_ascendant_names(lang_treat(speaker, message_language, raw_message, processed_spans, message_mode))]</span></span>" // modular_ww2: see ascendant_names.dm
 
 	var/arrowpart = ""
 

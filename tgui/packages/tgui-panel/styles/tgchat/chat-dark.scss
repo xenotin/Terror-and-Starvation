@@ -824,6 +824,87 @@ h2.alert {
   }
 }
 
+// Names of the Ascendants in speech. They move for a while, then only glow, so that an old chat log stays still.
+// Colors and glow are inline, see modular_ww2/code/ascendant_names.dm.
+.ascendant {
+  display: inline-block;
+}
+
+.ascendant_zizo {
+  animation: ascendant-flicker 900ms steps(1, end) 8;
+}
+
+.ascendant_graggar {
+  animation: ascendant-shake 160ms linear 45;
+}
+
+.ascendant_matthios {
+  animation: ascendant-shimmer 1200ms ease-in-out 6;
+}
+
+.ascendant_baotha {
+  animation: ascendant-sway 1400ms ease-in-out 5;
+}
+
+@keyframes ascendant-flicker {
+  0% {
+    opacity: 1;
+    transform: skewX(0deg);
+  }
+  20% {
+    opacity: 0.35;
+    transform: skewX(-18deg);
+  }
+  30% {
+    opacity: 1;
+    transform: skewX(12deg);
+  }
+  60% {
+    opacity: 0.6;
+    transform: translateY(-1px) skewX(0deg);
+  }
+  70% {
+    opacity: 1;
+    transform: skewX(0deg);
+  }
+}
+
+@keyframes ascendant-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-1px, 1px);
+  }
+  50% {
+    transform: translate(1px, -1px);
+  }
+  75% {
+    transform: translate(1px, 1px);
+  }
+}
+
+@keyframes ascendant-shimmer {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.9);
+  }
+}
+
+@keyframes ascendant-sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg) scale(1.08);
+  }
+}
+
 .phobia {
   color: #dd0000;
   font-weight: bold;
