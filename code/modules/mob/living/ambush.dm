@@ -160,6 +160,7 @@ GLOBAL_VAR_INIT(robot_ambush_pct, 10) // Chance for an ambush to be a squad of m
 					H.last_aggro_loss = world.time
 					H.faction += "ambush"
 					H.roll_ambusher_gun()
+					H.roll_raider_armor() // modular_ww2/code/npc_toughness.dm
 					H.retaliate(src)
 					mustype = 2
 		if(!silent)

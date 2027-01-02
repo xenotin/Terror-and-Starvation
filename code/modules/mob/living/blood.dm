@@ -354,6 +354,7 @@
 
 /mob/living/carbon/human/bleed(amt)
 	amt *= physiology.bleed_mod
+	amt /= get_npc_health_mult() // modular_ww2/code/npc_toughness.dm
 	if(!(NOBLOOD in dna.species.species_traits))
 		return ..()
 	return FALSE

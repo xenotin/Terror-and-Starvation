@@ -187,9 +187,6 @@
 /obj/item/clothing/head/roguetown/helmet/coppercap
 	ballistic_rating = 35
 
-/obj/item/clothing/head/roguetown/helmet/goblin
-	ballistic_rating = 55
-
 /obj/item/clothing/head/roguetown/helmet/heavy/abyssor_painter
 	ballistic_rating = 20
 

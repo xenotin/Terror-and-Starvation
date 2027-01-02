@@ -347,7 +347,7 @@
 	if(!is_organic_limb() || !owner)
 		return
 	var/old_max_damage = max_damage
-	var/new_max_damage = initial(max_damage) * (owner.STACON / 10)
+	var/new_max_damage = initial(max_damage) * (owner.STACON / 10) * owner.get_npc_health_mult() // modular_ww2/code/npc_toughness.dm
 	if(new_max_damage != old_max_damage)
 		max_damage = new_max_damage
 

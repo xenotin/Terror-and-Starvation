@@ -828,6 +828,9 @@
 		var/my_burn = abs((lethal_part.burn_dam / lethal_part.max_damage) * hardcrit_divisor)
 		total_burn = max(total_burn, my_burn)
 		used_damage = max(used_damage, my_burn)
+	var/npc_health_mult = get_npc_health_mult() // limbs already have theirs. See modular_ww2/code/npc_toughness.dm
+	total_tox /= npc_health_mult
+	total_oxy /= npc_health_mult
 	if(used_damage < total_tox)
 		used_damage = total_tox
 	if(used_damage < total_oxy)

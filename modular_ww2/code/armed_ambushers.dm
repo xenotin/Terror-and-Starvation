@@ -141,6 +141,7 @@ GLOBAL_LIST_INIT(ww2_gunless_ambushers, typecacheof(list(
 
 /datum/quest/kill/blockade_defense/arm_spawned_human(mob/living/carbon/human/spawned_human)
 	spawned_human.roll_ambusher_gun(GLOB.armed_blockader_pct, GLOB.ww2_blockader_guns)
+	spawned_human.roll_raider_armor()
 
 /// A contract of its own that only borrows the blockade's waves.
 /datum/quest/kill/blockade_defense/hoard_recovery/arm_spawned_human(mob/living/carbon/human/spawned_human)

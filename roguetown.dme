@@ -3946,6 +3946,7 @@
 #include "modular_ww2\code\hoard.dm"
 #include "modular_ww2\code\merchant_ammunition.dm"
 #include "modular_ww2\code\merchant_firearms.dm"
+#include "modular_ww2\code\npc_toughness.dm"
 #include "modular_ww2\code\requisition.dm"
 #include "modular_ww2\code\robots.dm"
 #include "modular_ww2\code\role_arms.dm"
