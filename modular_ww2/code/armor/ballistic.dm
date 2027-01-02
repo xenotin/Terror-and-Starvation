@@ -5,6 +5,8 @@
 	var/ballistic_rating = 0
 	/// Multiplies the integrity that bullets take off this piece, except full-power rifle rounds. Melee wear is not affected.
 	var/ballistic_wear_mult = 1
+	/// Added to the rating against buckshot and fragments. Mail has it.
+	var/fragment_rating_bonus = 0
 
 /// Broken armor has its ratings wiped, so it stops nothing.
 /obj/item/clothing/proc/get_ballistic_rating()
@@ -41,11 +43,14 @@
 		if(worn.max_integrity && (worn.obj_integrity <= 0 || worn.obj_broken))
 			continue
 		var/rating = worn.get_ballistic_rating()
+		if(rating && istype(bullet, /obj/projectile/bullet/modern/pellet))
+			rating += worn.fragment_rating_bonus
 		if(rating > best_rating)
 			best_rating = rating
 			best_armor = worn
 	if(!best_armor)
 		return 0
+	bullet.struck_softening = get_bullet_softening(def_zone, best_armor) // see padding.dm
 	if(best_armor.rings_when_shot())
 		bullet.struck_steel = TRUE
 		if(check_zone(def_zone) == BODY_ZONE_HEAD && def_zone != BODY_ZONE_PRECISE_NECK)
@@ -125,4 +130,10 @@
 
 /// Which rounds this piece stops, weakens or does nothing against.
 /obj/item/clothing/proc/get_ballistic_details()
-	return ww2_rating_summary(get_ballistic_rating())
+	. = ww2_rating_summary(get_ballistic_rating())
+	if(fragment_rating_bonus && get_ballistic_rating())
+		. += "<br><b>MAIL:</b> rated [get_ballistic_rating() + fragment_rating_bonus] against buckshot and grenade fragments"
+	if(bruise_padding)
+		. += "<br><b>PADDING:</b> under armor that stops a bullet, -[round(bruise_padding * 100, 1)]% bruising"
+	if(bullet_softening)
+		. += "<br><b>PADDING:</b> under armor that a bullet gets through, -[round(bullet_softening * 100, 1)]% damage"

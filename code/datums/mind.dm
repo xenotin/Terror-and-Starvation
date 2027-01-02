@@ -1204,6 +1204,7 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 							// Check if this is clothing with any armor protection
 							if(istype(I, /obj/item/clothing))
 								var/obj/item/clothing/C = I
+								C.lose_ballistic_perks() // modular_ww2/code/armor/padding.dm
 								var/has_armor = FALSE
 
 								// Check if the item has any non-zero armor values by checking the datum properties directly

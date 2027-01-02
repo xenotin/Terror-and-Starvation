@@ -12,6 +12,8 @@
 	woundclass = BCLASS_PIERCE
 	npc_simple_damage_mult = WW2_NPC_DAMAGE_MULT
 	pen_integrity_factor = 1
+	/// Share of the remaining damage that padding under the armor takes off. Set while the armor is checked.
+	var/struck_softening = 0
 	/// Armor penetration: subtracted from the ballistic rating of worn armor. On a 0-100 scale, unlike armor_penetration.
 	var/piercing = 0
 	/// Multiplies the integrity damage done to armor that this bullet strikes.
@@ -36,7 +38,13 @@
 /// How much damage armor with the given ballistic rating takes off this bullet. Called by run_armor_check().
 /obj/projectile/bullet/modern/proc/get_blocked_damage(rating)
 	struck_rating = rating
-	return unstoppable ? 0 : max(0, rating - piercing)
+	var/softening = struck_softening
+	struck_softening = 0
+	if(unstoppable)
+		return 0
+	. = max(0, rating - piercing)
+	if(softening && . < damage) // it got through, into the padding underneath
+		. += (damage - .) * softening
 
 /// Integrity damage done to armor of this rating. Armor that badly outclasses the bullet is not even scratched.
 /obj/projectile/bullet/modern/proc/get_armor_wear(rating)

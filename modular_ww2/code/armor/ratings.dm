@@ -1,4 +1,5 @@
 // Generated: padding < iron < steel and silver < blacksteel. Subtypes inherit their parent's rating unless listed here.
+// Helmets are rated 10 to 15 higher than other armor of the same metal.
 
 /obj/item/clothing/armor/gambeson/tailcoat
 	ballistic_rating = 20
@@ -142,190 +143,194 @@
 	ballistic_rating = 12
 
 /obj/item/clothing/head/roguetown/helmet
-	ballistic_rating = 60
+	ballistic_rating = 75
 
 /obj/item/clothing/head/roguetown/helmet/bandana
 	ballistic_rating = 0
 
 /obj/item/clothing/head/roguetown/helmet/bascinet/dreamwalker
-	ballistic_rating = 90
+	ballistic_rating = 100
 
 /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/bascinet/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/roundface/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/blacksteel/bucket
-	ballistic_rating = 90
+	ballistic_rating = 100
 
 /obj/item/clothing/head/roguetown/helmet/blacksteel/modern/armet
-	ballistic_rating = 90
+	ballistic_rating = 100
 
 /obj/item/clothing/head/roguetown/helmet/blacksteel/psychains
-	ballistic_rating = 90
+	ballistic_rating = 100
 
 /obj/item/clothing/head/roguetown/helmet/blacksteel/psythorns
-	ballistic_rating = 90
+	ballistic_rating = 100
 
 /obj/item/clothing/head/roguetown/helmet/bronze
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/bronzegladiator
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/coppercap
-	ballistic_rating = 24
+	ballistic_rating = 35
 
 /obj/item/clothing/head/roguetown/helmet/goblin
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/heavy/abyssor_painter
 	ballistic_rating = 20
 
 /obj/item/clothing/head/roguetown/helmet/heavy/ancient/decrepit
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/heavy/aventail/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/heavy/baotha
-	ballistic_rating = 90
+	ballistic_rating = 100
 
 /obj/item/clothing/head/roguetown/helmet/heavy/barbute/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/heavy/barbute/visor/avantyne
-	ballistic_rating = 90
+	ballistic_rating = 100
 
 /obj/item/clothing/head/roguetown/helmet/heavy/barbute/visor/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/heavy/beakhelm/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/heavy/bronze
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/heavy/bucket/hammerhold
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/heavy/bucket/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/heavy/cataphract/sultan
-	ballistic_rating = 90
+	ballistic_rating = 100
 
 /obj/item/clothing/head/roguetown/helmet/heavy/dwarven
-	ballistic_rating = 90
+	ballistic_rating = 100
 
 /obj/item/clothing/head/roguetown/helmet/heavy/elven_helm
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/heavy/elven_helm/druidic
 	ballistic_rating = 0
 
 /obj/item/clothing/head/roguetown/helmet/heavy/frogmouth/zizo
-	ballistic_rating = 90
+	ballistic_rating = 100
 
 /obj/item/clothing/head/roguetown/helmet/heavy/graggar
-	ballistic_rating = 90
+	ballistic_rating = 100
 
 /obj/item/clothing/head/roguetown/helmet/heavy/guard/ancient/decrepit
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/heavy/guard/bogman/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/heavy/guard/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/heavy/jar
 	ballistic_rating = 0
 
 /obj/item/clothing/head/roguetown/helmet/heavy/knight/ancient/decrepit
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/heavy/knight/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/heavy/knight/zizo
-	ballistic_rating = 90
+	ballistic_rating = 100
 
 /obj/item/clothing/head/roguetown/helmet/heavy/matthios
-	ballistic_rating = 90
+	ballistic_rating = 100
 
 /obj/item/clothing/head/roguetown/helmet/heavy/mimic
 	ballistic_rating = 0
 
 /obj/item/clothing/head/roguetown/helmet/heavy/sheriff/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/heavy/volfplate/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/heavy/volfplate/zizo
-	ballistic_rating = 90
+	ballistic_rating = 100
 
 /obj/item/clothing/head/roguetown/helmet/heavy/zizo
-	ballistic_rating = 90
+	ballistic_rating = 100
 
 /obj/item/clothing/head/roguetown/helmet/horned
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/kettle/ancient/decrepit
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/kettle/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/leather
-	ballistic_rating = 8
+	ballistic_rating = 15
+	reproduction_rating = 8
 
 /obj/item/clothing/head/roguetown/helmet/leather/armorhood
-	ballistic_rating = 12
+	ballistic_rating = 15
+	reproduction_rating = 12
 
 /obj/item/clothing/head/roguetown/helmet/leather/chapeau
-	ballistic_rating = 12
+	ballistic_rating = 15
+	reproduction_rating = 12
 
 /obj/item/clothing/head/roguetown/helmet/leather/shaman_hood
-	ballistic_rating = 12
+	ballistic_rating = 15
+	reproduction_rating = 12
 
 /obj/item/clothing/head/roguetown/helmet/light/baotha
-	ballistic_rating = 90
+	ballistic_rating = 100
 
 /obj/item/clothing/head/roguetown/helmet/nasal/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/nomadhelmet
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/sallet/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/sallet/visored/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/skullcap
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/skullcap/steel
-	ballistic_rating = 60
+	ballistic_rating = 75
 
 /obj/item/clothing/head/roguetown/helmet/tricorn
 	ballistic_rating = 0
@@ -334,7 +339,7 @@
 	ballistic_rating = 8
 
 /obj/item/clothing/head/roguetown/helmet/winged/iron
-	ballistic_rating = 40
+	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/inqhat
 	ballistic_rating = 28

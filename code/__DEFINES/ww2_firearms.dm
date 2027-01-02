@@ -76,6 +76,14 @@
 #define WW2_BRUISE_PADDING_HEAVY 0.85
 /// Light gambesons and arming caps.
 #define WW2_BRUISE_PADDING_LIGHT 0.5
+/// Share of a bullet's remaining damage that padding takes off when the bullet gets through better armor over it.
+#define WW2_SOFTENING 0.2
+/// Padded gambesons and heavy padded coifs.
+#define WW2_SOFTENING_HEAVY 0.3
+/// Light gambesons and plain coifs.
+#define WW2_SOFTENING_LIGHT 0.1
+/// Added to the rating of mail against buckshot and fragments.
+#define WW2_MAIL_FRAGMENT_BONUS 15
 /// Damage multiplier against simple animals and other mindless creatures.
 #define WW2_NPC_DAMAGE_MULT 1
 
