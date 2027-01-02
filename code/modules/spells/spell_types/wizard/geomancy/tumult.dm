@@ -131,6 +131,7 @@
 	if(QDELETED(caster) || caster.stat == DEAD)
 		return
 	playsound(T, 'sound/combat/hits/onstone/stonedeath.ogg', 100, TRUE, 4)
+	spell_concussion(T, caster) // modular_ww2
 	var/target_zone = caster.zone_selected || BODY_ZONE_CHEST
 
 	for(var/mob/living/victim in T.contents)

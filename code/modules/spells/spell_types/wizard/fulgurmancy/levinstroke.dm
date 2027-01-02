@@ -1,7 +1,7 @@
 /datum/action/cooldown/spell/levinstroke
 	button_icon = 'icons/mob/actions/mage_fulgurmancy.dmi'
 	name = "Levinstroke"
-	desc = "Transform yourself briefly into a bolt of lightning toward a target location, inflicting 90 burn damage to any living things in your path."
+	desc = "Transform yourself briefly into a bolt of lightning toward a target location, inflicting 90 burn damage to any living things in your path and stunning them for 2 seconds."
 	button_icon_state = "levinstroke"
 	sound = 'sound/magic/lightning.ogg'
 	spell_color = GLOW_COLOR_LIGHTNING
@@ -121,6 +121,7 @@
 		else
 			victim.electrocute_act(strike_damage, src, 1, SHOCK_NOSTUN)
 		victim.electrocute_act(0, src, 1, SHOCK_NOSTUN|SHOCK_VISUAL_ONLY)
+		victim.lightning_hardstun(user, WW2_LIGHTNING_STUN_BRIEF) // modular_ww2
 		new /obj/effect/temp_visual/spell_impact(get_turf(victim), spell_color, spell_impact_intensity)
 
 /datum/action/cooldown/spell/levinstroke/proc/create_levin_visual(mob/living/carbon/human/user, turf/start, turf/dest)

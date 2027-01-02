@@ -47,6 +47,19 @@
 #define WW2_SPELL_SHRAPNEL_RADIUS_BARRAGE 3
 /// Most fragments that wound one person right where such a spell lands. The spell itself hits them too.
 #define WW2_SPELL_CONTACT_FRAGMENTS 3
+/// Ringing ears and suppression from a spell that explodes: how far it reaches, and what is close to it. Noise of WW2_TINNITUS_START or more rings at once.
+#define WW2_CONCUSSION_RANGE 5
+#define WW2_CONCUSSION_RANGE_NEAR 2
+#define WW2_CONCUSSION_NOISE 12
+#define WW2_CONCUSSION_NOISE_NEAR 20
+#define WW2_CONCUSSION_SUPPRESSION 2
+#define WW2_CONCUSSION_SUPPRESSION_NEAR 4
+/// How long lightning stuns: Arc Bolt, Levinstroke, the big strikes and Greater Thunderstrike. Then how long until any but Arc Bolt can stun the same victim again.
+#define WW2_LIGHTNING_STUN_LIGHT (1 SECONDS)
+#define WW2_LIGHTNING_STUN_BRIEF (2 SECONDS)
+#define WW2_LIGHTNING_STUN (3 SECONDS)
+#define WW2_LIGHTNING_STUN_GREAT (4 SECONDS)
+#define WW2_LIGHTNING_STUN_IMMUNITY (8 SECONDS)
 /// Contracts against machines: the most that come at once, how much more they pay than others, and how common they are next to all a region's other foes together.
 #define MACHINE_CONTRACT_MAX 3
 #define MACHINE_CONTRACT_REWARD_MULT 5

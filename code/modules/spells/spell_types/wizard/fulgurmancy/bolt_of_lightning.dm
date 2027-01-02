@@ -4,7 +4,7 @@
 /datum/action/cooldown/spell/projectile/lightning_bolt
 	button_icon = 'icons/mob/actions/mage_fulgurmancy.dmi'
 	name = "Bolt of Lightning"
-	desc = "Emit a bolt of lightning that burns a target, slowing them down and impairing their accuracy for 6 seconds. \
+	desc = "Emit a bolt of lightning that burns a target and stuns them for 3 seconds, slowing them down and impairing their accuracy for 6 seconds. \
 	The CC effects cannot be reapplied to the same target within 15 seconds."
 	button_icon_state = "lightning_bolt"
 	sound = 'sound/magic/lightning.ogg'
@@ -68,6 +68,7 @@
 				return
 			if(blocked < 100)
 				L.lightning_shock(src)
+				L.lightning_hardstun(firer, WW2_LIGHTNING_STUN) // modular_ww2
 	else if(isatom(target))
 		var/atom/A = target
 		A.fire_act()

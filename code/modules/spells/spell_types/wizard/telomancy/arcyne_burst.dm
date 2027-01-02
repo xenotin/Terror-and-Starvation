@@ -66,6 +66,7 @@
 	if(!epicenter)
 		return
 	playsound(epicenter, 'sound/magic/repulse.ogg', 90, TRUE, 4)
+	spell_concussion(epicenter, caster) // modular_ww2
 	for(var/turf/T in range(radius, epicenter))
 		if(!(T in get_hear(radius, epicenter)))
 			continue

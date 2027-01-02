@@ -5,7 +5,7 @@
 /datum/action/cooldown/spell/projectile/arc_bolt
 	button_icon = 'icons/mob/actions/mage_fulgurmancy.dmi'
 	name = "Arc Bolt"
-	desc = "Fire a precise jolt of lightning that sears a target's struck body part with heavy burn. \
+	desc = "Fire a precise jolt of lightning that sears a target's struck body part with heavy burn and stuns them for a second. \
 	Toggle firing mode (Shift+G) while active: Chain leaps to up to three foes behind the target, searing the same body part for half as much, \
 	Focus only strike one target, and Arc lobs a single weakened bolt over obstacles. \
 	The bolt loses power past 5 paces."
@@ -125,6 +125,7 @@
 				return
 			if(blocked < 100)
 				L.electrocute_act(1, src, 1, SHOCK_NOSTUN)
+				L.lightning_hardstun(firer, WW2_LIGHTNING_STUN_LIGHT, FALSE) // modular_ww2
 				if(arcs)
 					arc_to_targets(L)
 	else if(isatom(target))
@@ -182,6 +183,7 @@
 	else
 		L.electrocute_act(actual_damage, src, 1, SHOCK_NOSTUN)
 	L.electrocute_act(0, src, 1, SHOCK_NOSTUN|SHOCK_VISUAL_ONLY)
+	L.lightning_hardstun(firer, WW2_LIGHTNING_STUN_LIGHT, FALSE) // modular_ww2
 	if(spell_impact_intensity > SPELL_IMPACT_NONE)
 		var/impact_color = spell_impact_color || light_color || "#FFFFFF"
 		new /obj/effect/temp_visual/spell_impact(get_turf(L), impact_color, spell_impact_intensity)

@@ -5,7 +5,7 @@
 	button_icon = 'icons/mob/actions/mage_fulgurmancy.dmi'
 	name = "Greater Thunderstrike"
 	desc = "PLACEHOLDER MASTERY SPELL - may be replaced later.\n\n\
-	Call a massive lightning strike that engulfs the entire area at once. \
+	Call a massive lightning strike that engulfs the entire area at once, stunning everyone in it for 4 seconds. \
 	Damage falls off with distance from the center."
 	button_icon_state = "greater_thunderstrike"
 	sound = 'sound/magic/lightning.ogg'
@@ -65,7 +65,7 @@
 
 	H.visible_message(span_boldwarning("[H] calls down a massive storm of lightning!"))
 	playsound(centerpoint, 'sound/magic/charging.ogg', 80, TRUE, 6)
-	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(thunderstrike_erupt), centerpoint, H, aoe_range, GTSTRIKE_DAMAGE, src, "Greater Thunderstrike"), GTSTRIKE_TELEGRAPH)
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(thunderstrike_erupt), centerpoint, H, aoe_range, GTSTRIKE_DAMAGE, src, "Greater Thunderstrike", WW2_LIGHTNING_STUN_GREAT), GTSTRIKE_TELEGRAPH)
 	return TRUE
 
 #undef GTSTRIKE_DAMAGE

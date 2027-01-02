@@ -11,6 +11,12 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  04:53  Lightning spells hardstun: Arc Bolt 1 second, Levinstroke 2, Bolt of
+         Lightning, Heaven's Strike and Thunderstrike 3, Greater Thunderstrike 4.
+         After a big stun, only Arc Bolt can stun the same person for 8 seconds.
+  04:53  Explosive area spells ring the ears of everyone within 5 tiles and suppress
+         them, apart from the caster. That includes Ice Burst, the Thunderstrikes,
+         Heaven's Strike, Mass Crush, Kinetic Burst, Cairn and Arcyne Burst.
   04:48  Spells that explode now throw grenade shrapnel: Fireball, Artillery
          Fireball, Pillar of Flame, Pyroclasm, Menhir, Meteor Strike, Meteor Storm
          and the undead's Calcic Outburst. It doesn't hit the caster.

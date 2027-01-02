@@ -92,3 +92,4 @@
 			new /obj/effect/temp_visual/spell_impact(get_turf(L), spell_color, spell_impact_intensity)
 
 	playsound(centerpoint, 'sound/magic/repulse.ogg', 100, TRUE, soundping = FALSE)
+	spell_concussion(centerpoint, caster) // modular_ww2

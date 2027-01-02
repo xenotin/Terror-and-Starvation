@@ -2,7 +2,7 @@
 	button_icon = 'icons/mob/actions/mage_fulgurmancy.dmi'
 	name = "Fulmination"
 	expose_caster_on_deflect = FALSE
-	desc = "Cast down storm on your enemy. Toggle firing mode (Shift+G):\n\
+	desc = "Cast down storm on your enemy, stunning whoever it strikes for 3 seconds. Toggle firing mode (Shift+G):\n\
 	Heaven's Strike: Call down a single devastating bolt on a target tile, striking the aimed body part for massive damage.\n\
 	Thunderstrike: Blanket a wide 5x5 area, striking all of it at once for flat damage after a brief warning."
 	button_icon_state = "heavens_strike"
@@ -121,6 +121,7 @@
 	new /obj/effect/temp_visual/thunderstrike_actual(T)
 	playsound(T, 'sound/magic/lightning.ogg', 80)
 	T.fire_act()
+	spell_concussion(T, owner) // modular_ww2
 	for(var/atom/A in T.contents)
 		if(!ismob(A))
 			A.fire_act()
@@ -145,6 +146,7 @@
 		else
 			L.electrocute_act(actual_damage, src, 1, SHOCK_NOSTUN)
 		L.electrocute_act(0, src, 1, SHOCK_NOSTUN|SHOCK_VISUAL_ONLY)
+		L.lightning_hardstun(caster, WW2_LIGHTNING_STUN) // modular_ww2
 		new /obj/effect/temp_visual/spell_impact(get_turf(L), spell_color, spell_impact_intensity)
 
 /datum/action/cooldown/spell/fulmination/proc/cast_thunderstrike(turf/centerpoint)
@@ -155,9 +157,10 @@
 	playsound(centerpoint, 'sound/magic/charging.ogg', 80, TRUE)
 	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(thunderstrike_erupt), centerpoint, owner, ts_radius, ts_damage, src), ts_telegraph)
 
-/proc/thunderstrike_erupt(turf/centerpoint, mob/living/carbon/human/caster, radius = 2, damage = 50, datum/action/cooldown/spell/guard_source, spell_name = "Thunderstrike")
+/proc/thunderstrike_erupt(turf/centerpoint, mob/living/carbon/human/caster, radius = 2, damage = 50, datum/action/cooldown/spell/guard_source, spell_name = "Thunderstrike", stun_time = WW2_LIGHTNING_STUN)
 	if(!centerpoint)
 		return
+	spell_concussion(centerpoint, caster) // modular_ww2
 	playsound(centerpoint, 'sound/magic/lightning.ogg', 100, TRUE, 8)
 	var/static/list/random_zones = list(BODY_ZONE_HEAD, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM)
 	for(var/turf/T in range(radius, centerpoint))
@@ -187,4 +190,5 @@
 			else
 				L.electrocute_act(damage, caster, 1, SHOCK_NOSTUN)
 			L.electrocute_act(0, caster, 1, SHOCK_NOSTUN|SHOCK_VISUAL_ONLY)
+			L.lightning_hardstun(caster, stun_time) // modular_ww2
 			new /obj/effect/temp_visual/spell_impact(get_turf(L), GLOW_COLOR_LIGHTNING, SPELL_IMPACT_HIGH)

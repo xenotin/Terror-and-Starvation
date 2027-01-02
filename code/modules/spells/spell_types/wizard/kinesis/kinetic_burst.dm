@@ -55,6 +55,7 @@
 	var/turf/origin = get_turf(H)
 	if(!origin)
 		return
+	spell_concussion(origin, H) // modular_ww2
 	for(var/list/off in get_pattern_offsets())
 		var/turf/T = locate(origin.x + off[1], origin.y + off[2], origin.z)
 		if(!T || T.density)

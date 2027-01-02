@@ -24,14 +24,14 @@
 		bystander.suppress(WW2_SUPPRESSION_PER_NEAR_MISS)
 
 /// Adds suppression to a conscious player. Forced suppression ignores the limit of one near miss per tick.
-/mob/living/proc/suppress(amount, forced = FALSE)
+/mob/living/proc/suppress(amount, forced = FALSE, message = "BULLETS SNAP PAST ME! I can barely keep my aim!")
 	if(!client || stat != CONSCIOUS)
 		return
 	var/datum/status_effect/suppressed/effect = has_status_effect(/datum/status_effect/suppressed)
 	if(!effect)
 		apply_status_effect(/datum/status_effect/suppressed)
 		effect = has_status_effect(/datum/status_effect/suppressed)
-		to_chat(src, span_userdanger("BULLETS SNAP PAST ME! I can barely keep my aim!"))
+		to_chat(src, span_userdanger(message))
 	effect?.add_level(amount, forced)
 
 /// Degrees of extra spread this mob's guns suffer from being under fire.

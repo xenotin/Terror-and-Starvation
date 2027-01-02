@@ -163,6 +163,7 @@
 	if(epicenter)
 		playsound(epicenter, 'sound/spellbooks/crystal.ogg', 100, TRUE, 6)
 		playsound(epicenter, pick('sound/combat/fracture/fracturedry (1).ogg', 'sound/combat/fracture/fracturedry (2).ogg', 'sound/combat/fracture/fracturedry (3).ogg'), 80, TRUE)
+		spell_concussion(epicenter, firer) // modular_ww2
 
 	if(aoe_radius > 0 && istype(firer, /mob/living/carbon/human))
 		var/mob/living/carbon/human/caster = firer
