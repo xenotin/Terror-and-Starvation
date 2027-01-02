@@ -56,6 +56,7 @@
 		to_chat(H, span_warning("Astrata, the Absolute Order of the lands embraces me; We shall take what is rightfully ours, For she wills it."))
 		H.set_patron(/datum/patron/divine/astrata)
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/crusader
+	mask = /obj/item/clothing/mask/rogue/gasmask/tubed/strapped
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	cloak = /obj/item/clothing/cloak/cape/crusader
 	backr = /obj/item/rogueweapon/shield/tower/metal
@@ -126,6 +127,7 @@
 	..()
 	to_chat(H, span_warning("Astrata, the Absolute Order of the lands embraces me; We shall take what is rightfully ours, For she wills it."))
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/crusader
+	mask = /obj/item/clothing/mask/rogue/gasmask/tubed/strapped
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	cloak = /obj/item/clothing/cloak/cape/crusader
 	id = /obj/item/clothing/ring/silver
@@ -203,6 +205,7 @@
 		to_chat(H, span_warning("Astrata, the Absolute Order of the lands embraces me; We shall take what is rightfully ours, For she wills it."))
 		H.set_patron(/datum/patron/divine/astrata)
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/crusader
+	mask = /obj/item/clothing/mask/rogue/gasmask/tubed/strapped
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	cloak = /obj/item/clothing/cloak/cape/crusader
 	backr = /obj/item/rogueweapon/shield/tower/metal
@@ -268,6 +271,7 @@
 		H.set_patron(/datum/patron/divine/astrata)
 
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/crusader
+	mask = /obj/item/clothing/mask/rogue/gasmask/tubed/strapped
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	cloak = /obj/item/clothing/cloak/cape/crusader
 	backr = /obj/item/rogueweapon/shield/tower/metal
@@ -332,6 +336,7 @@
 		to_chat(H, span_warning("Astrata, the Absolute Order of the lands embraces me; We shall take what is rightfully ours, For she wills it."))
 		H.set_patron(/datum/patron/divine/astrata)
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/crusader
+	mask = /obj/item/clothing/mask/rogue/gasmask/tubed/strapped
 	wrists = /obj/item/clothing/wrists/roguetown/bracers
 	cloak = /obj/item/clothing/cloak/cape/crusader
 	backr = /obj/item/rogueweapon/shield/tower/metal

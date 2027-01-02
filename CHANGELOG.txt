@@ -11,6 +11,11 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  07:37  The temple's sacrificial set comes with the strapped gas mask instead of
+         the beaked one, and the 117th Crusade wears the same mask.
+  07:37  Sacrificial cuirasses cover the legs as well as the groin. Every
+         sacrificial armor stand also holds a padded gambeson and steel chain
+         chausses.
   07:20  The 117th Crusade wears the temple's sacrificial cuirass over a padded
          gambeson and padded coif, with steel bracers, plated legs and plated boots.
          Their psycross is in the satchel.

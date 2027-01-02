@@ -19,7 +19,7 @@
 	sleeved = 'modular_ww2/icons/sacrificial_onmob.dmi'
 	icon_state = "warden_a"
 	item_state = "warden_a"
-	body_parts_covered = COVERAGE_TORSO // bare padded sleeves. Cuirasses with pauldrons add the arms
+	body_parts_covered = COVERAGE_ALL_BUT_ARMFEET // bare padded sleeves. Cuirasses with pauldrons add the arms
 	boobed = FALSE
 	armor = ARMOR_SACRIFICIAL
 	armor_class = ARMOR_CLASS_MEDIUM
@@ -167,7 +167,7 @@
 
 /obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/warden/breacher
 	name = "warden's breacher plate"
-	desc = "A blackened breastplate and belly plate strapped over a padded red-brown coat. Wardens wear it to go first through the door of a bandit camp, and the dents say how often the door was answered. This is SACRIFICIAL armor, made for shocktroops and frontliners. The plate is hardened to turn bullets and stops them better than steel, but thinly backed: it turns cuts and blows about as well as iron, and thrusts go through it. Wear it to charge the guns, not to duel. It does not cover the arms. Needs maille training."
+	desc = "A blackened breastplate and belly plate strapped over a padded red-brown coat. Wardens wear it to go first through the door of a bandit camp, and the dents say how often the door was answered. This is SACRIFICIAL armor, made for shocktroops and frontliners. The plate is hardened to turn bullets and stops them better than steel, but thinly backed: it turns cuts and blows about as well as iron, and thrusts go through it. Wear it to charge the guns, not to duel. Its skirts cover the groin and legs, but the arms are bare. Needs maille training."
 	icon_state = "warden_a"
 	item_state = "warden_a"
 
@@ -180,10 +180,10 @@
 
 /obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/warden/skirmisher
 	name = "warden's skirmisher plate"
-	desc = "A bright ribbed breastplate and broad pauldrons over a hunter's padded coat. Cut short at the hip so that a warden can still run the treeline while the Vanguard draws the fire. This is SACRIFICIAL armor, made for shocktroops and frontliners. The plate is hardened to turn bullets and stops them better than steel, but thinly backed: it turns cuts and blows about as well as iron, and thrusts go through it. Wear it to charge the guns, not to duel. The pauldrons cover the arms. Needs maille training."
+	desc = "A bright ribbed breastplate and broad pauldrons over a hunter's padded coat. Cut short at the hip so that a warden can still run the treeline while the Vanguard draws the fire. This is SACRIFICIAL armor, made for shocktroops and frontliners. The plate is hardened to turn bullets and stops them better than steel, but thinly backed: it turns cuts and blows about as well as iron, and thrusts go through it. Wear it to charge the guns, not to duel. The pauldrons cover the arms, and the skirts the groin and legs. Needs maille training."
 	icon_state = "warden_b"
 	item_state = "warden_b"
-	body_parts_covered = COVERAGE_ALL_BUT_HANDLEGS
+	body_parts_covered = COVERAGE_ALL_BUT_HANDFEET
 
 /obj/item/clothing/head/roguetown/helmet/heavy/sacrificial/warden/skirmisher
 	name = "warden's skirmisher helm"
@@ -193,10 +193,10 @@
 
 /obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/warden/palisade
 	name = "warden's palisade plate"
-	desc = "A heavy breastplate with layered pauldrons and hanging tassets over a padded coat. Built for the men who hold the palisade while everybody else falls back to the second one. This is SACRIFICIAL armor, made for shocktroops and frontliners. The plate is hardened to turn bullets and stops them better than steel, but thinly backed: it turns cuts and blows about as well as iron, and thrusts go through it. Wear it to charge the guns, not to duel. The pauldrons cover the arms. Needs maille training."
+	desc = "A heavy breastplate with layered pauldrons and hanging tassets over a padded coat. Built for the men who hold the palisade while everybody else falls back to the second one. This is SACRIFICIAL armor, made for shocktroops and frontliners. The plate is hardened to turn bullets and stops them better than steel, but thinly backed: it turns cuts and blows about as well as iron, and thrusts go through it. Wear it to charge the guns, not to duel. The pauldrons cover the arms, and the skirts the groin and legs. Needs maille training."
 	icon_state = "warden_c"
 	item_state = "warden_c"
-	body_parts_covered = COVERAGE_ALL_BUT_HANDLEGS
+	body_parts_covered = COVERAGE_ALL_BUT_HANDFEET
 
 /obj/item/clothing/head/roguetown/helmet/heavy/sacrificial/warden/palisade
 	name = "warden's palisade helm"
@@ -206,7 +206,7 @@
 
 /obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/watch/breaker
 	name = "watchman's breaker plate"
-	desc = "A deep blued breastplate over the teal padded coat of the city guard. It was ordered after the first riot in which the crowd had guns and the guard did not. This is SACRIFICIAL armor, made for shocktroops and frontliners. The plate is hardened to turn bullets and stops them better than steel, but thinly backed: it turns cuts and blows about as well as iron, and thrusts go through it. Wear it to charge the guns, not to duel. It does not cover the arms. Needs maille training."
+	desc = "A deep blued breastplate over the teal padded coat of the city guard. It was ordered after the first riot in which the crowd had guns and the guard did not. This is SACRIFICIAL armor, made for shocktroops and frontliners. The plate is hardened to turn bullets and stops them better than steel, but thinly backed: it turns cuts and blows about as well as iron, and thrusts go through it. Wear it to charge the guns, not to duel. Its skirts cover the groin and legs, but the arms are bare. Needs maille training."
 	icon_state = "watch_a"
 	item_state = "watch_a"
 
@@ -219,10 +219,10 @@
 
 /obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/watch/gatekeeper
 	name = "watchman's gatekeeper plate"
-	desc = "A blued breastplate with a long plackart and high pauldrons over city teal. Its wearers are stood in the gateway when it cannot be closed in time. This is SACRIFICIAL armor, made for shocktroops and frontliners. The plate is hardened to turn bullets and stops them better than steel, but thinly backed: it turns cuts and blows about as well as iron, and thrusts go through it. Wear it to charge the guns, not to duel. The pauldrons cover the arms. Needs maille training."
+	desc = "A blued breastplate with a long plackart and high pauldrons over city teal. Its wearers are stood in the gateway when it cannot be closed in time. This is SACRIFICIAL armor, made for shocktroops and frontliners. The plate is hardened to turn bullets and stops them better than steel, but thinly backed: it turns cuts and blows about as well as iron, and thrusts go through it. Wear it to charge the guns, not to duel. The pauldrons cover the arms, and the skirts the groin and legs. Needs maille training."
 	icon_state = "watch_b"
 	item_state = "watch_b"
-	body_parts_covered = COVERAGE_ALL_BUT_HANDLEGS
+	body_parts_covered = COVERAGE_ALL_BUT_HANDFEET
 
 /obj/item/clothing/head/roguetown/helmet/heavy/sacrificial/watch/gatekeeper
 	name = "watchman's gatekeeper helm"
@@ -234,10 +234,10 @@
 
 /obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/watch/bulwark
 	name = "watchman's bulwark plate"
-	desc = "A banded, blued cuirass with square pauldrons and thick mustard sleeves. The heaviest coat the city guard owns, for the first rank up the stairs. This is SACRIFICIAL armor, made for shocktroops and frontliners. The plate is hardened to turn bullets and stops them better than steel, but thinly backed: it turns cuts and blows about as well as iron, and thrusts go through it. Wear it to charge the guns, not to duel. The pauldrons cover the arms. Needs maille training."
+	desc = "A banded, blued cuirass with square pauldrons and thick mustard sleeves. The heaviest coat the city guard owns, for the first rank up the stairs. This is SACRIFICIAL armor, made for shocktroops and frontliners. The plate is hardened to turn bullets and stops them better than steel, but thinly backed: it turns cuts and blows about as well as iron, and thrusts go through it. Wear it to charge the guns, not to duel. The pauldrons cover the arms, and the skirts the groin and legs. Needs maille training."
 	icon_state = "watch_c"
 	item_state = "watch_c"
-	body_parts_covered = COVERAGE_ALL_BUT_HANDLEGS
+	body_parts_covered = COVERAGE_ALL_BUT_HANDFEET
 	altdetail_tag = "_detailalt"
 	altdetail_color = "#a1732b"
 
@@ -251,10 +251,10 @@
 
 /obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/temple
 	name = "templar's martyr plate"
-	desc = "Blued plate trimmed in gold, blessed in the name of the Ten and padded in temple brown. Templars who put it on are read their last rites beforehand, to save time. This is SACRIFICIAL armor, made for shocktroops and frontliners. The plate is hardened to turn bullets and stops them better than steel, but thinly backed: it turns cuts and blows about as well as iron, and thrusts go through it. Wear it to charge the guns, not to duel. The pauldrons cover the arms. Needs maille training."
+	desc = "Blued plate trimmed in gold, blessed in the name of the Ten and padded in temple brown. Templars who put it on are read their last rites beforehand, to save time. This is SACRIFICIAL armor, made for shocktroops and frontliners. The plate is hardened to turn bullets and stops them better than steel, but thinly backed: it turns cuts and blows about as well as iron, and thrusts go through it. Wear it to charge the guns, not to duel. The pauldrons cover the arms, and the skirts the groin and legs. Needs maille training."
 	icon_state = "temple"
 	item_state = "temple"
-	body_parts_covered = COVERAGE_ALL_BUT_HANDLEGS
+	body_parts_covered = COVERAGE_ALL_BUT_HANDFEET
 	detail_tag = "_detail"
 	detail_color = "#624c25"
 
@@ -266,10 +266,10 @@
 
 /obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/inquisition
 	name = "inquisitor's penitent plate"
-	desc = "Otavan half-plate of dull grey steel over black and red silk, with no padding coat to hide it. The Inquisition gives it to those who have asked to walk ahead of the others. PSYDON ENDURES, and so must they. This is SACRIFICIAL armor, made for shocktroops and frontliners. The plate is hardened to turn bullets and stops them better than steel, but thinly backed: it turns cuts and blows about as well as iron, and thrusts go through it. Wear it to charge the guns, not to duel. The pauldrons cover the arms. Needs maille training."
+	desc = "Otavan half-plate of dull grey steel over black and red silk, with no padding coat to hide it. The Inquisition gives it to those who have asked to walk ahead of the others. PSYDON ENDURES, and so must they. This is SACRIFICIAL armor, made for shocktroops and frontliners. The plate is hardened to turn bullets and stops them better than steel, but thinly backed: it turns cuts and blows about as well as iron, and thrusts go through it. Wear it to charge the guns, not to duel. The pauldrons cover the arms, and the skirts the groin and legs. Needs maille training."
 	icon_state = "inquisition"
 	item_state = "inquisition"
-	body_parts_covered = COVERAGE_ALL_BUT_HANDLEGS
+	body_parts_covered = COVERAGE_ALL_BUT_HANDFEET
 	detail_tag = "_detail"
 	detail_color = "#8a4753"
 
@@ -285,9 +285,11 @@
 
 /obj/structure/mannequin/male/sacrificial
 	name = "sacrificial armor stand"
-	desc = "It holds a full set of sacrificial armor and a gas mask, for whoever goes first. There are not many of these."
+	desc = "It holds a full set of sacrificial armor with a padded gambeson, maille chausses and a gas mask, for whoever goes first. There are not many of these."
 	density = FALSE // the armories are cramped, and this must not block the racks
 	anchored = TRUE
+	mapping_shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
+	mapping_pants = /obj/item/clothing/under/roguetown/chainlegs
 
 /// An empty hand opens the list of worn pieces. Otherwise hands, feet and chest are hard to take from.
 /obj/structure/mannequin/male/sacrificial/attack_hand(mob/living/user)
@@ -353,7 +355,7 @@
 	mapping_head = /obj/item/clothing/head/roguetown/helmet/heavy/sacrificial/temple
 	mapping_gloves = /obj/item/clothing/gloves/roguetown/plate/sacrificial/blue
 	mapping_shoes = /obj/item/clothing/shoes/roguetown/boots/armor/sacrificial/blue
-	mapping_mask = /obj/item/clothing/mask/rogue/gasmask/beaked
+	mapping_mask = /obj/item/clothing/mask/rogue/gasmask/tubed/strapped
 
 /obj/structure/mannequin/male/sacrificial/inquisition
 	mapping_armor = /obj/item/clothing/suit/roguetown/armor/plate/half/sacrificial/inquisition
