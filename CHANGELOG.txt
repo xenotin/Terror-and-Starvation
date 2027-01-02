@@ -11,6 +11,7 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  05:25  The guard on the Maniac's Waking Edge is a little shorter.
   05:24  The Maniac's Waking Edge has a slimmer blade.
   05:23  The Maniac's Waking Edge now looks like a clean steel dagger with a wavy
          blade and a clawed guard.
