@@ -11,6 +11,7 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  05:17  New sprite for the Maniac's Waking Edge.
   05:14  The Maniac has a knife of their own, the Waking Edge, in place of the
          profane dagger. 35 damage, 45 to people Marked for Death, and it can steal
          faces. Anyone else who picks it up screams and drops it.

@@ -3,7 +3,7 @@
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/maniac
 	name = "Waking Edge"
-	desc = "A heavy knife with a blade like black glass. Cold light leaks out of a crack that runs the length of it. Somebody has wrapped the grip in bandages, and bled on them."
+	desc = "Cold light runs down a crack in the black blade, and splinters of it hang in the air beside the edge. The grip is wrapped in bloodied bandages. The eye in the guard is awake."
 	icon = 'modular_ww2/icons/maniac_knife.dmi'
 	icon_state = "maniac_knife"
 	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/thrust, /datum/intent/peculate)
