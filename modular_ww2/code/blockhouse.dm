@@ -1,4 +1,4 @@
-// The PILLBOX: a bunker carried by living meat. A very rare ambush, see GLOB.pillbox_ambush_pct in code/modules/mob/living/ambush.dm.
+// The PILLBOX: a bunker carried by living meat. It never appears by itself: an admin has to spawn it.
 // It fights with its hands as hard as a dragon bites, and now and then fires an artillery shell.
 
 /// How often it considers firing a shell, and how likely it is to go through with it.

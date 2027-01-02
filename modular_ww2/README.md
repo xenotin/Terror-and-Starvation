@@ -20,7 +20,7 @@ Code is AGPL-3.0; Temperance's licence text and copyright notice are kept in LIC
 - `code/crossbow_bolts.dm`: crossbow bolts get through more armor than arrows do, but always less than a 7.62mmR. Mercenaries no longer start with crossbows; those who did have a rifle or carbine and an ammo pouch (`code/role_arms.dm`).
 - `code/armed_ambushers.dm`: one in ten of the people who ambush travellers carries a gun of 9mm or less (`GLOB.armed_ambusher_pct`, same file). It is filthy, and empty once they drop it. The same goes for raiders in blockade contracts, with .22 and .380 guns only (`GLOB.armed_blockader_pct`).
 - `code/expert_dodger.dm`: in light armor or none, Expert Dodgers run faster and some gunshots miss them.
-- `code/blockhouse.dm`: the PILLBOX, a boss that is 1% of all ambushes (`GLOB.pillbox_ambush_pct`, same file). Its shell, horn and loot are tuned at the top of the file.
+- `code/blockhouse.dm`: the PILLBOX, a boss that only admins can spawn. Its shell, horn and loot are tuned at the top of the file.
 - `code/guns/_base.dm` and `species.dm`: any modern gun that goes on the back can also be slung in the cloak slot (`slings_in_cloak_slot()`).
 - `code/firearm_registry.dm`: firearms are paid for from the buyer's nervelock account, and each sale is logged with name, firearm and serial number for the steward's nerve master (`GLOB.ww2_firearm_registry`).
 - `code/tax_stamp.dm`: the SILVERFACE sells guns, and the GOLDFACE ammunition, with a Crown serial number for 35% more; the BRASSFACE sells them without one for 10% more. Guns people arrive with carry the serial number too, except those of the Bathmaster and the Thug class. The bandits' hoard has none.

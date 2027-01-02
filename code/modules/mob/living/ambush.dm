@@ -1,6 +1,5 @@
 GLOBAL_VAR_INIT(ambush_chance_pct, 20) // Please don't raise this over 100 admins :')
 GLOBAL_VAR_INIT(ambush_mobconsider_cooldown, 2 MINUTES) // Cooldown for each individual mob being considered for an ambush
-GLOBAL_VAR_INIT(pillbox_ambush_pct, 1) // Chance for an ambush to be the PILLBOX, alone. See modular_ww2/code/blockhouse.dm
 GLOBAL_VAR_INIT(armed_ambusher_pct, 10) // Chance for each person in an ambush to carry a small gun. Skeletons, goblins and deadites never do, see modular_ww2/code/armed_ambushers.dm
 GLOBAL_VAR_INIT(robot_ambush_pct, 10) // Chance for an ambush to be a squad of machines instead of the area's usual mobs, see modular_ww2/code/robots.dm
 // Instead of setting it on area and hoping no one forgets it on area we're just doing this
@@ -91,11 +90,7 @@ GLOBAL_VAR_INIT(robot_ambush_pct, 10) // Chance for an ambush to be a squad of m
 		// Previous ambush system is 2 mobs, unless there's 3 victims, in which 3 mobs
 		// And Ambush Config number is fixed
 
-		if(prob(GLOB.pillbox_ambush_pct))
-			mobs_to_spawn = list(/mob/living/simple_animal/hostile/rogue/pillbox)
-			max_spawns = 1
-			silent = TRUE // its foghorn is the jumpscare
-		else if(prob(GLOB.robot_ambush_pct))
+		if(prob(GLOB.robot_ambush_pct))
 			mobs_to_spawn = get_robot_ambush_squad() // Always 1 to 3, whatever the danger level
 			max_spawns = length(mobs_to_spawn)
 		else if(ispath(spawnedtype, /mob/living))
