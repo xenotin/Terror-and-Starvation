@@ -241,7 +241,8 @@ GLOBAL_LIST_INIT(ascendant_names, list("Zizo", "Graggar", "Matthios", "Baotha"))
 
 /// Matthios: everything turns to gold, and rings run outward over it like over water in a wishing well.
 /atom/movable/screen/plane_master/proc/waver_matthios()
-	filters += filter(type = "ripple", x = 0, y = 0, size = 9, radius = 0, repeat = 90, falloff = 1)
+	// The inventory takes up 5 tiles on the left, so the middle of the view is 80 pixels right of the middle of the screen
+	filters += filter(type = "ripple", x = 80, y = 0, size = 9, radius = 0, repeat = 90, falloff = 1)
 	filters += filter(type = "color", color = NO_TINT)
 	var/list/gold = list(0.98,0.24,0.03,0, 0.21,0.82,0.03,0, 0.07,0.03,0.7,0, 0,0,0,1)
 	var/list/gleam = list(1.12,0.37,0.09,0, 0.3,0.91,0.07,0, 0.1,0.07,0.74,0, 0,0,0,1)
