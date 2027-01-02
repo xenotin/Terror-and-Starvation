@@ -78,9 +78,10 @@
 /obj/item/proc/slings_in_cloak_slot()
 	return FALSE
 
-/// Any gun that goes on the back can be slung in the cloak slot too.
+/// Any gun that goes on the back can be slung in the cloak slot too. Handguns go on the hip, and have no sprite for this.
+/// The extra brackets matter: ITEM_SLOT_BACK is two flags joined without any, which made this TRUE for every gun.
 /obj/item/gun/ballistic/modern/slings_in_cloak_slot()
-	return !!(slot_flags & ITEM_SLOT_BACK)
+	return !!(slot_flags & (ITEM_SLOT_BACK))
 
 /obj/item/gun/ballistic/modern/can_shoot()
 	return !jammed && !!chambered?.BB

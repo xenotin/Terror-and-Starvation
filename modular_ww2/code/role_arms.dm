@@ -726,7 +726,7 @@ GLOBAL_LIST_INIT(ww2_unstamped_classes, list(
 
 /// Only ever fills an empty slot, so it can't push out a satchel.
 /mob/living/carbon/human/proc/ww2_wear_on_back(obj/item/thing)
-	if(!(thing.slot_flags & ITEM_SLOT_BACK))
+	if(!(thing.slot_flags & (ITEM_SLOT_BACK)))
 		return FALSE
 	for(var/slot in list(SLOT_BACK_L, SLOT_BACK_R))
 		if(equip_to_slot_if_possible(thing, slot, FALSE, TRUE, TRUE, TRUE, TRUE))

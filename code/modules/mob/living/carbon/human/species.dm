@@ -881,6 +881,8 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 			return equip_delay_self_check(I, H, bypass_equip_delay_self)
 		if(SLOT_CLOAK)
 			if(H.cloak)
+				if(!disable_warning && I.slings_in_cloak_slot())
+					to_chat(H, span_warning("[H.cloak] is in the way. I have to take it off first."))
 				return FALSE
 			if(I.slings_in_cloak_slot()) // a gun hangs over whatever we wear, so bulky armor is no obstacle
 				return equip_delay_self_check(I, H, bypass_equip_delay_self)
