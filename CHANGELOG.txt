@@ -11,6 +11,8 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  05:57  Ascendants' names glow in the words over people's heads too, and the whole
+         line moves: Zizo glitches, Graggar shakes, Matthios gleams, Baotha sways.
   05:55  The distortions from naming an Ascendant are much more subtle: about a
          third as strong, with only a light tint.
   05:53  Each Ascendant's name distorts your view in its own way for 3 seconds: Zizo

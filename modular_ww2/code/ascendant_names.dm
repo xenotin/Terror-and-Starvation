@@ -34,6 +34,33 @@ GLOBAL_LIST_INIT(ascendant_name_styles, list(
 		message = replacetext(message, get_ascendant_name_patterns()[god], "<span class='ascendant ascendant_[lowertext(god)]' style='font-weight:bold;[GLOB.ascendant_name_styles[god]]'>$1</span>")
 	return message
 
+/// The words over somebody's head can't move one by one like in the chat, so all of them do, for about two seconds. Each ends where it began.
+/datum/chatmessage/proc/move_like_ascendant(god)
+	switch(god)
+		if("Zizo") // jumps and fades in and out
+			animate(message, pixel_x = 2, time = 2, easing = JUMP_EASING, flags = ANIMATION_PARALLEL)
+			for(var/i in 1 to 4)
+				animate(pixel_x = rand(-3, 3), alpha = 70, time = 2, easing = JUMP_EASING)
+				animate(pixel_x = rand(-1, 1), alpha = 150, time = 3, easing = JUMP_EASING)
+			animate(pixel_x = 0, alpha = 150, time = 1)
+		if("Graggar") // shakes
+			animate(message, pixel_x = 1, time = 0.5, flags = ANIMATION_PARALLEL)
+			for(var/i in 1 to 18)
+				animate(pixel_x = -1, time = 0.5)
+				animate(pixel_x = 1, time = 0.5)
+			animate(pixel_x = 0, time = 0.5)
+		if("Matthios") // gleams
+			animate(message, color = "#ffe9a3", alpha = 255, time = 5, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			animate(color = "#ffffff", alpha = 150, time = 5, easing = SINE_EASING)
+			animate(color = "#ffe9a3", alpha = 255, time = 5, easing = SINE_EASING)
+			animate(color = "#ffffff", alpha = 150, time = 5, easing = SINE_EASING)
+		if("Baotha") // sways
+			animate(message, pixel_x = 3, time = 3, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			for(var/i in 1 to 2)
+				animate(pixel_x = -3, time = 5, easing = SINE_EASING)
+				animate(pixel_x = 3, time = 5, easing = SINE_EASING)
+			animate(pixel_x = 0, time = 3, easing = SINE_EASING)
+
 /// What wavers: floors, walls and everything standing on them. Not the screen's buttons.
 #define WAVERING_PLANES list(FLOOR_PLANE, WALL_PLANE, GAME_PLANE_LOWER, GAME_PLANE, GAME_PLANE_FOV_HIDDEN, GAME_PLANE_UPPER)
 
