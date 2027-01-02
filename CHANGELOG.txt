@@ -11,6 +11,8 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  08:13  Dye reaches every part of the scarves on the wardens' sacrificial helmets.
+         Dark red edges used to stay behind.
   07:51  Goblin plate has 340 integrity, down from 650.
   07:49  Pistols, slugs and other lighter rounds wear down sacrificial armor twice
          as fast. A cuirass breaks in 15 hits from a .44 instead of 30. Goblin plate
