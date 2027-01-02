@@ -10,6 +10,7 @@ Reinstall, Start. If that does not help, look for errors in the console.
 
 2027-01-02 (Saturday)
 
+  00:56  The entrenching tool sits in the hand properly from every side.
   00:37  Splints, from IS12: two sticks and a cloth. They take 3 seconds to put on
          an arm or leg and mend its fracture in 30. Remove them by clicking
          SPLINTED. A broken leg no longer drops you: you limp, and running can

@@ -26,6 +26,12 @@
 	if(folded && !heldclod)
 		icon_state = "[initial(icon_state)]_fold"
 
+/// Its sprite points the other way from the other shovels.
+/obj/item/rogueweapon/shovel/small/etool/getonmobprop(tag)
+	. = ..()
+	if(tag == "gen")
+		return list("shrink" = 0.6,"sx" = -1,"sy" = -5,"nx" = 6,"ny" = -2,"wx" = -4,"wy" = -4,"ex" = 5,"ey" = -5,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 94,"sturn" = 77,"wturn" = -70,"eturn" = 77,"nflip" = 0,"sflip" = 0,"wflip" = 8,"eflip" = 0)
+
 /obj/item/rogueweapon/shovel/small/etool/attack_self(mob/living/user)
 	if(heldclod)
 		tip_out(user)
