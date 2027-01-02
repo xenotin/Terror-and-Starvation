@@ -34,7 +34,7 @@
 
 	var/blast_radius = 2
 	var/impact_delay = 2 SECONDS
-	var/structural_damage = 1000
+	var/structural_damage = WW2_WRECK_ULTIMATE / 2 // doubled on impact
 	var/head_damage = 150
 	displayed_damage = 150
 

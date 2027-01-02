@@ -140,6 +140,7 @@
 	for(var/turf/T in range(effect_radius, center))
 		if(T == center)
 			continue
+		source_spell?.wreck(T, caster)
 		for(var/mob/living/L in T.contents)
 			if(L == caster)
 				continue

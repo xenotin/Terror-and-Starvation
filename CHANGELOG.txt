@@ -11,6 +11,10 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  03:54  Mages no longer start with a gun: Magocrat, Advisor, Laureate and Sojourner
+         lose theirs. Attack spells break walls, doors and structures: quick bolts
+         do 250, bigger spells 600 or 1000, ultimates 2500. A wooden door has 1000,
+         a stone wall 1800. Town machines are spared.
   03:39  Firearms are sold at the public SILVERFACE instead of the GOLDFACE, for the
          same prices. They are paid for from your nervelock account, never with
          coins. Every sale is logged with the buyer's real name, the firearm and its

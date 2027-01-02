@@ -71,6 +71,7 @@
 		return
 	for(var/turf/T in range(aoe_range, centerpoint))
 		new /obj/effect/temp_visual/kinetic_blast(T)
+		wreck(T, caster)
 		for(var/mob/living/L in T.contents)
 			if(L.anti_magic_check())
 				L.visible_message(span_warning("The gravity fades away around [L]!"))

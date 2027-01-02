@@ -44,7 +44,11 @@
 	return
 
 /turf/bullet_act(obj/projectile/P)
+	var/mob/shooter = P.firer
+	var/spell_damage = P.wreck_damage
 	. = ..()
+	if(spell_damage && istype(src, /turf/closed)) // modular_ww2: see spell_demolition.dm
+		spell_wreck(src, spell_damage, shooter, "with [P.name]")
 	if(. != BULLET_ACT_FORCE_PIERCE)
 //		. =  BULLET_ACT_TURF
 		testing("hitturf [src]")

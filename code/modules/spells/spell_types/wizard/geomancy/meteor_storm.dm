@@ -108,6 +108,7 @@
 			continue
 		S.take_damage_from(owner, direct_damage * 2, BRUTE, "blunt", cause = "with [name]")
 	T.take_damage(direct_damage * 2, BRUTE, "blunt")
+	wreck(T)
 	var/mob/living/carbon/human/caster = owner
 	var/static/list/random_zones = list(BODY_ZONE_HEAD, BODY_ZONE_CHEST, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM)
 	// Direct hit on impact tile
@@ -134,6 +135,7 @@
 	for(var/turf/aoe_turf in range(METEOR_SPLASH_RADIUS, T))
 		if(aoe_turf == T)
 			continue
+		wreck(aoe_turf, owner, 0.33)
 		for(var/mob/living/L in aoe_turf.contents)
 			if(L.anti_magic_check())
 				continue

@@ -98,6 +98,8 @@
 	to_fire.source_spell = src
 	if(to_fire.mage_damage && user.client) // modular_ww2: see spellpower.dm
 		to_fire.damage = to_fire.mage_damage
+	if(wreck_damage && user.client) // modular_ww2: see spell_demolition.dm
+		to_fire.wreck_damage = get_projectile_wreck(to_fire)
 
 	// Propagate spell impact intensity to the projectile
 	if(istype(to_fire, /obj/projectile/magic))

@@ -73,6 +73,7 @@
 
 /datum/action/cooldown/spell/gravity/proc/gravity_crush(turf/T)
 	new /obj/effect/temp_visual/gravity(T)
+	wreck(T)
 	for(var/mob/living/L in T.contents)
 		if(L.anti_magic_check())
 			L.visible_message(span_warning("The gravity fades away around [L]!"))

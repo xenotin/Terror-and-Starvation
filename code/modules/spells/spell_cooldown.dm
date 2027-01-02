@@ -1734,6 +1734,8 @@
 	// Damage display for non-projectile spells that opt in
 	if(displayed_damage > 0)
 		stats += span_info("Damage: [displayed_damage]")
+	if(wreck_damage > 0)
+		stats += span_info("Damage to walls and structures: [wreck_damage]")
 
 	return stats
 

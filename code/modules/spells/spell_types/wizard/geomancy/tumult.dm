@@ -173,6 +173,7 @@
 	for(var/turf/struct_turf in get_hear(1, T))
 		for(var/obj/structure/S in struct_turf)
 			S.take_damage_from(caster, erupt_direct, BRUTE, "blunt", cause = "with [name]")
+		wreck(struct_turf, caster)
 
 	new /obj/effect/temp_visual/kinetic_blast(T)
 	var/obj/structure/earthen_pillar/pillar = new(T)
@@ -340,6 +341,7 @@
 		for(var/obj/structure/S in obstacle)
 			if(S.density)
 				S.take_damage_from(H, crash_structure_damage, BRUTE, "blunt", cause = "with [name]")
+		wreck(obstacle, H)
 	if(!from)
 		return
 	new /obj/effect/temp_visual/spell_impact(from, spell_color, SPELL_IMPACT_MEDIUM)

@@ -286,6 +286,8 @@
 	for(var/obj/structure/S in T)
 		S.take_damage_from(owner, dmg, BRUTE, "blunt", TRUE, cause = "with [name]")
 		hit_any = TRUE
+	if(wreck_damage && !path_blocked(get_pattern_origin(owner), T)) // modular_ww2: see spell_demolition.dm
+		wreck(T)
 	if(hit_any)
 		if(spell_impact_intensity != SPELL_IMPACT_NONE)
 			new /obj/effect/temp_visual/spell_impact(T, spell_color, spell_impact_intensity)

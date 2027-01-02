@@ -100,6 +100,7 @@
 	B.frag_damage = frag_damage
 	B.pillar_lifetime = pillar_lifetime
 	B.firer = H
+	B.wreck_damage = wreck_damage
 	B.preparePixelProjectile(aim, H)
 	B.fire()
 
@@ -121,6 +122,7 @@
 	new /obj/effect/temp_visual/spell_impact(target, spell_color, SPELL_IMPACT_HIGH)
 	for(var/obj/structure/S in target)
 		S.take_damage_from(H, drop_damage * 2, BRUTE, "blunt", cause = "with [name]")
+	wreck(target, H)
 	for(var/mob/living/L in target)
 		strike_mob(H, L, drop_damage)
 	for(var/turf/T in range(1, target))

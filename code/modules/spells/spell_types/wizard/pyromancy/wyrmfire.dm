@@ -131,12 +131,13 @@
 				if(ismob(A))
 					continue
 				A.fire_act()
-		if(structural_damage > 0)
+		var/wall_damage = wreck_damage ? max(structural_damage, wreck_splash) : structural_damage // modular_ww2: see spell_demolition.dm
+		if(wall_damage > 0)
 			for(var/obj/structure/damaged in view(struct_radius, epicenter))
 				if(!istype(damaged, /obj/structure/flora/newbranch))
-					damaged.take_damage_from(ismob(firer) ? firer : null, structural_damage, BRUTE, "blunt", 1, cause = "with [format_text(name)]")
+					damaged.take_damage_from(ismob(firer) ? firer : null, wall_damage, BRUTE, "blunt", 1, cause = "with [format_text(name)]")
 			for(var/turf/closed/wall/damagedwalls in view(struct_radius, epicenter))
-				damagedwalls.take_damage(structural_damage, BRUTE, "blunt", 1)
+				damagedwalls.take_damage(wall_damage, BRUTE, "blunt", 1)
 
 	return TRUE
 
@@ -245,6 +246,7 @@
 		T.fire_act()
 		for(var/atom/A in T)
 			A.fire_act()
+		spell_wreck(T, WW2_WRECK_HEAVY, caster, "with Pillar of Flame")
 		for(var/mob/living/L in T)
 			if(L.stat == DEAD)
 				continue

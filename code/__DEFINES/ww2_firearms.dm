@@ -35,6 +35,12 @@
 #define WW2_SPELL_PIERCING (35 * WW2_PIERCING_MULT)
 /// Creatures that use the same spells as players deal this share of the damage.
 #define WW2_SPELL_CREATURE_MULT 0.67
+/// What a mage's attack spell does to walls, doors and structures, by tier. See modular_ww2/code/spell_demolition.dm.
+/// For scale: windows have 200, doors 1000, wooden walls 1100, stone walls 1800, brick 2000, iron gates 5000.
+#define WW2_WRECK_LIGHT 250
+#define WW2_WRECK_MAJOR 600
+#define WW2_WRECK_HEAVY 1000
+#define WW2_WRECK_ULTIMATE 2500
 /// Integrity of each piece of an Arrow Ward or Arcyne Fortress. It was 120, little more than one rifle round.
 #define WW2_ARROW_WARD_INTEGRITY 10000
 

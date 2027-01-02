@@ -66,6 +66,7 @@
 /datum/action/cooldown/spell/crush/proc/crush_strike(turf/T, mob/living/carbon/human/caster)
 	new /obj/effect/temp_visual/gravity(T)
 	playsound(T, 'sound/magic/repulse.ogg', 100, TRUE, soundping = FALSE)
+	wreck(T, caster)
 	for(var/mob/living/L in T.contents)
 		if(L.anti_magic_check())
 			L.visible_message(span_warning("The gravity fades away around [L]!"))

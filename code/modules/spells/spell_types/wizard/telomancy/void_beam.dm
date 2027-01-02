@@ -137,6 +137,9 @@
 /proc/void_beam_detonate(list/turf/line, mob/living/carbon/human/caster, turf/origin, beam_dir, damage = 35, push_dist = 1, expose_dur = 6 SECONDS, datum/action/cooldown/spell/guard_source, spell_name = "Void Beam")
 	if(caster)
 		caster.remove_movespeed_modifier(VOID_BEAM_SLOWDOWN_ID)
+	var/turf/stopped_by = get_step(length(line) ? line[length(line)] : origin, beam_dir)
+	if(stopped_by?.density && !QDELETED(guard_source))
+		guard_source.wreck(stopped_by, caster) // it ends at a wall
 	if(!length(line))
 		return
 
@@ -157,6 +160,8 @@
 
 		for(var/obj/structure/S in T)
 			S.take_damage_from(caster, damage, BRUTE, "blunt", FALSE, cause = "with [spell_name]")
+		if(!QDELETED(guard_source))
+			guard_source.wreck(T, caster)
 
 		for(var/mob/living/L in T.contents)
 			if(L in struck)

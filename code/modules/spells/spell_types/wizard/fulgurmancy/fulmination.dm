@@ -124,6 +124,7 @@
 	for(var/atom/A in T.contents)
 		if(!ismob(A))
 			A.fire_act()
+	wreck(T)
 	var/mob/living/carbon/human/caster = owner
 	var/target_zone = caster?.zone_selected || pick(BODY_ZONE_HEAD, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM)
 	for(var/mob/living/L in T.contents)
@@ -167,6 +168,8 @@
 		for(var/atom/A in T.contents)
 			if(!ismob(A))
 				A.fire_act()
+		if(!QDELETED(guard_source))
+			guard_source.wreck(T, caster)
 		for(var/mob/living/L in T.contents)
 			if(L.anti_magic_check())
 				L.visible_message(span_warning("The lightning fades away around [L]!"))

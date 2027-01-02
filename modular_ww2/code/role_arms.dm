@@ -3,6 +3,7 @@
  *
  * Both run at the end of /datum/advclass/proc/equipme(), on top of whatever the class already gives.
  * To change a role, edit the lists here; the job files don't need touching.
+ * Any class that comes with mage aspects gets no gun, whatever its job.
  */
 
 /// Starting firearms skill by job title. Anyone not listed gets WW2_DEFAULT_FIREARMS. Never lowers what a class already has.
@@ -611,6 +612,8 @@ GLOBAL_LIST_INIT(ww2_unstamped_classes, list(
 	if(role_class?.type in GLOB.ww2_gunless_classes)
 		return
 	ww2_teach_firearms()
+	if(length(role_class?.subclass_mage_aspects)) // mages have their spells
+		return
 	if(ww2_issued || !mind)
 		return
 	var/datum/ww2_issue/chosen

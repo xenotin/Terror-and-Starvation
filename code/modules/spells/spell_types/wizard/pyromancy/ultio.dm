@@ -78,6 +78,7 @@
 		if(ismob(A))
 			continue
 		A.fire_act()
+	wreck(target_turf)
 
 	for(var/mob/living/L in target_turf)
 		if(L.anti_magic_check())

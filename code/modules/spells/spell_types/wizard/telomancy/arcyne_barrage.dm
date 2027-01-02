@@ -115,6 +115,7 @@
 /datum/action/cooldown/spell/projectile/arcyne_barrage/proc/fire_barrage_bolt(mob/living/carbon/human/H, angle)
 	var/obj/projectile/magic/arcyne_barrage_bolt/bolt = new(get_turf(H))
 	bolt.firer = H
+	bolt.wreck_damage = wreck_damage
 	bolt.fired_from = get_turf(H)
 	bolt.def_zone = BODY_ZONE_CHEST
 	bolt.spell_impact_intensity = SPELL_IMPACT_MEDIUM

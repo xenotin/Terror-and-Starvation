@@ -309,7 +309,11 @@
 
 /obj/structure/bullet_act(obj/projectile/P)
 	var/forcing = begin_forcing(ismob(P.firer) ? P.firer : null, "with [format_text(P.name)]")
+	var/mob/shooter = P.firer
+	var/spell_damage = P.wreck_damage
 	. = ..()
+	if(spell_damage && ismob(shooter) && shooter.client) // modular_ww2: see spell_demolition.dm
+		spell_wreck_structure(spell_damage, shooter, "with [format_text(P.name)]")
 	if(forcing)
 		end_forcing()
 
