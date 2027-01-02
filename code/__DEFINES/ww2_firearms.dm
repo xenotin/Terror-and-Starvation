@@ -181,6 +181,8 @@
 #define WW2_SOUND_HELMET_HIT list('modular_ww2/sound/is12/helmhit1.ogg', 'modular_ww2/sound/is12/helmhit2.ogg', 'modular_ww2/sound/is12/helmhit3.ogg', 'modular_ww2/sound/is12/helmhit4.ogg', 'modular_ww2/sound/is12/helmhit5.ogg')
 /// Bullets striking steel or better anywhere else.
 #define WW2_SOUND_BODY_ARMOR_HIT list('modular_ww2/sound/is12/armorhit1.ogg', 'modular_ww2/sound/is12/armorhit2.ogg', 'modular_ww2/sound/is12/armorhit3.ogg', 'modular_ww2/sound/is12/armorhit4.ogg', 'sound/combat/hits/armor/plate_blunt (1).ogg', 'sound/combat/hits/armor/plate_blunt (2).ogg', 'sound/combat/hits/armor/plate_blunt (3).ogg')
+/// Taking a gun in hand.
+#define WW2_SOUND_GUN_GRAB list('modular_ww2/sound/is12/gunpickup1.ogg', 'modular_ww2/sound/is12/gunpickup2.ogg', 'modular_ww2/sound/is12/gunpickup3.ogg')
 /// Bullets passing close to a player.
 #define WW2_SOUND_NEAR_MISS list('modular_ww2/sound/is12/miss1.ogg', 'modular_ww2/sound/is12/miss2.ogg', 'modular_ww2/sound/is12/miss3.ogg', 'modular_ww2/sound/is12/miss4.ogg')
 /// Bullets striking a body, or anything softer than steel.

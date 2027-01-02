@@ -3985,6 +3985,7 @@
 #include "modular_ww2\code\guns\automatic_fire.dm"
 #include "modular_ww2\code\guns\gun_effects.dm"
 #include "modular_ww2\code\guns\hand_swap.dm"
+#include "modular_ww2\code\guns\handling.dm"
 #include "modular_ww2\code\guns\intents.dm"
 #include "modular_ww2\code\guns\jamming.dm"
 #include "modular_ww2\code\guns\marksmanship.dm"
