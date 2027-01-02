@@ -1,4 +1,5 @@
-// Saying the name of an Ascendant out loud: the world turns strange before the speaker's eyes, and the name burns in everyone's chat.
+// Saying the name of an Ascendant out loud: the name burns in everyone's chat, and the world turns strange before the speaker's eyes if they follow the Ten.
+// Psydonites hear all four in the same blood red, since they are all enemies of Psydon.
 
 /// Each Ascendant's name and how it looks in the chat. The animations are in tgui/packages/tgui-panel/styles/tgchat/chat-dark.scss.
 GLOBAL_LIST_INIT(ascendant_name_styles, list(
@@ -26,12 +27,17 @@ GLOBAL_LIST_INIT(ascendant_name_styles, list(
 			first = position
 			. = god
 
+/// Whose colors and movement this god's name takes for the listener.
+/proc/ascendant_style_for(god, mob/living/listener)
+	return (isliving(listener) && istype(listener.patron, /datum/patron/old_god)) ? "Graggar" : god
+
 /// Dresses up every Ascendant's name in a message that is ready for the chat. Speech in a language the listener doesn't know is garbled by now, names and all.
-/proc/mark_ascendant_names(message)
+/proc/mark_ascendant_names(message, mob/listener)
 	for(var/god in GLOB.ascendant_name_styles)
 		if(!findtext(message, god))
 			continue
-		message = replacetext(message, get_ascendant_name_patterns()[god], "<span class='ascendant ascendant_[lowertext(god)]' style='font-weight:bold;[GLOB.ascendant_name_styles[god]]'>$1</span>")
+		var/style = ascendant_style_for(god, listener)
+		message = replacetext(message, get_ascendant_name_patterns()[god], "<span class='ascendant ascendant_[lowertext(style)]' style='font-weight:bold;[GLOB.ascendant_name_styles[style]]'>$1</span>")
 	return message
 
 /// The words over somebody's head can't move one by one like in the chat, so all of them do, for about two seconds. Each ends where it began.
@@ -66,6 +72,10 @@ GLOBAL_LIST_INIT(ascendant_name_styles, list(
 
 /// Leaves every color as it is. The tints below start from this and go back to it.
 #define NO_TINT list(1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1)
+
+/// Only followers of the Ten are shaken by naming an Ascendant.
+/mob/living/proc/dreads_ascendants()
+	return istype(patron, /datum/patron/divine)
 
 /// The world turns strange for this mob alone, in the manner of the Ascendant they named. Starts over if it already has.
 /mob/proc/waver_world(god)
