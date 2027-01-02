@@ -1,5 +1,5 @@
 // The names of the gods, said out loud, have a look of their own in the chat and in the words over the speaker's head.
-// Naming an Ascendant also turns the world strange before the speaker's eyes, if they follow the Ten. Naming one of the Ten never does.
+// Naming an Ascendant also turns the world strange before the speaker's eyes, if they follow the Ten. Naming Psydon or one of the Ten never does.
 // Psydonites hear all four Ascendants in the same blood red, since they are all enemies of Psydon.
 
 /// How each god's name looks in the chat. The animations are in tgui/packages/tgui-panel/styles/tgchat/chat-dark.scss.
@@ -9,6 +9,7 @@ GLOBAL_LIST_INIT(god_name_styles, list(
 	"Graggar" = "color:#ff2a1a;text-shadow:0 0 4px #a30000,0 0 9px #5c0000;",
 	"Matthios" = "color:#ffd24a;text-shadow:0 0 4px #c98a00,0 0 9px #6b4700;",
 	"Baotha" = "color:#ff6ad5;text-shadow:0 0 4px #d1149a,0 0 9px #7a005a;",
+	"Psydon" = "color:#f4faff;text-shadow:0 0 4px #a8d8ff,0 0 10px #3f9bff;",
 	// The Ten
 	"Astrata" = "color:#fff3c4;text-shadow:0 0 4px #ffb347,0 0 9px #e07b00;",
 	"Noc" = "color:#b9ccff;text-shadow:0 0 4px #5a78d6,0 0 9px #24357a;",
@@ -85,7 +86,11 @@ GLOBAL_LIST_INIT(ascendant_names, list("Zizo", "Graggar", "Matthios", "Baotha"))
 				animate(pixel_x = -3, time = 5, easing = SINE_EASING)
 				animate(pixel_x = 3, time = 5, easing = SINE_EASING)
 			animate(pixel_x = 0, time = 3, easing = SINE_EASING)
-		// The Ten are gentler
+		// Psydon and the Ten are gentler
+		if("Psydon") // like Astrata, but brighter and slower to fade
+			animate(message, pixel_y = rest + 3, color = "#d6ecff", alpha = 255, time = 8, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
+			animate(alpha = 255, time = 4)
+			animate(pixel_y = rest, color = "#ffffff", alpha = 150, time = 10, easing = SINE_EASING)
 		if("Astrata") // rises and brightens like the sun
 			animate(message, pixel_y = rest + 3, color = "#fff0b8", alpha = 255, time = 9, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
 			animate(pixel_y = rest, color = "#ffffff", alpha = 150, time = 9, easing = SINE_EASING)
