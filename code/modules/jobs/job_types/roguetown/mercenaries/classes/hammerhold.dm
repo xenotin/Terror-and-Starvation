@@ -1,5 +1,5 @@
 /datum/advclass/mercenary/hammerhold
-	name = "Hammerholdian Privateer"
+	name = "Hammerhold Marine"
 	tutorial = "You are one of many upstarts from Hammerhold, who sailed from the coastal citadel of Danheim to the northern beaches of Ferentia in search of a more... honest means of profit than the Sea Raiders of infamy."
 	allowed_sexes = list(MALE, FEMALE)
 
@@ -129,7 +129,7 @@
 	H.merctype = 1
 
 /datum/advclass/mercenary/hammerhold_heavy
-	name = "Fjall Járnklæddur"
+	name = "Ironclad Shock Trooper"
 	tutorial = "Even within the Northern Empty, few bear witness to the Horned Visages of the Járnklæddur; Ironclad warriors who stand against the undead armies that rise out of the 'Red Blizzard' from even further north. Those who do not have the blessing of the Iskarn Shamans within the Northern Empty oft-seek the protection of the Járnklæddur, despite their steep costs."
 	allowed_sexes = list(MALE, FEMALE)
 

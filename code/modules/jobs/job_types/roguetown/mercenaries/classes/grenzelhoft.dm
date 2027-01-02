@@ -1,5 +1,5 @@
 /datum/advclass/mercenary/grenzelhoft
-	name = "Doppelsoldner"
+	name = "Sturmtruppen"
 	tutorial = "You are a Doppelsöldner - \"Double-pay Mercenary\" - an experienced frontline swordsman trained by the Zenitstadt fencing guild."
 	allowed_sexes = list(MALE, FEMALE)
 	allowed_races = RACES_ALL_KINDS
@@ -68,7 +68,7 @@
 	H.merctype = 7
 
 /datum/advclass/mercenary/grenzelhoft/halberdier
-	name = "Hellebardier"
+	name = "Landser"
 	tutorial = "You're an experienced soldier skilled in the use of polearms and axes. Your equals make up the bulk of the mercenary guild's forces."
 	outfit = /datum/outfit/job/roguetown/mercenary/grenzelhoft_halberdier
 	traits_applied = list(TRAIT_HEAVYARMOR, TRAIT_STEELHEARTED)
@@ -196,7 +196,7 @@
 	H.merctype = 7
 
 /datum/advclass/mercenary/grenzelhoft/mage
-	name = "Gefechtsgelehrter"
+	name = "Artillery Scholar"
 	tutorial = "You are a Gefechtsgelehrter - \"Combat Scholar\" - An experienced Zauberer hailing from the prestigious Celestial Academy, your fellow alumni may have pursued summoning, enchantments or similar academical ventures. But you? You studied siegecraft. And you got damn good at it too."
 	allowed_sexes = list(MALE, FEMALE)
 	allowed_races = RACES_ALL_KINDS

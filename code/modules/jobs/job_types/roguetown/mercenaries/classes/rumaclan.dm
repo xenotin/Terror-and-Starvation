@@ -1,5 +1,5 @@
 /datum/advclass/mercenary/rumaclan
-	name = "Ruma Clan Gun-in"
+	name = "Ruma Swordsman"
 	tutorial = "A swordfighter from a band of Kazengite foreigners. The Ruma Clan were outcasts from the Xinyi Dynasty, believed to be associated with the rebels at the time. The clan departed to avoid repercussion. It is no organized group of soldiers, but rather a loose collection of experienced fighters."
 	allowed_sexes = list(MALE, FEMALE)
 	allowed_races = ALL_BUT_BLOODLESS_DWARF //no dwarf sprites
@@ -74,7 +74,7 @@
 				shirt = /obj/item/clothing/suit/roguetown/armor/manual/meditation/chest/easttats/ruma //light brigadine.
 
 /datum/advclass/mercenary/rumaclan/sasu
-	name = "Ruma Clan Sasu"
+	name = "Ruma Bowman"
 	tutorial = "An archer from a band of Kazengite foreigners. The Ruma Clan were outcasts from the Xinyi Dynasty, believed to be associated with the rebels at the time. The clan departed to avoid repercussion. It is no organized group of soldiers, but rather a loose collection of experienced fighters."
 	outfit = /datum/outfit/job/roguetown/mercenary/rumaclan_sasu
 	subclass_stats = list(

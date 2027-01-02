@@ -410,7 +410,7 @@
 			data += "<div style='margin: 10px 0;'>"
 			if(strongest)
 				data += get_headshot_icon(strongest)
-				data += "<div style='margin: 10px 0;'><font color='#e6a962'>[strongest.real_name]</font><br><i>[strongest.job]</i><br>(with <font color='#bd1717'>[strongest.STASTR] strength</font>)</div>"
+				data += "<div style='margin: 10px 0;'><font color='#e6a962'>[strongest.real_name]</font><br><i>[shown_role_name(strongest.job)]</i><br>(with <font color='#bd1717'>[strongest.STASTR] strength</font>)</div>"
 			else
 				data += "Nobody"
 			data += "</div>"
@@ -421,7 +421,7 @@
 			data += "<div style='margin: 10px 0;'>"
 			if(fastest)
 				data += get_headshot_icon(fastest)
-				data += "<div style='margin: 10px 0;'><font color='#e6a962'>[fastest.real_name]</font><br><i>[fastest.job]</i><br>(with <font color='#54d6c2'>[fastest.STASPD] speed</font>)</div>"
+				data += "<div style='margin: 10px 0;'><font color='#e6a962'>[fastest.real_name]</font><br><i>[shown_role_name(fastest.job)]</i><br>(with <font color='#54d6c2'>[fastest.STASPD] speed</font>)</div>"
 			else
 				data += "Nobody"
 			data += "</div>"
@@ -435,7 +435,7 @@
 			data += "<div style='margin: 10px 0;'>"
 			if(wisest)
 				data += get_headshot_icon(wisest)
-				data += "<div style='margin: 10px 0;'><font color='#e6a962'>[wisest.real_name]</font><br><i>[wisest.job]</i><br>(with <font color='#5eb6e6'>[wisest.STAINT] intelligence</font>)</div>"
+				data += "<div style='margin: 10px 0;'><font color='#e6a962'>[wisest.real_name]</font><br><i>[shown_role_name(wisest.job)]</i><br>(with <font color='#5eb6e6'>[wisest.STAINT] intelligence</font>)</div>"
 			else
 				data += "Nobody"
 			data += "</div>"
@@ -446,7 +446,7 @@
 			data += "<div style='margin: 10px 0;'>"
 			if(dumbest)
 				data += get_headshot_icon(dumbest)
-				data += "<div style='margin: 10px 0;'><font color='#e6a962'>[dumbest.real_name]</font><br><i>[dumbest.job]</i><br>(with <font color='#e67e22'>[dumbest.STAINT] intelligence</font>)</div>"
+				data += "<div style='margin: 10px 0;'><font color='#e6a962'>[dumbest.real_name]</font><br><i>[shown_role_name(dumbest.job)]</i><br>(with <font color='#e67e22'>[dumbest.STAINT] intelligence</font>)</div>"
 			else
 				data += "Nobody"
 			data += "</div>"
@@ -460,7 +460,7 @@
 			data += "<div style='margin: 10px 0;'>"
 			if(richest)
 				data += get_headshot_icon(richest)
-				data += "<div style='margin: 10px 0;'><font color='#e6a962'>[richest.real_name]</font><br><i>[richest.job]</i><br>(with <font color='#d8dd90'>[get_mammons_in_atom(richest)] mammons</font>)</div>"
+				data += "<div style='margin: 10px 0;'><font color='#e6a962'>[richest.real_name]</font><br><i>[shown_role_name(richest.job)]</i><br>(with <font color='#d8dd90'>[get_mammons_in_atom(richest)] mammons</font>)</div>"
 			else
 				data += "Nobody"
 			data += "</div>"
@@ -471,7 +471,7 @@
 			data += "<div style='margin: 10px 0;'>"
 			if(slowest)
 				data += get_headshot_icon(slowest)
-				data += "<div style='margin: 10px 0;'><font color='#e6a962'>[slowest.real_name]</font><br><i>[slowest.job]</i><br>(with <font color='#a569bd'>[slowest.STASPD] speed</font>)</div>"
+				data += "<div style='margin: 10px 0;'><font color='#e6a962'>[slowest.real_name]</font><br><i>[shown_role_name(slowest.job)]</i><br>(with <font color='#a569bd'>[slowest.STASPD] speed</font>)</div>"
 			else
 				data += "Nobody"
 			data += "</div>"
@@ -485,7 +485,7 @@
 			data += "<div style='margin: 10px 0;'>"
 			if(luckiest)
 				data += get_headshot_icon(luckiest)
-				data += "<div style='margin: 10px 0;'><font color='#e6a962'>[luckiest.real_name]</font><br><i>[luckiest.job]</i><br>(with <font color='#54d666'>[luckiest.STALUC] luck</font>)</div>"
+				data += "<div style='margin: 10px 0;'><font color='#e6a962'>[luckiest.real_name]</font><br><i>[shown_role_name(luckiest.job)]</i><br>(with <font color='#54d666'>[luckiest.STALUC] luck</font>)</div>"
 			else
 				data += "Nobody"
 			data += "</div>"
@@ -496,7 +496,7 @@
 			data += "<div style='margin: 10px 0;'>"
 			if(unluckiest)
 				data += get_headshot_icon(unluckiest)
-				data += "<div style='margin: 10px 0;'><font color='#e6a962'>[unluckiest.real_name]</font><br><i>[unluckiest.job]</i><br>(with <font color='#e74c3c'>[unluckiest.STALUC] luck</font>)</div>"
+				data += "<div style='margin: 10px 0;'><font color='#e6a962'>[unluckiest.real_name]</font><br><i>[shown_role_name(unluckiest.job)]</i><br>(with <font color='#e74c3c'>[unluckiest.STALUC] luck</font>)</div>"
 			else
 				data += "Nobody"
 			data += "</div>"
@@ -589,7 +589,7 @@
 						if(mind.special_role)
 							jobtext = " the <b>[mind.special_role]</b>"
 						else if(mind.assigned_role && mind.current)
-							jobtext = " the <b>[mind.assigned_role]</b>"
+							jobtext = " the <b>[shown_role_name(mind.assigned_role)]</b>"
 						var/usede = get_display_ckey(mind.key)
 						data += "<b>[usede]</b> was <span style='color:#e6a962'><b>[mind.name]</b>[jobtext]</span> and "
 						if(mind.current.stat == DEAD)
@@ -665,7 +665,7 @@
 							if(member.special_role)
 								jobtext = " the <b>[member.special_role]</b>"
 							else if(member.assigned_role && member.current)
-								jobtext = " the <b>[member.assigned_role]</b>"
+								jobtext = " the <b>[shown_role_name(member.assigned_role)]</b>"
 							var/usede = get_display_ckey(member.key)
 							data += "<b>[usede]</b> was <span style='color:#e6a962'><b>[member.name]</b>[jobtext]</span> and "
 							if(member.current.stat == DEAD)
@@ -715,7 +715,7 @@
 						if(A.owner.special_role)
 							jobtext = " the <b>[A.owner.special_role]</b>"
 						else if(A.owner.assigned_role && A.owner.current)
-							jobtext = " the <b>[A.owner.assigned_role]</b>"
+							jobtext = " the <b>[shown_role_name(A.owner.assigned_role)]</b>"
 						var/usede = get_display_ckey(A.owner.key)
 						data += "<b>[usede]</b> was <span style='color:#e6a962'><b>[A.owner.name]</b>[jobtext]</span> and "
 						if(A.owner.current.stat == DEAD)

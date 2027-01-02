@@ -1,5 +1,5 @@
 /datum/advclass/mercenary/hangyaku
-	name = "Hangyaku-Kouken"
+	name = "Disgraced Officer"
 	tutorial = "Rebel. Outlaw. Failure. Once, you served the upper echelons of Kazengun society as more than just a 'knight'- you were a champion, a beacon of virtue, a legend in the making. Now you wander distant Psydonia, seeking a fresh start... or fresh coin, at least."
 	allowed_sexes = list(MALE, FEMALE)
 	allowed_races = RACES_NO_CONSTRUCT //do they have constructs in kazengun?
@@ -102,7 +102,7 @@
 			H.equip_to_slot_or_del(new /obj/item/clothing/mask/rogue/facemask/steel/kazengun, SLOT_WEAR_MASK, TRUE)
 
 /datum/advclass/mercenary/chonin
-	name = "Hangyaku-Chonin"
+	name = "Kazengun Conscript"
 	tutorial = "Once, you were a farmer, a miner, a seamstress, a commoner. Now the sword is your plow and war your field. You've hammered your scythes into spears and recast your knives into swords. Past the door, your daimyo is calling - and destiny awaits."
 	allowed_sexes = list(MALE, FEMALE)
 	allowed_races = ALL //do they have constructs in kazengun?

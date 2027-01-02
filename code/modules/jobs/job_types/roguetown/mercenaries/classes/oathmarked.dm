@@ -10,7 +10,7 @@
 //The Oathmarked are an ancient order of drakian, dedicated to serving nobility and eradicating that which would destroy the natural order of Astrata's tyranny.
 //These guys are in need of actual sprites, too, aside from that. Otherwise, they're probably fine. I guess.
 /datum/advclass/mercenary/oathmarked
-	name = "Oathmarked Sentinel"
+	name = "Oathmarked Picket"
 	tutorial = "You're a sentinel of the Oathmarked. Trained in use of your order's unique polearms and plate wearing."
 	allowed_sexes = list(MALE, FEMALE)
 	allowed_races = list(
@@ -74,7 +74,7 @@
 	H.dna.species.soundpack_m = new /datum/voicepack/male/knight()
 
 /datum/advclass/mercenary/oathmarked/executor
-	name = "Oathmarked Executor"
+	name = "Oathmarked Executioner"
 	tutorial = "You're an executor of the Oathmarked. Trained in use of your order's unique swords and plate wearing."
 	outfit = /datum/outfit/job/roguetown/mercenary/oathmarked/executor
 	subclass_stats = list(//8 stat spread. Very strong. +1CON/WILL from their ring.

@@ -53,6 +53,7 @@ SUBSYSTEM_DEF(job)
 			continue
 		if(!job.config_check())
 			continue
+		job.take_ww2_name() // modular_ww2/code/role_names.dm
 		occupations += job
 		name_occupations[job.title] = job
 		type_occupations[J] = job

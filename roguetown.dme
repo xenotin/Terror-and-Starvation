@@ -3955,6 +3955,7 @@
 #include "modular_ww2\code\requisition.dm"
 #include "modular_ww2\code\robots.dm"
 #include "modular_ww2\code\role_arms.dm"
+#include "modular_ww2\code\role_names.dm"
 #include "modular_ww2\code\tax_stamp.dm"
 #include "modular_ww2\code\testing.dm"
 #include "modular_ww2\code\splint.dm"

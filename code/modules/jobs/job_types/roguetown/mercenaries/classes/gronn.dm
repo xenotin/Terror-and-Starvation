@@ -1,5 +1,5 @@
 /datum/advclass/mercenary/gronn/warrior
-	name = "Gronnic Nöküd"
+	name = "Steppe Rider"
 	tutorial = "A former raider of the Gronnic steppes, you have decided to leave your past behind, whether to escape your former life, or seek new opportunities; \
 	To your employers, you merely call yourself Nöküd - a warrior - nothing more, nothing less. \
 	You only hope that your looted equipment and crudely-assembled armor will be enough to keep you alive in the battles to come."
@@ -169,7 +169,7 @@
 	H.merctype = 19
 
 /datum/advclass/mercenary/gronn/heavy
-	name = "Kheshig Bahadur"
+	name = "Steppe Cuirassier"
 	tutorial = "You are a member of the Kheshig: An order of proven warriors trained and sent out from Gronn to bring glory to the realm - at least, you are in name; \
 	in truth, you were merely a Gronnic raider, now taking the guise of a sellsword to avoid your past misdeeds. \
 	The cobbled-together and stolen armaments you bear may arouse suspicion from educated observers, but your employers seem conveniently oblivious - perhaps they prefer not to know the truth."

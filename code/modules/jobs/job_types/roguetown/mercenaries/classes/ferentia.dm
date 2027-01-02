@@ -8,7 +8,7 @@
 
 
 /datum/advclass/mercenary/ferentia
-	name = "Sellknight"
+	name = "Cashiered Officer"
 	tutorial = "Combat experience and skill doesn't pay for lodging, mammons do. A knight only in appearance, you took to the mercenary guild to sell your services as sword-toting muscle to the highest bidder."
 	allowed_sexes = list(MALE, FEMALE)
 	allowed_races = RACES_ALL_KINDS
@@ -130,7 +130,7 @@
 	H.merctype = 17
 
 /datum/advclass/mercenary/ferentia/sellspear
-	name = "Sellspear"
+	name = "Hired Infantryman"
 	tutorial = "Faceless and numerous, the mercenary guild is occupied by many of your ilk. Maille and polearms are as easily used by the unskilled as they are effective."
 	outfit = /datum/outfit/job/roguetown/mercenary/ferentia_sellspear
 	traits_applied = list(TRAIT_MEDIUMARMOR)
@@ -208,7 +208,7 @@
 	H.merctype = 17
 
 /datum/advclass/mercenary/ferentia/sellblade
-	name = "Sellblade"
+	name = "Trench Knife"
 	tutorial = "An expert with a blade and nimble on your feet, those of your ability are something of a rare sight in the mercenary guild. Nevertheless effective at accomplishing the dirty work of others as you merge with the shadows, striking fast and deadly."
 	outfit = /datum/outfit/job/roguetown/mercenary/ferentia_sellblade
 	subclass_languages = list(/datum/language/thievescant)
@@ -283,7 +283,7 @@
 	H.merctype = 17
 
 /datum/advclass/mercenary/ferentia/thug
-	name = "Hired Thug"
+	name = "Company Bruiser"
 	tutorial = "The mercenary guild is teeming with corn-fed brutes looking to make mammons off the only thing they're good at - while simple-minded describes you best, you possess brute strength and a heavy club. Sometimes that's all you need to solve problems in lyfe."
 	outfit = /datum/outfit/job/roguetown/mercenary/ferentia_thug
 	subclass_languages = list(/datum/language/thievescant)
@@ -364,7 +364,7 @@
 	H.merctype = 17
 
 /datum/advclass/mercenary/ferentia/crossbowman
-	name = "Light Rifleman"
+	name = "Contract Rifleman"
 	extra_context = "This subclass starts with an 'Order' bolt-action rifle (7.62mmR) and an ammo pouch."
 	tutorial = "Once a member of a guard mayhaps - you recieved training in bludgeons and rifles, providing a simple yet effective ranged service to the mercenary guild."
 	outfit = /datum/outfit/job/roguetown/mercenary/ferentia_crossbowman
@@ -433,7 +433,7 @@
 	H.merctype = 17
 
 /datum/advclass/mercenary/ferentia/longbowman
-	name = "Longbowman"
+	name = "Poacher-Scout"
 	tutorial = "You've trained since you were young with a bow hunting game in the forest. You know the woods like you know the vitals of a wild saiga. In the mercenary guild, it's not hard to think of a brigand as a bipedal saiga."
 	outfit = /datum/outfit/job/roguetown/mercenary/ferentia_longbowman
 	traits_applied = list(TRAIT_OUTDOORSMAN, TRAIT_WOODSMAN, TRAIT_SURVIVAL_EXPERT) //Warden at home

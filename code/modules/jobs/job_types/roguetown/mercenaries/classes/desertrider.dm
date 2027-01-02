@@ -1,5 +1,5 @@
 /datum/advclass/mercenary/desert_rider
-	name = "Desert Rider Janissary"
+	name = "Zybantine Guardsman"
 	tutorial = "The Janissaries are the Empire's elite infantry units, wielding mace and shield. We do not break."
 	allowed_sexes = list(MALE, FEMALE)
 	allowed_races = RACES_ALL_KINDS
@@ -81,7 +81,7 @@
 	H.merctype = 4
 
 /datum/advclass/mercenary/desert_rider/zeybek
-	name = "Desert Rider Zeybek"
+	name = "Desert Raider"
 	tutorial = "Zybantine 'Blade Dancers' are famed and feared the world over. Their expertise in blades both long and short is well known."
 	outfit = /datum/outfit/job/roguetown/mercenary/desert_rider_zeybek
 	traits_applied = list(TRAIT_DODGEEXPERT,TRAIT_DUALWIELDER)
@@ -158,7 +158,7 @@
 	H.merctype = 4
 
 /datum/advclass/mercenary/desert_rider/almah
-	name = "Desert Rider Almah"
+	name = "Desert Mystic"
 	tutorial = "Almah are those skilled in both magyck and swordsmanship, but excelling in nothing."
 	outfit = /datum/outfit/job/roguetown/mercenary/desert_rider_almah
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_WARMAGE)

@@ -1,5 +1,5 @@
 /datum/advclass/mercenary/steppesman
-	name = "Liga Aavnik"
+	name = "Aavnik Cossack"
 	tutorial = "As part of your mandatory service to your Kozak's Hetmen, your yearly rotation brings you from service in the Motherland's Vanguard, \
 	to serve in the Liga Aavnik, the unified mercenary army of the Northern Steppe, with you; taking part in the Ferentine front. \
 	Bring gold, and glory to the homeland. Chest' cherez pobedu."

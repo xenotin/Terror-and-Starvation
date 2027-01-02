@@ -1,5 +1,5 @@
 /datum/advclass/mercenary/atgervi
-	name = "Atgervi Varangian"
+	name = "Northern Raider"
 	tutorial = "You are a Varangian of the Hammerholdian Highlands, mostly known as Warrior-Traders. Hardy and robust, the Varangians found historical popularity in service to Zybantine Sultans who wished for foreign soldiery unaffected by inner politics."
 	allowed_sexes = list(MALE, FEMALE)
 	allowed_races = RACES_HAMMERHOLD

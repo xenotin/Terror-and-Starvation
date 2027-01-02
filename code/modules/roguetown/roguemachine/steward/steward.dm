@@ -993,7 +993,7 @@
 					for(var/mob/living/carbon/human/H in GLOB.human_list)
 						if(H.job == job_name && !HAS_TRAIT(H, TRAIT_WAGES_SUSPENDED))
 							count++
-					contents += "<b>[job_name]:</b> [amt]m/day"
+					contents += "<b>[shown_role_name(job_name)][shown_role_name(job_name) == job_name ? "" : " ([job_name])"]:</b> [amt]m/day"
 					if(count > 0)
 						contents += " ([count] employed, [amt * count]m total/day)"
 					contents += " <a href='?src=\ref[src];removedailypay=[job_name]'>\[Remove\]</a><BR>"
@@ -1032,15 +1032,15 @@
 
 /obj/structure/roguemachine/steward/proc/job_filter(advj, j, compact = FALSE)
 	if(advj in excluded_jobs)
-		return "Adventurer"
+		return shown_role_name("Adventurer")
 	if(j in excluded_jobs)
-		return "Adventurer"
+		return shown_role_name("Adventurer")
 	if(compact && j)
-		return j
+		return shown_role_name(j)
 	else if(!compact && advj && j)
-		return "[j] ([advj])"
+		return "[shown_role_name(j)] ([advj])"
 	else if(j)
-		return j
+		return shown_role_name(j)
 	else if(advj)
 		return advj
 

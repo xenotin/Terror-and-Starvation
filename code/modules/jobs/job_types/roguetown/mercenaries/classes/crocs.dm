@@ -1,5 +1,5 @@
 /datum/advclass/mercenary/crocs // formerly Anthrax.dm
-	name = "Crocs de l'araignée Cavalier"
+	name = "Spider Lancer"
 	tutorial = "The Crocs de l'araignée, translated literally to mean \"Spider's Teeth\", is a renowned collective of blades, \
 	whips, and riders for hire often employed in the vast drow undercity complexes and occasionally the surface above. \
 	Infamous for their battlefrenzy, sadism, and mastery over arachnid cavalry, a member of the Spider's Teeth stands among some of the \
@@ -170,7 +170,7 @@
 	H.merctype = 15
 
 /datum/advclass/mercenary/crocsass
-	name = "Crocs de l'araignée Assassin"
+	name = "Silent Killer"
 	tutorial = "The Crocs de l'araignée, translated literally to mean \"Spider's Teeth\", is a renowned collective of blades, whips, and riders for hire often employed in the vast drow undercity complexes and occasionally the surface above. Infamous for their battlefrenzy, sadism, and mastery over arachnid cavalry, a member of the Spider's Teeth stands among some of the fiercest if cruelest warriors in Psydonia. Dark elves ultimately are only truly aligned to themselves and their own interests; this trait makes them surprisingly pragmatic and straightforward mercenaries, as a drow can be counted on to do any job so long as the price is right and it serves whatever higher ambition they might have."
 	allowed_sexes = list(MALE, FEMALE)
 	allowed_races = list(
