@@ -1,6 +1,7 @@
 #define ARCYNE_WARD_FILTER "arcyne_ward_glow"
 #define BASE_ARCYNE_INTEGRITY ARMOR_INT_SIDE_STEEL // 900, like steel gauntlets
 #define UPGRADE_ARCYNE_INTEGRITY ARMOR_INT_CHEST_PLATE_STEEL // 1500, like steel plate
+#define CRYSTALHIDE_INTEGRITY 600
 
 /datum/action/cooldown/spell/conjure_arcyne_ward
 	source_aspect = /datum/magic_aspect/pseudo/wards
@@ -163,7 +164,7 @@
 /datum/action/cooldown/spell/conjure_arcyne_ward/crystalhide
 	name = "Conjure Crystalhide Ward"
 	desc = "Conjure a crystalhide ward - an upgraded arcyne ward crystallized with leyline energy. \
-	Grants brigandine-tier protection. Shatters violently when broken, knocking back nearby foes. Stops every bullet completely, but each one wears it down. 1500 integrity. \
+	Grants brigandine-tier protection. Shatters violently when broken, knocking back nearby foes. Stops every bullet completely, but each one wears it down. 600 integrity. \
 	Otherwise functions as a standard arcyne ward - yields coverage to real armor, does not regenerate. \
 	Cast again to dismiss. Cooldown begins when dismissed or destroyed."
 	button_icon_state = "conjure_dragonhide"
@@ -478,7 +479,7 @@
 	name = "crystalhide ward"
 	desc = "An arcyne ward crystallized with leyline energy. Tough against blunt force but less rigid than plate. Shatters violently when broken."
 	armor = ARMOR_BRIGANDINE
-	max_integrity = UPGRADE_ARCYNE_INTEGRITY
+	max_integrity = CRYSTALHIDE_INTEGRITY
 	ward_color = GLOW_COLOR_KINESIS
 	arcyne_armor_tier = ARCYNE_WARD_TIER_GREATER
 
@@ -507,3 +508,4 @@
 #undef ARCYNE_WARD_FILTER
 #undef BASE_ARCYNE_INTEGRITY
 #undef UPGRADE_ARCYNE_INTEGRITY
+#undef CRYSTALHIDE_INTEGRITY

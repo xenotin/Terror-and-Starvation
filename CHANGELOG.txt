@@ -11,6 +11,7 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  07:01  The Crystalhide ward has 600 integrity (was 1500).
   06:48  A changeling's Spread Infestation hatches a Gorewidow instead of a skallax
          spider: blood red, more than twice as fast, and alive after five 7.62mmR
          shots (500 health).
