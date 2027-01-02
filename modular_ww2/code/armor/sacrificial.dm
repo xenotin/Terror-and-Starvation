@@ -4,10 +4,6 @@
 
 /// Iron and steel plate both have slash and stab at DBLOCK_HEAVY and blunt at DR_LIGHT. This matches them except against thrusts.
 #define ARMOR_SACRIFICIAL list("blunt" = DR_LIGHT, "slash" = DBLOCK_HEAVY, "stab" = DBLOCK_MEDIUM, "piercing" = DBLOCK_MEDIUM, "fire" = DR_LIGHT, "acid" = DR_NONE, "bullet" = DR_NONE)
-/// Takes 60% off 7.62mmR (90 damage, 35 piercing). Steel plate is 60 and blacksteel is 90.
-#define WW2_RATING_SACRIFICIAL 89
-/// Bullets below full-power rifle rounds wear it down this much as fast as other armor. The weakest piece survives 14 hits from a .44 and breaks on the next.
-#define WW2_SACRIFICIAL_WEAR 0.3
 // A tenth or so above the steel piece each one is based on.
 #define ARMOR_INT_SACRIFICIAL_CHEST 330
 #define ARMOR_INT_SACRIFICIAL_HELMET 430
@@ -535,8 +531,6 @@
 	ballistic_wear_mult = WW2_SACRIFICIAL_WEAR
 
 #undef ARMOR_SACRIFICIAL
-#undef WW2_RATING_SACRIFICIAL
-#undef WW2_SACRIFICIAL_WEAR
 #undef ARMOR_INT_SACRIFICIAL_CHEST
 #undef ARMOR_INT_SACRIFICIAL_HELMET
 #undef ARMOR_INT_SACRIFICIAL_SIDE

@@ -539,7 +539,7 @@
 /datum/action/changeling/suit/armor
 	name = "Chitinous Armor"
 	desc = "We turn our skin into tough chitin to protect us from damage. Costs 20 chemicals."
-	helptext = "Upkeep of the armor requires a low expenditure of chemicals. The armor protects like iron, against blades and bullets alike, and covers us from head to toe. Whatever we wore there falls to the ground. Cannot be used in lesser form."
+	helptext = "Upkeep of the armor requires a low expenditure of chemicals. The armor protects like steel against blades and like sacrificial armor against bullets, and covers us from head to toe. Whatever we wore there falls to the ground. Cannot be used in lesser form."
 	button_icon_state = "chitinous_armor"
 	chemical_cost = 20
 	dna_cost = 1
@@ -563,9 +563,10 @@
 	body_parts_covered = CHEST|GROIN|VITALS|ARMS|HANDS|LEGS|FEET
 	flags_inv = HIDEBOOB|HIDETAIL|HIDECROTCH
 	armor = ARMOR_CHITIN
-	ballistic_rating = 40
+	ballistic_rating = WW2_RATING_SACRIFICIAL
+	ballistic_wear_mult = WW2_SACRIFICIAL_WEAR
 	armor_class = ARMOR_CLASS_NONE
-	max_integrity = 300
+	max_integrity = ARMOR_INT_HELMET_HEAVY_STEEL
 	resistance_flags = FIRE_PROOF|ACID_PROOF
 	allowed_race = null
 	sleeved = null
@@ -602,9 +603,10 @@
 	flags_inv = HIDEEARS|HIDEHAIR|HIDEFACIALHAIR|HIDEFACE|HIDESNOUT
 	flags_cover = HEADCOVERSEYES|HEADCOVERSMOUTH
 	armor = ARMOR_CHITIN
-	ballistic_rating = 40
+	ballistic_rating = WW2_RATING_SACRIFICIAL
+	ballistic_wear_mult = WW2_SACRIFICIAL_WEAR
 	armor_class = ARMOR_CLASS_NONE
-	max_integrity = 300
+	max_integrity = ARMOR_INT_CHEST_PLATE_STEEL
 	resistance_flags = FIRE_PROOF|ACID_PROOF
 	allowed_race = null
 	smeltresult = null
@@ -638,6 +640,7 @@
 	item_state = "hivehead"
 	armor = ARMOR_CLOTHING
 	ballistic_rating = 10
+	ballistic_wear_mult = 1
 	max_integrity = 100
 	var/datum/action/changeling_bees/release
 

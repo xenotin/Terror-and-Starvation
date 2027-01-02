@@ -27,6 +27,11 @@
 #define WW2_RATING_IRON 40
 #define WW2_RATING_STEEL_PLATE 60
 #define WW2_RATING_BLACKSTEEL 90
+// Sacrificial armor, and what matches it: goblin plate and the changeling's chitin.
+/// Takes 60% off 7.62mmR (90 damage, 35 piercing). Steel plate is 60 and blacksteel is 90.
+#define WW2_RATING_SACRIFICIAL 89
+/// Bullets below full-power rifle rounds wear it down this much as fast as other armor. The weakest piece survives 14 hits from a .44 and breaks on the next.
+#define WW2_SACRIFICIAL_WEAR 0.3
 /// Armor rated this high (steel mail) or higher clangs when shot.
 #define WW2_RATING_CLANG 50
 /// Armor is not even scratched when it blocks this many times the bullet's damage.

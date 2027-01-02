@@ -14,7 +14,7 @@
 #define CHANGELING_ITEM_ICON 'modular_ww2/icons/changeling/changeling.dmi'
 #define CHANGELING_WORN_ICON 'modular_ww2/icons/changeling/worn.dmi'
 
-/// tgstation's chitin stops 40% of melee hits, about what iron plate does here.
+/// Steel plate. Iron has the same ratings, but breaks sooner.
 #define ARMOR_CHITIN ARMOR_PLATE
 /// Clothes that are really a changeling's own flesh.
 #define TRAIT_CHANGELING_FLESH "changeling_flesh"
