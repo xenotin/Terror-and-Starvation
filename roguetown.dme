@@ -4005,6 +4005,7 @@
 #include "modular_ww2\code\guns\intents.dm"
 #include "modular_ww2\code\guns\jamming.dm"
 #include "modular_ww2\code\guns\marksmanship.dm"
+#include "modular_ww2\code\guns\mouth_shot.dm"
 #include "modular_ww2\code\guns\pistols.dm"
 #include "modular_ww2\code\guns\revolvers.dm"
 #include "modular_ww2\code\guns\rifles.dm"

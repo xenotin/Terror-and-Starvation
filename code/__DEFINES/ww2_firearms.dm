@@ -119,6 +119,9 @@
 /// Minimum chance that a critical wound is the worst one for that spot: torn heart, spilled guts or a pierced skull.
 /// Bullets with more damage than this left use their damage as the chance instead. Otherwise it is broken ribs, a lung and so on.
 #define WW2_WORST_WOUND_MIN_CHANCE 40
+
+/// Percent chance that a round too weak to kill outright ruins the face and cracks the skull of somebody who fires it into their own mouth.
+#define WW2_WEAK_MOUTH_SHOT_CHANCE 50
 /// Stamina lost per point of damage when armor stops the bullet dead.
 #define WW2_STOPPED_STAMINA_MULT 0.1875
 /// Armor never stops a bullet completely: this share of its damage always comes through as a bruise, never as a wound.

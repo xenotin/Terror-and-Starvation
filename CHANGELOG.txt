@@ -11,6 +11,9 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  06:30  Firing a gun into your own mouth kills you at once. Buckshot, .22 LR and
+         .380 ACP don't, but have a 50% chance to disfigure you and crack your
+         skull.
   06:25  Psydon's name shines in a clearer blue-white, which was hard to tell from
          plain text.
   06:23  The golden rings from naming Matthios now spread from the middle of your

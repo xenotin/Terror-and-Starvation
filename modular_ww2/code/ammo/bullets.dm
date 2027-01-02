@@ -90,7 +90,7 @@
 		return
 	if(penetrating_damage <= 0)
 		stopped_by_armor(victim, base_damage, armor_rating)
-	else
+	else if(firer != victim || lethal_in_mouth) // a weak round in the mouth has its own roll, see mouth_shot.dm
 		inflict_gunshot(victim, penetrating_damage)
 
 /// Plays one hit sound per victim at a time, so a load of buckshot is not six times as loud.
@@ -170,6 +170,7 @@
 	damage = 30
 	armor_penetration = WW2_PEN_A22LR
 	caliber_name = ".22 LR"
+	lethal_in_mouth = FALSE
 
 /obj/projectile/bullet/modern/a45acp
 	name = ".45 ACP bullet"
@@ -183,6 +184,7 @@
 	damage = 40
 	armor_penetration = WW2_PEN_A380
 	caliber_name = ".380 ACP"
+	lethal_in_mouth = FALSE
 	piercing = 5 * WW2_PIERCING_MULT
 
 /obj/projectile/bullet/modern/a45lc
@@ -222,5 +224,6 @@
 	damage = 18
 	armor_penetration = WW2_PEN_SHOTGUN_BUCKSHOT
 	caliber_name = "12 gauge buckshot"
+	lethal_in_mouth = FALSE
 	piercing = 12 * WW2_PIERCING_MULT
 	skull_burster = TRUE

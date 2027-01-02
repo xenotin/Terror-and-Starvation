@@ -124,6 +124,7 @@
 	if(spread)
 		randomized_gun_spread =	rand(0,spread)
 	var/randomized_bonus_spread = rand(0, bonus_spread)
+	var/fired_round = chambered?.projectile_type // modular_ww2: the next round may be chambered by the end
 
 	if(chambered)
 		if(HAS_TRAIT(user, TRAIT_PACIFISM)) // If the user has the pacifist trait, then they won't be able to fire [src] if the round chambered inside of [src] is lethal.
@@ -146,6 +147,8 @@
 	if(user)
 		user.update_inv_hands()
 	SSblackbox.record_feedback("tally", "gun_fired", 1, type)
+	if(target == user)
+		finish_mouth_shot(user, fired_round) // modular_ww2
 	return TRUE
 
 
