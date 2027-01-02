@@ -11,6 +11,8 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  07:14  Templars are left out of the new firearm and Sleeping Carp rules. They can
+         use firearms, and cast while carrying one.
   07:10  Mages, pugilists and anyone wearing Graggar's plate can't fire firearms,
          and mages and pugilists don't start with one. To a mage a firearm is an
          inhibitor: no arcyne spell works with one in hand or stowed.

@@ -5,13 +5,17 @@
 /obj/item/clothing
 	var/spurns_firearms = FALSE
 
+/// Templars stand apart from all of this, whatever they were trained in.
+/mob/living/proc/is_templar()
+	return job == "Templar" || mind?.assigned_role == "Templar"
+
 /// Studied magic, whether by class or by virtue.
 /mob/living/proc/is_arcyne_trained()
-	return HAS_TRAIT(src, TRAIT_ARCYNE)
+	return HAS_TRAIT(src, TRAIT_ARCYNE) && !is_templar()
 
 /// Expert Pugilists. What the Dungeoneer feels among his cells doesn't count, as he comes with a gun.
 /mob/living/proc/is_trained_pugilist()
-	return HAS_TRAIT_NOT_FROM(src, TRAIT_CIVILIZEDBARBARIAN, TRAIT_STATUS_EFFECT("dungeoneerbuff"))
+	return HAS_TRAIT_NOT_FROM(src, TRAIT_CIVILIZEDBARBARIAN, TRAIT_STATUS_EFFECT("dungeoneerbuff")) && !is_templar()
 
 /// Why we can't use a firearm, or null if we can.
 /mob/living/carbon/human/proc/get_firearm_aversion()
