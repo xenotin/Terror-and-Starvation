@@ -11,6 +11,8 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  06:43  Bodies drained by a changeling are husks now: gray, shriveled skin over the
+         bones. They used to be invisible without clothes.
   06:36  Hearing somebody else name an Ascendant stresses followers of the Ten and
          Psydonites: 3 stress for 5 minutes.
   06:36  4 in 10 Kill, Clear Out and Raid contracts are against machines, and 4 in

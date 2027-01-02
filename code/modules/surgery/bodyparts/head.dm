@@ -245,6 +245,9 @@
 			lips_overlay.color = lip_color
 			. += lips_overlay
 
+		if(is_husked()) // modular_ww2: the sockets are in the sprite
+			return
+
 		// eyes
 		var/image/eyes_overlay = image('icons/mob/human_face.dmi', "eyes_missing", -BODY_LAYER, SOUTH)
 		. += eyes_overlay

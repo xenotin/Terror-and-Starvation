@@ -668,9 +668,17 @@
 	should_draw_gender = TRUE
 	var/skel = skeletonized ? "_s" : ""
 	var/is_organic = is_organic_limb()
+	var/husked = is_husked() // modular_ww2/code/husks.dm
 
-	if(is_organic)
-		if(should_draw_greyscale)
+	if(husked)
+		var/husk_body = get_husk_body_name()
+		limb.icon = 'modular_ww2/icons/husks.dmi'
+		limb.icon_state = "[husk_body]_[body_zone]"
+		if(aux_zone && !hideaux)
+			aux = image(limb.icon, "[husk_body]_[aux_zone]", -aux_layer, image_dir)
+			. += aux
+	else if(is_organic)
+		if(should_draw_greyscale || species_id == "husk") // bare bones of a husk
 			limb.icon = species_icon
 			if(use_digitigrade)
 				limb.icon_state = "digitigrade_[use_digitigrade]_[body_zone]"
@@ -712,7 +720,7 @@
 				aux.color = "#[draw_color]"
 
 	// Markings overlays
-	if(!skeletonized)
+	if(!skeletonized && !husked)
 		var/list/marking_overlays = get_markings_overlays(override_color)
 		if(marking_overlays)
 			. += marking_overlays
@@ -730,12 +738,19 @@
 	if(!skeletonized && draw_organ_features)
 		for(var/obj/item/organ/organ as anything in get_organs())
 			if(organ.is_visible())
+				if(husked)
+					var/list/husked_overlays = get_husked_organ_overlays(organ)
+					if(husked_overlays)
+						. += husked_overlays
+					continue
 				var/mutable_appearance/organ_appearance = organ.get_bodypart_overlay(src)
 				if(organ_appearance)
 					. += organ_appearance
 
 	if(!skeletonized && draw_bodypart_features)
 		for(var/datum/bodypart_feature/feature as anything in bodypart_features)
+			if(husked && !istype(feature, /datum/bodypart_feature/underwear) && !istype(feature, /datum/bodypart_feature/legwear) && !istype(feature, /datum/bodypart_feature/chastity))
+				continue
 			var/overlays = feature.get_bodypart_overlay(src)
 			if(overlays)
 				. += overlays

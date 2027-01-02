@@ -3946,6 +3946,7 @@
 #include "modular_ww2\code\expert_dodger.dm"
 #include "modular_ww2\code\firearm_registry.dm"
 #include "modular_ww2\code\god_names.dm"
+#include "modular_ww2\code\husks.dm"
 #include "modular_ww2\code\explosion_sounds.dm"
 #include "modular_ww2\code\explosives.dm"
 #include "modular_ww2\code\hoard.dm"

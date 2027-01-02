@@ -66,3 +66,4 @@ IS12-Warfare gave this project permission to use them in December 2026. IS12-War
 
 These files are **not** covered by the CC BY-SA or AGPL licenses above. If you reuse this module in another project, ask IS12-Warfare yourself or replace them. If you made one of these and want it credited or removed, please contact this project.
 - The Maniac antagonist: [Ratwood-Keep](https://github.com/Rotwood-Vale/Ratwood-Keep) at commit 74f55d7, AGPL-3.0. Its full-screen hallucination pictures are not included.
+- `icons/husks.dmi`: made from this codebase's own body and skeleton sprites, with the raw patches of the husk sprites in [/tg/station](https://github.com/tgstation/tgstation) (`icons/mob/human/bodyparts.dmi`, CC BY-SA 3.0).
