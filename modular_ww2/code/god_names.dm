@@ -1,7 +1,7 @@
 // The names of the gods, said out loud, have a look of their own in the chat and in the words over the speaker's head.
 // Naming an Ascendant also turns the world strange before the speaker's eyes, if they follow the Ten. Naming Psydon or one of the Ten never does.
 // Psydonites hear all four Ascendants in the same blood red, since they are all enemies of Psydon.
-// To followers of the Ten, Psydon is dead, and his name is only a word.
+// To followers of the Ten, Psydon is dead, and his name is only a word. To followers of the Ascendants it is hateful.
 
 /// How each god's name looks in the chat. The animations are in tgui/packages/tgui-panel/styles/tgchat/chat-dark.scss.
 GLOBAL_LIST_INIT(god_name_styles, list(
@@ -26,6 +26,10 @@ GLOBAL_LIST_INIT(god_name_styles, list(
 
 /// The ones that are enemies of everybody else's gods.
 GLOBAL_LIST_INIT(ascendant_names, list("Zizo", "Graggar", "Matthios", "Baotha"))
+
+/// Psydon's name in the ears of those who follow an Ascendant.
+#define HATED_NAME "Hated"
+#define HATED_NAME_STYLE "color:#ff1414;text-shadow:0 0 4px #ff0000,0 0 10px #8a0000;"
 
 /// Name = regex for it as a whole word, so that Zizoids and Graggarites don't count.
 /proc/get_god_name_patterns()
@@ -53,8 +57,12 @@ GLOBAL_LIST_INIT(ascendant_names, list("Zizo", "Graggar", "Matthios", "Baotha"))
 
 /// Whose colors and movement this god's name takes for the listener.
 /proc/god_style_for(god, mob/living/listener)
-	if((god in GLOB.ascendant_names) && isliving(listener) && istype(listener.patron, /datum/patron/old_god))
+	if(!isliving(listener))
+		return god
+	if((god in GLOB.ascendant_names) && istype(listener.patron, /datum/patron/old_god))
 		return "Graggar"
+	if(god == "Psydon" && istype(listener.patron, /datum/patron/inhumen))
+		return HATED_NAME
 	return god
 
 /// Dresses up every god's name in a message that is ready for the chat. Speech in a language the listener doesn't know is garbled by now, names and all.
@@ -63,7 +71,7 @@ GLOBAL_LIST_INIT(ascendant_names, list("Zizo", "Graggar", "Matthios", "Baotha"))
 		if(!findtext(message, god))
 			continue
 		var/style = god_style_for(god, listener)
-		message = replacetext(message, get_god_name_patterns()[god], "<span class='god_name god_[lowertext(style)]' style='font-weight:bold;[GLOB.god_name_styles[style]]'>$1</span>")
+		message = replacetext(message, get_god_name_patterns()[god], "<span class='god_name god_[lowertext(style)]' style='font-weight:bold;[style == HATED_NAME ? HATED_NAME_STYLE : GLOB.god_name_styles[style]]'>$1</span>")
 	return message
 
 /// The words over somebody's head can't move one by one like in the chat, so all of them do, for about two seconds. Each ends where it began.
@@ -93,6 +101,12 @@ GLOBAL_LIST_INIT(ascendant_names, list("Zizo", "Graggar", "Matthios", "Baotha"))
 				animate(pixel_x = -3, time = 5, easing = SINE_EASING)
 				animate(pixel_x = 3, time = 5, easing = SINE_EASING)
 			animate(pixel_x = 0, time = 3, easing = SINE_EASING)
+		if(HATED_NAME) // thrashes
+			animate(message, pixel_x = 4, time = 0.5, flags = ANIMATION_PARALLEL)
+			for(var/i in 1 to 22)
+				animate(pixel_x = rand(-5, 5), pixel_y = rest + rand(-3, 3), time = 0.5)
+				animate(pixel_x = rand(-5, 5), pixel_y = rest + rand(-3, 3), time = 0.5)
+			animate(pixel_x = 0, pixel_y = rest, time = 0.5)
 		// Psydon and the Ten are gentler
 		if("Psydon") // like Astrata, but brighter and slower to fade
 			animate(message, pixel_y = rest + 3, color = "#d6ecff", alpha = 255, time = 8, easing = SINE_EASING, flags = ANIMATION_PARALLEL)
@@ -267,5 +281,7 @@ GLOBAL_LIST_INIT(ascendant_names, list("Zizo", "Graggar", "Matthios", "Baotha"))
 		var/atom/movable/screen/plane_master/layer_master = hud_used.plane_masters["[plane_number]"]
 		layer_master?.backdrop(src)
 
+#undef HATED_NAME
+#undef HATED_NAME_STYLE
 #undef WAVERING_PLANES
 #undef NO_TINT
