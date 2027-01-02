@@ -68,6 +68,9 @@
 /obj/item/rogueweapon/shovel/attack_turf(turf/target_turf, mob/living/user)
 	user.changeNext_move(user.used_intent.clickcd)
 
+	if((user.used_intent.type == /datum/intent/irrigate || (user.used_intent.type == /datum/intent/shovelscoop && !heldclod)) && (locate(/obj/structure/trench) in target_turf))
+		to_chat(user, span_warning("It's dug out already. I can fill it in with a middle click."))
+		return
 	if(user.used_intent.type == /datum/intent/irrigate)
 		var/obj/structure/irrigation_channel/existing_channel = locate() in target_turf
 		if(existing_channel)

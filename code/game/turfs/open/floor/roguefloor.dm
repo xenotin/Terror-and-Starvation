@@ -601,27 +601,7 @@
 
 /turf/open/floor/rogue/dirt/MiddleClick(mob/user, params)
 	. = ..()
-	if(!isliving(user))
-		return
-
-	var/mob/living/L = user
-	if(L.stat != CONSCIOUS)
-		return
-
-	var/obj/item/rogueweapon/shovel/S = L.get_active_held_item()
-	if(!istype(S))
-		S = L.get_inactive_held_item()
-	if(!istype(S))
-		for(var/obj/item/rogueweapon/shovel/shovel in L.held_items)
-			S = shovel
-			break
-	if(!istype(S))
-		return
-
-	if(S.start_autodig(L, src))
-		return TRUE
-
-	return FALSE
+	try_trench(user) // modular_ww2/code/trench.dm
 
 /turf/open/floor/rogue/dirt/Destroy()
 	if(holie)

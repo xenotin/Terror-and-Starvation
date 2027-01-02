@@ -10,7 +10,7 @@ Covers everything in `modular_ww2`, plus the changes this module makes to other 
 | [TEMPERANCE13](https://github.com/zeratino/TEMPERANCE13) | The firearms, ammunition, magazines and gun stats; the grenades and charges in `code/explosives.dm`; the ammo pouch in `code/ammo/ammo_pouch.dm`; the machines in `code/robots.dm`; the earthworks, sandbags, barbed wire and entrenching tool in `code/trenches.dm`; the rule for subtracting armor from bullet damage; limb health; artery and fracture bleed rates |
 | [tgstation](https://github.com/tgstation/tgstation) | The changeling in `code/changeling` and its Cellular Emporium; the MODsuit design that `code/casket` is modelled on; the balloon drop in `code/requisition.dm`, and the idea of free orders with a cooldown |
 | [NovaSector](https://github.com/NovaSector/NovaSector) | The blue and green trail of the Warp power, from the drug "TWitch" |
-| [IS12-Warfare](https://github.com/Project-IS12/IS12-Warfare) | Bullet speed and near-miss suppression, adapted in `code/ammo/suppression.dm`; gun condition and jams, adapted in `code/guns/jamming.dm`; how taking and slinging a gun sounds, adapted in `code/guns/handling.dm`; splints, adapted in `code/splint.dm`; the idea of the barrage in `code/blockhouse.dm` |
+| [IS12-Warfare](https://github.com/Project-IS12/IS12-Warfare) | Bullet speed and near-miss suppression, adapted in `code/ammo/suppression.dm`; gun condition and jams, adapted in `code/guns/jamming.dm`; how taking and slinging a gun sounds, adapted in `code/guns/handling.dm`; splints, adapted in `code/splint.dm`; dug trenches, reimagined in `code/trench.dm`; the idea of the barrage in `code/blockhouse.dm` |
 
 New for this module: ballistic armor and shield ratings, bullet damage and penetration values, gunshot wounds, point-blank headshots, dragging guns between hands, and the inspection displays.
 
@@ -59,6 +59,7 @@ Everything in `sound/is12`, `icons/is12_bullet.dmi` and `icons/splint.dmi`, come
 | `gunpickup1` to `gunpickup3`, `gun_equip` | Taking a gun in hand, and slinging or holstering it, from their `sound/items` |
 | `jam`, `unjam` | A gun jamming and being cleared, from their `sound/effects` |
 | `icons/is12_bullet.dmi` | Bullet tracer, the `bullet` sprite from their `icons/obj/projectiles.dmi` |
+| `trench_...` in `icons/trenches.dmi` | Trench floor and planks, the `trench` and `trench_side` sprites from their `icons/obj/warfare.dmi`, recolored |
 | `icons/splint.dmi` | Splints, the `splint` sprite from their `icons/obj/items.dmi` |
 
 IS12-Warfare gave this project permission to use them in December 2026. IS12-Warfare sampled audio from elsewhere, and who first recorded the sounds is not known.

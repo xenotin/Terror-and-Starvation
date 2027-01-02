@@ -31,6 +31,7 @@ Code is AGPL-3.0; Temperance's licence text and copyright notice are kept in LIC
 ## Differences from Temperance
 - Guns descend from `/obj/item/gun/ballistic/modern`, so bows, crossbows and runelocks are untouched.
 - Armor has a `ballistic_rating` from 0 to 100, listed per piece in `code/armor/ratings.dm`: leather and padding up to 28, iron 35-40, steel, silver and gold 50-60, blacksteel and the antagonist sets 90. The rule is Temperance's: a bullet loses the rating minus its own `piercing`. `WW2_PIERCING_MULT` in `code/__DEFINES/ww2_firearms.dm` scales every bullet's piercing at once; it is 0.9.
+- `code/trench.dm`: trenches dug with a middle click of any shovel, and the cover they give. Replaces the dig-and-refill loop that middle click had on dirt.
 - `code/splint.dm`: splints for broken arms and legs, and how a broken leg limps. Unlike in Ratwood, a broken leg still carries you. A broken arm is useless until splinted.
 - `code/npc_toughness.dm`: humanlike NPCs take 20% more limb damage, bleeding, poison and suffocation than a player would. Raiders in ambushes and blockades have a 35% chance of iron armor and 15% of steel (`GLOB.raider_iron_pct`, `GLOB.raider_steel_pct`). Goblin plate matches sacrificial armor, see the bottom of `code/armor/sacrificial.dm`.
 - `code/armor/gasmasks.dm`: Temperance's gas masks. They keep out every smoke and gas. One comes with each sacrificial armor stand, and the keep's armories have the rest.

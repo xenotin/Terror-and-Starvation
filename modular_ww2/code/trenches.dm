@@ -95,7 +95,7 @@
 		to_chat(user, span_warning("I can't raise a brustwehr here."))
 		return FALSE
 	for(var/obj/structure/obstacle in site)
-		if(obstacle.density || istype(obstacle, /obj/structure/closet/dirthole) || istype(obstacle, /obj/structure/spike_pit))
+		if(obstacle.density || istype(obstacle, /obj/structure/closet/dirthole) || istype(obstacle, /obj/structure/spike_pit) || istype(obstacle, /obj/structure/trench))
 			to_chat(user, span_warning("There's no room, [obstacle] is in the way."))
 			return FALSE
 	return TRUE
