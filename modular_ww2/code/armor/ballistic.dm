@@ -5,7 +5,7 @@
 	var/ballistic_rating = 0
 	/// Multiplies the integrity that bullets take off this piece, except full-power rifle rounds. Melee wear is not affected.
 	var/ballistic_wear_mult = 1
-	/// Added to the rating against buckshot and fragments. Mail has it.
+	/// Added to the rating against buckshot and fragments. Mail and leather helmets have it.
 	var/fragment_rating_bonus = 0
 
 /// Broken armor has its ratings wiped, so it stops nothing.
@@ -132,7 +132,7 @@
 /obj/item/clothing/proc/get_ballistic_details()
 	. = ww2_rating_summary(get_ballistic_rating())
 	if(fragment_rating_bonus && get_ballistic_rating())
-		. += "<br><b>MAIL:</b> rated [get_ballistic_rating() + fragment_rating_bonus] against buckshot and grenade fragments"
+		. += "<br><b>PELLETS:</b> rated [get_ballistic_rating() + fragment_rating_bonus] against buckshot and grenade fragments"
 	if(bruise_padding)
 		. += "<br><b>PADDING:</b> under armor that stops a bullet, -[round(bruise_padding * 100, 1)]% bruising"
 	if(bullet_softening)

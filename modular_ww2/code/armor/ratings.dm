@@ -293,19 +293,19 @@
 	ballistic_rating = 55
 
 /obj/item/clothing/head/roguetown/helmet/leather
-	ballistic_rating = 15
+	ballistic_rating = 28
 	reproduction_rating = 8
 
 /obj/item/clothing/head/roguetown/helmet/leather/armorhood
-	ballistic_rating = 15
+	ballistic_rating = 28
 	reproduction_rating = 12
 
 /obj/item/clothing/head/roguetown/helmet/leather/chapeau
-	ballistic_rating = 15
+	ballistic_rating = 28
 	reproduction_rating = 12
 
 /obj/item/clothing/head/roguetown/helmet/leather/shaman_hood
-	ballistic_rating = 15
+	ballistic_rating = 28
 	reproduction_rating = 12
 
 /obj/item/clothing/head/roguetown/helmet/light/baotha

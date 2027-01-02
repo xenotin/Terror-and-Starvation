@@ -76,6 +76,10 @@
 /obj/item/clothing/neck/roguetown/chaincoif/chainmantle/matthios
 	fragment_rating_bonus = 0
 
+/// Together with their rating of 28, just enough to stop buckshot.
+/obj/item/clothing/head/roguetown/helmet/leather
+	fragment_rating_bonus = 2
+
 /// Called on anything fetched from the loadout menu, which is only a reproduction.
 /obj/item/clothing/proc/lose_ballistic_perks()
 	bruise_padding = 0
