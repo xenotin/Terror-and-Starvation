@@ -9,6 +9,11 @@ if [[ $# -eq 2 ]] ; then
   cd $2
 fi
 
+#Some hosts change the permissions of every file. Git takes that for edits and then refuses to update.
+if [ -e ".git" ]; then
+	git config core.fileMode false || true
+fi
+
 mkdir -p $1/tgui/public $1/tgui/packages/tgfont/static
 
 if [ -d ".git" ]; then
