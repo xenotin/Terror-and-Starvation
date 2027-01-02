@@ -85,6 +85,8 @@
 		bodypart_status += "[src] is fractured."
 	if(has_wound(/datum/wound/dislocation))
 		bodypart_status += "[src] is dislocated."
+	if(splint)
+		bodypart_status += splint.get_link(src, "Splinted")
 	var/location_accessible = TRUE
 	if(owner)
 		location_accessible = get_location_accessible(owner, body_zone)
@@ -240,6 +242,8 @@
 		else
 			status += "<a href='?src=[owner_ref];embedded_limb=[REF(src)];embedded_object=[REF(embedded)];' class='info'>[uppertext(embedded.name)]</a>"
 
+	if(splint)
+		status += splint.get_link(src, "SPLINTED")
 	if(bandage)
 		var/usedclass = "info"
 		var/extratext = ""

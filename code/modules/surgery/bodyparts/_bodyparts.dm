@@ -196,6 +196,7 @@
 	original_owner = null
 	if(bandage)
 		QDEL_NULL(bandage)
+	QDEL_NULL(splint)
 	for(var/datum/wound/wound as anything in wounds)
 		qdel(wound)
 	if(embedded_objects && length(embedded_objects))
@@ -305,6 +306,7 @@
 /obj/item/bodypart/proc/skeletonize(lethal = TRUE)
 	if(bandage)
 		remove_bandage()
+	remove_splint()
 	for(var/obj/item/I in embedded_objects)
 		remove_embedded_object(I)
 	for(var/obj/item/I in src) //dust organs
@@ -460,7 +462,7 @@
 	for(var/datum/wound/ouchie as anything in wounds)
 		if(isnull(ouchie) || !istype(ouchie, /datum/wound))
 			continue
-		if(!ouchie.disabling)
+		if(!ouchie.disables_limb(src)) // broken arms and legs: modular_ww2/code/splint.dm
 			continue
 		return BODYPART_DISABLED_WOUND
 	if(HAS_TRAIT(owner, TRAIT_PARALYSIS) || HAS_TRAIT(src, TRAIT_PARALYSIS))

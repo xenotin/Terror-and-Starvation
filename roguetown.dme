@@ -3952,6 +3952,7 @@
 #include "modular_ww2\code\role_arms.dm"
 #include "modular_ww2\code\tax_stamp.dm"
 #include "modular_ww2\code\testing.dm"
+#include "modular_ww2\code\splint.dm"
 #include "modular_ww2\code\trenches.dm"
 #include "modular_ww2\code\ammo\ammo_pouch.dm"
 #include "modular_ww2\code\ammo\boxes.dm"
