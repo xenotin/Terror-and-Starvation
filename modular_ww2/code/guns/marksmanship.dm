@@ -12,11 +12,11 @@
 /mob/living/proc/get_shot_error(obj/item/gun/weapon)
 	var/marksmanship = get_marksmanship()
 	. = (1 - marksmanship) * WW2_MAX_SKILL_ERROR
+	. += get_suppression_spread() // however good the shooter
 	var/obj/item/gun/ballistic/modern/modern_gun = weapon
 	if(!istype(modern_gun)) // the smokepowder guns handle hurried shots themselves
 		return
 	. += (1 - get_aim_progress()) * WW2_MAX_UNAIMED_ERROR * (1.25 - 0.75 * marksmanship)
-	. += get_suppression_spread()
 	. += modern_gun.get_sustained_error() * (1.5 - marksmanship)
 
 /// From 0, shooting from the hip, to 1, fully aimed.
@@ -27,7 +27,7 @@
 /mob/living/proc/roll_shot_zone(aimed_zone, distance, obj/item/gun/weapon)
 	if(!aimed_zone)
 		return BODY_ZONE_CHEST
-	var/skill_share = get_marksmanship()
+	var/skill_share = get_marksmanship() * get_suppression_zone_share()
 	if(istype(weapon, /obj/item/gun/ballistic/modern))
 		skill_share *= 0.5 + 0.5 * get_aim_progress()
 	var/chance = WW2_ZONE_CHANCE_MIN + (100 - WW2_ZONE_CHANCE_MIN) * skill_share

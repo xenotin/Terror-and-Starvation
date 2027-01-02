@@ -85,10 +85,14 @@
 #define WW2_BULLET_SPEED 0.2
 /// Highest suppression level. It drops by one a second once the shooting stops.
 #define WW2_SUPPRESSION_MAX 5
-#define WW2_SUPPRESSION_PER_NEAR_MISS 1
-#define WW2_SUPPRESSION_PER_HIT 2
+#define WW2_SUPPRESSION_PER_NEAR_MISS 2
+#define WW2_SUPPRESSION_PER_HIT 3
+/// How long the shooting must stop before it wears off, one level per second.
+#define WW2_SUPPRESSION_GRACE (2 SECONDS)
 /// How much further the victim's own shots can stray per level, in degrees to either side.
-#define WW2_SUPPRESSION_SPREAD 3
+#define WW2_SUPPRESSION_SPREAD 8
+/// Share of their skill at hitting the body part they aim at that the victim loses per level.
+#define WW2_SUPPRESSION_ZONE_LOSS 0.15
 
 // RINGING EARS
 /// Sound channel of the ringing. Must not be used in code/__DEFINES/sound.dm.

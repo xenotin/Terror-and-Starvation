@@ -39,6 +39,11 @@
 	var/datum/status_effect/suppressed/effect = has_status_effect(/datum/status_effect/suppressed)
 	return effect ? effect.level * WW2_SUPPRESSION_SPREAD : 0
 
+/// Share of this mob's skill at hitting a chosen body part that is left under fire, from 0 to 1.
+/mob/living/proc/get_suppression_zone_share()
+	var/datum/status_effect/suppressed/effect = has_status_effect(/datum/status_effect/suppressed)
+	return effect ? max(0, 1 - effect.level * WW2_SUPPRESSION_ZONE_LOSS) : 1
+
 /datum/status_effect/suppressed
 	id = "ww2_suppressed"
 	alert_type = null
@@ -57,7 +62,7 @@
 	update_overlay()
 
 /datum/status_effect/suppressed/tick()
-	if(world.time < last_shot + 1 SECONDS)
+	if(world.time < last_shot + WW2_SUPPRESSION_GRACE)
 		return
 	level--
 	if(level <= 0)

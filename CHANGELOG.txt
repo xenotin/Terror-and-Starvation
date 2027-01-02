@@ -11,6 +11,10 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  04:55  Being shot at ruins your aim far more: a near miss throws it off by up to
+         16 degrees (was 3), a hit by 24 (was 6), heavy fire by 40 (was 15).
+         Suppressed shooters also miss the body part they aim at more, and it takes
+         longer to wear off.
   04:53  Lightning spells hardstun: Arc Bolt 1 second, Levinstroke 2, Bolt of
          Lightning, Heaven's Strike and Thunderstrike 3, Greater Thunderstrike 4.
          After a big stun, only Arc Bolt can stun the same person for 8 seconds.
