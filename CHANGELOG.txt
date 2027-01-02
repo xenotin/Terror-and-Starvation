@@ -11,6 +11,12 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  04:48  Spells that explode now throw grenade shrapnel: Fireball, Artillery
+         Fireball, Pillar of Flame, Pyroclasm, Menhir, Meteor Strike, Meteor Storm
+         and the undead's Calcic Outburst. It doesn't hit the caster.
+  04:48  Fewer mages: 3 Sorcerer adventurers at most, 2 Magicians Associates (was
+         4), still 1 Court Magician. Noccite Warmage, Heretic Spellblade and Heretic
+         Spellfist go from 2 to 1.
   04:45  Wards mages cast on themselves now stop every bullet completely, .50
          included, with no bruise. Every bullet still wears the ward down. They have
          blacksteel integrity: the Arcyne Ward 1200, Dragonhide and Crystalhide

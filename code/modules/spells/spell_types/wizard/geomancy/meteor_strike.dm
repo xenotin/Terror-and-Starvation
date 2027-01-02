@@ -88,3 +88,4 @@
 				L.adjustBruteLoss(head_damage)
 			L.Knockdown(3)
 			new /obj/effect/temp_visual/spell_impact(get_turf(L), spell_color, spell_impact_intensity)
+	spell_shrapnel(center, WW2_SPELL_SHRAPNEL_RADIUS, caster) // modular_ww2

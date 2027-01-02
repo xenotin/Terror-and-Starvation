@@ -3960,6 +3960,7 @@
 #include "modular_ww2\code\testing.dm"
 #include "modular_ww2\code\splint.dm"
 #include "modular_ww2\code\spell_demolition.dm"
+#include "modular_ww2\code\spell_shrapnel.dm"
 #include "modular_ww2\code\spellpower.dm"
 #include "modular_ww2\code\trench.dm"
 #include "modular_ww2\code\trenches.dm"

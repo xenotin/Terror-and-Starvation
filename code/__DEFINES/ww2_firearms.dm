@@ -41,6 +41,12 @@
 #define WW2_WRECK_MAJOR 600
 #define WW2_WRECK_HEAVY 1000
 #define WW2_WRECK_ULTIMATE 2500
+/// How far grenade fragments fly from a spell that explodes: one big blast, the greatest, and each of several. A frag grenade has 6. See modular_ww2/code/spell_shrapnel.dm.
+#define WW2_SPELL_SHRAPNEL_RADIUS 6
+#define WW2_SPELL_SHRAPNEL_RADIUS_ULTIMATE 8
+#define WW2_SPELL_SHRAPNEL_RADIUS_BARRAGE 3
+/// Most fragments that wound one person right where such a spell lands. The spell itself hits them too.
+#define WW2_SPELL_CONTACT_FRAGMENTS 3
 /// Contracts against machines: the most that come at once, how much more they pay than others, and how common they are next to all a region's other foes together.
 #define MACHINE_CONTRACT_MAX 3
 #define MACHINE_CONTRACT_REWARD_MULT 5

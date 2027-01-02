@@ -1,5 +1,6 @@
 /datum/advclass/mage
 	name = "Sorcerer"
+	maximum_possible_slots = 3 // modular_ww2: magic is far deadlier here
 	tutorial = "You are a learned mage and a scholar, having spent your life studying the arcane and its ways."
 	allowed_sexes = list(MALE, FEMALE)
 
@@ -62,6 +63,7 @@
 
 /datum/advclass/mage/spellblade
 	name = "Spellblade"
+	maximum_possible_slots = -1 // modular_ww2: only the Sorcerer above is limited
 	tutorial = "You are skilled in both the arcyne art and the art of the blade. But you are not a master of either nor could you channel your magick in armor."
 	outfit = /datum/outfit/job/roguetown/adventurer/spellblade
 	traits_applied = list(TRAIT_ARCYNE)
@@ -220,6 +222,7 @@
 
 /datum/advclass/mage/spellfist
 	name = "Spellfist"
+	maximum_possible_slots = -1 // modular_ww2: only the Sorcerer above is limited
 	tutorial = "You are a Spellfist, an unarmed warrior who combines martial prowess with arcyne magyck. Your art descends from the Pontifexes of Naledi, warrior-monks who first learned to channel arcyne power through their fists, though the technique has since spread across the world — especially to Lingyuese Psydonites in the east. You eschew most weapons in favor of using magyck to accelerate and strengthen your own body, striking enemies with blows from afar and storms of fists up close."
 	outfit = /datum/outfit/job/roguetown/adventurer/spellfist
 	traits_applied = list(TRAIT_CIVILIZEDBARBARIAN, TRAIT_ARCYNE)
@@ -311,6 +314,7 @@
 
 /datum/advclass/mage/spellsinger
 	name = "Spellsinger"
+	maximum_possible_slots = -1 // modular_ww2: only the Sorcerer above is limited
 	tutorial = "You belong to a school of bards renowned for their study of both the arcane and the arts."
 	outfit = /datum/outfit/job/roguetown/adventurer/spellsinger
 	traits_applied = list(TRAIT_ARCYNE, TRAIT_EMPATH, TRAIT_GOODLOVER)
@@ -363,6 +367,7 @@
 
 /datum/advclass/mage/spellthief
 	name = "Arcyne Trickster"
+	maximum_possible_slots = -1 // modular_ww2: only the Sorcerer above is limited
 	tutorial = "You are an Arcyne Trickster, a thief and hooligan gifted in the arcyne arts."
 	outfit = /datum/outfit/job/roguetown/adventurer/spellthief
 	subclass_languages = list(/datum/language/thievescant)

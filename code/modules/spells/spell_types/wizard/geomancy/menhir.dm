@@ -131,6 +131,7 @@
 		for(var/mob/living/L in T)
 			strike_mob(H, L, drop_splash)
 	fragment_burst(target, H)
+	spell_shrapnel(target, WW2_SPELL_SHRAPNEL_RADIUS_BARRAGE, H) // modular_ww2
 	leave_pillar(target, H)
 
 /datum/action/cooldown/spell/menhir/proc/leave_pillar(turf/T, mob/living/carbon/human/H)
@@ -210,6 +211,7 @@
 		frag.name = "gravel fragment"
 		var/angle = rand(0, 359)
 		frag.fire(angle)
+	throw_spell_shrapnel(target, WW2_SPELL_SHRAPNEL_RADIUS_BARRAGE) // modular_ww2
 	playsound(impact, 'sound/combat/hits/onstone/stonedeath.ogg', 100, TRUE, 5)
 	if(pillar_lifetime > 0 && !impact.density && !(locate(/obj/structure/earthen_pillar) in impact))
 		var/blocked = FALSE

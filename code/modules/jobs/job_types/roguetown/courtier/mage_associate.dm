@@ -3,8 +3,8 @@
 	flag = MAGEASSOCIATE
 	department_flag = COURTIERS
 	faction = "Station"
-	total_positions = 4
-	spawn_positions = 4
+	total_positions = 2 // modular_ww2: was 4
+	spawn_positions = 2
 
 	allowed_races = ACCEPTED_RACES
 	spells = list()

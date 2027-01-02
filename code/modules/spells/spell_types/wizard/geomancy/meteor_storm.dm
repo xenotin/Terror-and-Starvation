@@ -152,6 +152,7 @@
 				L.adjustBruteLoss(actual_damage)
 	// Spawn gravel fragments
 	spawn_fragments(T)
+	spell_shrapnel(T, WW2_SPELL_SHRAPNEL_RADIUS_BARRAGE, owner) // modular_ww2
 
 /datum/action/cooldown/spell/meteor_strike/proc/spawn_fragments(turf/T)
 	var/list/cardinal_dirs = list(NORTH, SOUTH, EAST, WEST, NORTHEAST, NORTHWEST, SOUTHEAST, SOUTHWEST)

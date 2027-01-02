@@ -27,16 +27,20 @@
 	return
 
 /// Throws one fragment at every tile on the edge of the radius. People on the grenade's own tile catch many of them,
-/// and shield everyone else from those.
-/proc/ww2_throw_shrapnel(atom/source, radius, mob/thrower, fragment_type = /obj/projectile/bullet/modern/pellet/shrapnel)
+/// and shield everyone else from those. max_contact is the most that wound any one of them.
+/proc/ww2_throw_shrapnel(atom/source, radius, mob/thrower, fragment_type = /obj/projectile/bullet/modern/pellet/shrapnel, max_contact = WW2_MAX_CONTACT_FRAGMENTS)
 	var/turf/origin = get_turf(source)
 	if(!origin || radius < 1)
 		return
+	var/obj/projectile/bullet/modern/pellet/shrapnel/kind = fragment_type
+	var/spares_thrower = !initial(kind.ignore_source_check)
 	var/list/chances = list()
 	for(var/mob/living/victim in origin)
+		if(spares_thrower && victim == thrower)
+			continue
 		if(victim.lying)
 			chances[victim] = 90 // lying on it
-		else if(!isturf(source.loc))
+		else if(!isturf(source) && !isturf(source.loc))
 			chances[victim] = 65 // holding it
 		else
 			chances[victim] = 30
@@ -47,7 +51,7 @@
 			if(!QDELETED(victim) && prob(chances[victim]))
 				struck = victim
 				break
-		if(struck && caught[struck] >= WW2_MAX_CONTACT_FRAGMENTS)
+		if(struck && caught[struck] >= max_contact)
 			continue
 		var/obj/projectile/bullet/modern/pellet/shrapnel/fragment = new fragment_type(origin)
 		fragment.firer = thrower

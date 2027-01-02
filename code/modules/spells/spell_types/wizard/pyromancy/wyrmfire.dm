@@ -139,6 +139,8 @@
 			for(var/turf/closed/wall/damagedwalls in view(struct_radius, epicenter))
 				damagedwalls.take_damage(wall_damage, BRUTE, "blunt", 1)
 
+	throw_spell_shrapnel(target, WW2_SPELL_SHRAPNEL_RADIUS) // modular_ww2: see spell_shrapnel.dm
+
 	return TRUE
 
 // Combination spell for the pyromancer artillery mage - switch modes with Shift+G.
@@ -261,6 +263,7 @@
 				L.adjustFireLoss(damage)
 			apply_scorch_stack(L, 2)
 			L.apply_status_effect(/datum/status_effect/debuff/vulnerable, WYRMFIRE_VULNERABLE_DURATION)
+	spell_shrapnel(epicenter, WW2_SPELL_SHRAPNEL_RADIUS, caster) // modular_ww2
 
 /obj/projectile/magic/aoe/fireball/rogue/artillery
 	name = "artillery fireball"
@@ -469,6 +472,7 @@
 		for(var/obj/structure/damaged in T)
 			if(!istype(damaged, /obj/structure/flora/newbranch))
 				damaged.take_damage_from(caster, blast_structural, BRUTE, "blunt", TRUE, cause = "with [name]")
+	spell_shrapnel(epicenter, WW2_SPELL_SHRAPNEL_RADIUS_ULTIMATE, caster) // modular_ww2
 	if(!QDELETED(caster))
 		addtimer(CALLBACK(src, PROC_REF(exhaust_caster), caster), exhaust_delay)
 
