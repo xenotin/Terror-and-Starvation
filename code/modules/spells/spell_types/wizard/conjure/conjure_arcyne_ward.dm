@@ -1,6 +1,6 @@
 #define ARCYNE_WARD_FILTER "arcyne_ward_glow"
 #define BASE_ARCYNE_INTEGRITY ARMOR_INT_SIDE_STEEL // 420, like steel gauntlets
-#define UPGRADE_ARCYNE_INTEGRITY ARMOR_INT_CHEST_PLATE_STEEL // 700, like steel plate
+#define UPGRADE_ARCYNE_INTEGRITY ARMOR_INT_CHEST_PLATE_STEEL // 650, like steel plate
 #define CRYSTALHIDE_INTEGRITY 600
 
 /datum/action/cooldown/spell/conjure_arcyne_ward
@@ -148,7 +148,7 @@
 /datum/action/cooldown/spell/conjure_arcyne_ward/dragonhide
 	name = "Conjure Dragonhide Ward"
 	desc = "Conjure a dragonhide ward - an upgraded arcyne ward hardened with draconic scales. \
-	Grants fire resistance, halving fire damage and causing flames to burn out faster. Stops every bullet completely, but each one wears it down. 700 integrity. \
+	Grants fire resistance, halving fire damage and causing flames to burn out faster. Stops every bullet completely, but each one wears it down. 650 integrity. \
 	Otherwise functions as a standard arcyne ward - yields coverage to real armor, does not regenerate. \
 	Cast again to dismiss. Cooldown begins when dismissed or destroyed."
 	button_icon_state = "conjure_dragonhide"
