@@ -91,9 +91,17 @@ export const VendingPanel = (props: { data: VendingData; act: ActFn }) => {
         )}
       </div>
       <SearchBar serverSearch={data.search} act={act} />
+      {data.packs.some((pack) => !!pack.from_account) && (
+        <div style={{ ...cardStyle, textAlign: 'center', color: INK_SOFT }}>
+          {data.account_balance == null
+            ? 'Firearms are sold to nervelock account holders only. Open an account at a nervelock first.'
+            : `Firearms are paid for from your nervelock account, which holds ${data.account_balance}m. Your name and the serial number are entered in the Crown's ledger.`}
+        </div>
+      )}
       <PacksGrid
         packs={data.packs}
         budget={data.budget}
+        accountBalance={data.account_balance}
         canRead={canRead}
         inSearchMode={inSearchMode}
         serverSearch={data.search}

@@ -11,6 +11,10 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  03:39  Firearms are sold at the public SILVERFACE instead of the GOLDFACE, for the
+         same prices. They are paid for from your nervelock account, never with
+         coins. Every sale is logged with the buyer's real name, the firearm and its
+         serial number, under -FIREARM SERIALS- on the steward's nerve master.
   03:38  The Maniac is back, from Ratwood-Keep: visions, four wonders, keys cut into
          hearts, and the prayer that wakes him up and ends the round. Like there,
          he only appears when an admin makes one. New hallucination pictures.

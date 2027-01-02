@@ -12,7 +12,7 @@ Code is AGPL-3.0; Temperance's licence text and copyright notice are kept in LIC
 - `code/casket`: the Ordinator Casket and the EXHUMATION suit. Spawn `/obj/item/storage/backpack/rogue/ordinator_casket`.
 - `code/changeling`: tgstation's changeling, playable as a Wretch class. Its Cellular Emporium window is `tgui/packages/tgui/interfaces/CellularEmporium.tsx`.
 - `code/hoard.dm`: what bandits buy from the Hoardmaster: every firearm, its ammunition at the merchant's prices, and explosives.
-- `code/merchant_*.dm`: GOLDFACE stock, in the "Firearms" and "Ammunition" categories. Guns firing rounds weaker than 9mm are cheap, 9mm pistols cost a bit more, and everything stronger starts at 475. Each rolls up to 10% either way every round.
+- `code/merchant_*.dm`: firearms at the plain SILVERFACE and ammunition at the GOLDFACE. Guns firing rounds weaker than 9mm are cheap, 9mm pistols cost a bit more, and everything stronger starts at 475. Each rolls up to 10% either way every round.
 - `code/robots.dm`: machines with guns. An ambush is 10% likely to be one to three of them instead of the usual locals (`GLOB.robot_ambush_pct` in `code/modules/mob/living/ambush.dm`).
 - `code/armor/sacrificial.dm`: armor that stops bullets but not thrusts. The Dye Station recolors its coats, scarves and linings.
 - `code/ammo/ammo_pouch.dm`: the ammo pouch, and ammo belts and rigs that hold two or three times as much. Belts and rigs go in the belt slot or the cloak slot, one per person.
@@ -22,7 +22,8 @@ Code is AGPL-3.0; Temperance's licence text and copyright notice are kept in LIC
 - `code/expert_dodger.dm`: in light armor or none, Expert Dodgers run faster and some gunshots miss them.
 - `code/blockhouse.dm`: the PILLBOX, a boss that is 1% of all ambushes (`GLOB.pillbox_ambush_pct`, same file). Its shell, horn and loot are tuned at the top of the file.
 - `code/guns/_base.dm` and `species.dm`: any modern gun that goes on the back can also be slung in the cloak slot (`slings_in_cloak_slot()`).
-- `code/tax_stamp.dm`: the GOLDFACE sells guns and ammunition with a Crown serial number for 35% more; the BRASSFACE sells them without one for 10% more. Guns people arrive with carry the serial number too, except those of the Bathmaster and the Thug class. The bandits' hoard has none.
+- `code/firearm_registry.dm`: firearms are paid for from the buyer's nervelock account, and each sale is logged with name, firearm and serial number for the steward's nerve master (`GLOB.ww2_firearm_registry`).
+- `code/tax_stamp.dm`: the SILVERFACE sells guns, and the GOLDFACE ammunition, with a Crown serial number for 35% more; the BRASSFACE sells them without one for 10% more. Guns people arrive with carry the serial number too, except those of the Bathmaster and the Thug class. The bandits' hoard has none.
 - `code/role_arms.dm`: each role's firearms skill, and the gun and ammunition it starts with. Edit the lists there, not the job files.
 - `code/ammo/ammo_pouch.dm`: `/obj/item/storage/belt/rogue/pouch/ammo`, which holds only ammunition, the green ammo boxes, and the craftable ammo belts and rigs (`/obj/item/storage/belt/rogue/leather/ammo`). What fills each box is in `code/merchant_ammunition.dm`.
 - `code/requisition.dm`: the Royal Armory's requisition machine. Everything it sends, and the cooldown after each order, is listed at the top.

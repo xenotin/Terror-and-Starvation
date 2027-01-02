@@ -5,6 +5,7 @@
 #define TAB_FISCAL 6
 #define TAB_PAYDAY 8
 #define TAB_SALTMINE 9
+#define TAB_SERIALS 10
 
 /obj/structure/roguemachine/steward
 	name = "nerve master"
@@ -684,6 +685,7 @@
 			contents += "<a href='?src=\ref[src];switchtab=[TAB_FISCAL]'>\[Fiscal Ledger\]</a><BR>"
 			contents += "<a href='?src=\ref[src];switchtab=[TAB_DEBT]'>\[Debts &amp; Arrears\]</a><BR>"
 			contents += "<a href='?src=\ref[src];switchtab=[TAB_SALTMINE]'>\[Salt Mine Report\]</a><BR>"
+			contents += "<a href='?src=\ref[src];switchtab=[TAB_SERIALS]'>-FIREARM SERIALS-</a><BR>"
 			contents += "<a href='?src=\ref[src];printresidency=1'>\[Print Letter of Citizenry\]</a><BR>"
 			contents += "<a href='?src=\ref[src];setpurchasefloor=1'>\[Purchase Floor: [SStreasury.stockpile_purchase_floor]m\]</a><BR>"
 			contents += "</center>"
@@ -997,6 +999,9 @@
 					contents += " <a href='?src=\ref[src];removedailypay=[job_name]'>\[Remove\]</a><BR>"
 			else
 				contents += "<center>No daily payments configured.</center><BR>"
+		if(TAB_SERIALS)
+			contents += "<a href='?src=\ref[src];switchtab=[TAB_MAIN]'>\[Return\]</a><BR>"
+			contents += get_firearm_serials_page() // modular_ww2/code/firearm_registry.dm
 		if(TAB_SALTMINE)
 			var/obj/structure/roguemachine/stockpile_saltcamp/stockpile = null
 			stockpile = locate(/obj/structure/roguemachine/stockpile_saltcamp) in GLOB.saltminestockpilemachines // we're assuming there is only ever one of these machines in the world
@@ -1045,6 +1050,7 @@
 #undef TAB_DEBT
 #undef TAB_PAYDAY
 #undef TAB_SALTMINE
+#undef TAB_SERIALS
 #undef TAB_FISCAL
 // Item 6 (decrees): bump configured wages up to any active charter's mandated floor, and
 // ensure floored jobs missing from the payments list get an entry at the floor.

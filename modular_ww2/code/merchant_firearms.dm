@@ -1,4 +1,5 @@
-// What the GOLDFACE charges for firearms. What matters is how well the round gets through armor, compared with 9mm ("piercing" in code/ammo/bullets.dm):
+// What the SILVERFACE charges for firearms. How they are paid for and logged is in firearm_registry.dm.
+// What matters is how well the round gets through armor, compared with 9mm ("piercing" in code/ammo/bullets.dm):
 // weaker rounds are cheap, 9mm is in between, and everything stronger starts at 475 and goes up with the gun.
 // /datum/supply_pack rolls each price up to 10% up or down at the start of every round, like the rest of the merchant's stock.
 // The range by each heading is what that roll can give. The shops then add their own markup, see tax_stamp.dm.
@@ -8,7 +9,6 @@
 	group = "Firearms"
 	crate_name = "merchant guild's crate"
 	crate_type = /obj/structure/closet/crate/chest/merchant
-	not_in_public = TRUE
 
 /// Submachine guns and light machine guns. They only roll 5% either way, or the dearest of one could pass the cheapest of the other.
 /datum/supply_pack/rogue/ww2_firearms/automatic/New()

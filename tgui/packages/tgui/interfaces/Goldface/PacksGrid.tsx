@@ -10,6 +10,7 @@ import type { ActFn, VendingPack } from './types';
 type Props = {
   packs: VendingPack[];
   budget: number;
+  accountBalance?: number | null;
   canRead: boolean;
   inSearchMode: boolean;
   serverSearch: string;
@@ -36,6 +37,7 @@ export const PacksGrid = (props: Props) => {
   const {
     packs,
     budget,
+    accountBalance,
     canRead,
     inSearchMode,
     serverSearch,
@@ -77,6 +79,7 @@ export const PacksGrid = (props: Props) => {
             <PackRow
               pack={p}
               budget={budget}
+              accountBalance={accountBalance}
               canRead={canRead}
               showCategory={inSearchMode}
               browseOnly={browseOnly}

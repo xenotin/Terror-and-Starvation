@@ -183,11 +183,13 @@ export type VendingPack = {
   price: number;
   price_base: number;
   price_tariff: number;
+  from_account?: BooleanLike;
 };
 
 export type VendingData = {
   motto: string;
   budget: number;
+  account_balance?: number | null;
   locked: BooleanLike;
   is_public: BooleanLike;
   is_proprietor: BooleanLike;

@@ -81,7 +81,6 @@
 		"Armor (Steel)",
 		"Armor (Exotic)",
 		"Ammunition",
-		"Firearms",
 		"Fortifications",
 		"Potions",
 		"Weapons (Ranged)",
@@ -113,6 +112,7 @@
 		"Alcohols",
 		"Consumable",
 		"Cosmetics", // Ratwood pack groups restored from the pre-port SILVERFACE
+		"Firearms", // paid from an account and logged, see modular_ww2/code/firearm_registry.dm
 		"Food",
 		"Games",
 		"Gems",
@@ -211,7 +211,7 @@
 	return extra_fee
 
 /obj/structure/roguemachine/goldface/proc/compute_pack_price(datum/supply_pack/PA)
-	var/cost = PA.cost + PA.cost * get_effective_fee()
+	var/cost = PA.cost + PA.cost * get_pack_fee(PA)
 	if((!(upgrade_flags & UPGRADE_NOTAX) && !bypass_tax) || PA.needs_crown_stamp)
 		cost += compute_pack_tax(PA)
 	return round(cost)
@@ -222,7 +222,7 @@
 	return round(SStreasury.get_tax_rate(TAX_CATEGORY_IMPORT_TARIFF) * PA.cost)
 
 /obj/structure/roguemachine/goldface/proc/serialize_pack(datum/supply_pack/PA, tariff_active)
-	var/base = round(PA.cost + PA.cost * get_effective_fee())
+	var/base = round(PA.cost + PA.cost * get_pack_fee(PA))
 	var/tariff = (tariff_active || PA.needs_crown_stamp) ? compute_pack_tax(PA) : 0
 	return list(
 		"ref" = "[PA.type]",
@@ -232,6 +232,7 @@
 		"price_base" = base,
 		"price_tariff" = tariff,
 		"price" = base + tariff,
+		"from_account" = PA.paid_from_account ? TRUE : FALSE,
 	)
 
 /obj/structure/roguemachine/goldface/update_icon()
@@ -332,6 +333,7 @@
 	var/dodging = (upgrade_flags & UPGRADE_NOTAX) || bypass_tax
 	data["motto"] = motto
 	data["budget"] = budget
+	data["account_balance"] = (istype(H) && SStreasury.has_account(H)) ? round(SStreasury.get_balance(H)) : null
 	data["locked"] = locked ? TRUE : FALSE
 	data["is_public"] = is_public ? TRUE : FALSE
 	data["is_proprietor"] = is_proprietor ? TRUE : FALSE
@@ -756,10 +758,14 @@
 				return TRUE
 			var/cost = compute_pack_price(PA)
 			var/tax_amt = compute_pack_tax(PA)
-			if(budget < cost)
-				say("Not enough!")
-				return TRUE
-			budget -= cost
+			if(PA.paid_from_account)
+				if(!charge_account(H, PA, cost))
+					return TRUE
+			else
+				if(budget < cost)
+					say("Not enough!")
+					return TRUE
+				budget -= cost
 			record_round_statistic(value_record_key, cost)
 			record_round_statistic(STATS_TRADE_VALUE_IMPORTED, cost)
 			playsound(loc, 'sound/misc/gold_misc.ogg', 70, FALSE, -1)
@@ -774,7 +780,7 @@
 				record_round_statistic(STATS_TAXES_EVADED, tax_amt)
 				tariff_evaded_here += tax_amt
 			if(is_public && SSmerchant_trade?.gnome_automation_unlocked)
-				var/margin = round(PA.cost * get_effective_fee())
+				var/margin = round(PA.cost * get_pack_fee(PA))
 				if(margin > 0)
 					SStreasury.mint(SStreasury.merchant_fund, margin, "Company Gnomes margin ([src.name])")
 					SSmerchant_trade.gnome_margin_collected += margin
@@ -792,6 +798,8 @@
 					spawned.atc_sealed = TRUE
 					if(PA.needs_crown_stamp)
 						spawned.set_crown_stamp(TRUE)
+					if(PA.paid_from_account)
+						register_firearm(spawned, H)
 			return TRUE
 		if("hail")
 			if(!is_command_center || !can_view_harbor(H) || !SSmerchant_trade)

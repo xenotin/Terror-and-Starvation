@@ -1,9 +1,9 @@
 // The Crown Tax Stamp on firearms and ammunition.
-// The GOLDFACE sells them stamped, for 35% more. That 35% goes to the Crown in place of the import tariff, and cannot be dodged.
+// The SILVERFACE sells firearms and the GOLDFACE ammunition, both stamped, for 35% more. That 35% goes to the Crown in place of the import tariff, and cannot be dodged.
 // The BRASSFACE sells them unstamped, for 10% more and no tax at all. Anyone who examines one can tell.
 // Guns people arrive with are stamped, old black powder ones included, except those of GLOB.ww2_unstamped_jobs and ww2_unstamped_classes in role_arms.dm. The bandits' hoard never is.
 
-/// What the Crown takes at the GOLDFACE, as a share of the usual price.
+/// What the Crown takes at the GOLDFACE and SILVERFACE, as a share of the usual price.
 #define WW2_CROWN_STAMP_DUTY 0.35
 /// What the BRASSFACE adds to the usual price.
 #define WW2_BRASSFACE_MARKUP 0.1

@@ -16,6 +16,7 @@ import { starsIfIlliterate } from './util';
 type Props = {
   pack: VendingPack;
   budget: number;
+  accountBalance?: number | null;
   canRead: boolean;
   showCategory: boolean;
   browseOnly: boolean;
@@ -23,8 +24,24 @@ type Props = {
 };
 
 export const PackRow = (props: Props) => {
-  const { pack, budget, canRead, showCategory, browseOnly, act } = props;
-  const cantAfford = budget < pack.price;
+  const {
+    pack,
+    budget,
+    accountBalance,
+    canRead,
+    showCategory,
+    browseOnly,
+    act,
+  } = props;
+  // Firearms are paid for from the buyer's nervelock account, not with coins
+  const fromAccount = !!pack.from_account;
+  const cantAfford =
+    (fromAccount ? (accountBalance ?? 0) : budget) < pack.price;
+  const buyTitle = !fromAccount
+    ? `Buy ${pack.name} for ${pack.price}m`
+    : accountBalance == null
+      ? 'You need a nervelock account to buy a firearm'
+      : `Buy ${pack.name} for ${pack.price}m from your account (${accountBalance}m)`;
   const hasTariff = pack.price_tariff > 0;
   const priceTitle = hasTariff
     ? `${pack.price_base}m + ${pack.price_tariff}m tariff = ${pack.price}m`
@@ -74,7 +91,7 @@ export const PackRow = (props: Props) => {
             style={compactButtonStyle({ disabled: cantAfford })}
             disabled={cantAfford}
             onClick={() => act('buy', { ref: pack.ref })}
-            title={`Buy ${pack.name} for ${pack.price}m`}
+            title={buyTitle}
           >
             Buy
           </button>

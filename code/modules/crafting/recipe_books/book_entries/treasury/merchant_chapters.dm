@@ -121,6 +121,7 @@
 		<ul>
 			<li>Cannot be locked - keys are refused on the public variant.</li>
 			<li>Adds a flat <b>[50]%</b> surcharge on top of base cost and import tariff, by design meant to be unprofitable relative to Goldface so producers can compete on price.</li>
+			<li><b>Firearms</b> are sold only here, without the surcharge. They are paid for from the buyer's own nervelock account, never with coin, and the buyer's name, the firearm and its serial number go to the steward's nerve master.</li>
 		</ul>
 		</div>
 	"}
