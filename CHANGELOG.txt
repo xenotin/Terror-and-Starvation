@@ -11,6 +11,8 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  05:09  The Maniac's knife is now the profane dagger of Graggar's assassins, and it
+         accepts them: no dread from holding it, and they can use all of its powers.
   05:08  The Master Warden chooses between a Reaper with extra ammunition (7 clips,
          35 rounds) and the .50 Patience (15 rounds). The other Wardens keep their
          four rifles to choose from.

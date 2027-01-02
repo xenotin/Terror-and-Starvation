@@ -37,9 +37,7 @@
 	var/STAWIL
 	/// Weapons we can give to the dreamer
 	var/static/list/possible_weapons = list(
-		/obj/item/rogueweapon/huntingknife/cleaver,
-		/obj/item/rogueweapon/huntingknife/combat,
-		/obj/item/rogueweapon/huntingknife/idagger/steel/special,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/profane, // it takes them for its own, see accepts_wielder()
 	)
 	/// Wonder recipes
 	var/static/list/recipe_progression = list(

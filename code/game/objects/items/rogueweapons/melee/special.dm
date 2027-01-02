@@ -610,12 +610,16 @@
 	stealthy_audio = TRUE
 	var/cooldown = 0
 
+/// Graggar's assassins, and Maniacs, can hold it and seek the marked with it.
+/obj/item/rogueweapon/huntingknife/idagger/steel/profane/proc/accepts_wielder(mob/user)
+	return HAS_TRAIT(user, TRAIT_ASSASSIN) || !!user.mind?.has_antag_datum(/datum/antagonist/maniac)
+
 /obj/item/rogueweapon/huntingknife/idagger/steel/profane/attack_self(mob/user)
 	. = ..()
 	if(!ishuman(user))
 		return
 	var/mob/living/carbon/human/H = user
-	if(!HAS_TRAIT(H, TRAIT_ASSASSIN))
+	if(!accepts_wielder(H))
 		return
 	if(world.time < cooldown)
 		to_chat(H, span_warning("Too soon!"))
@@ -651,7 +655,7 @@
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/profane/examine(mob/user)
 	. = ..()
-	if(HAS_TRAIT(user, TRAIT_ASSASSIN))
+	if(accepts_wielder(user))
 		. += "profane dagger whispers, \"[span_danger("Here we are!")]\""
 		. += "(Use the dagger in-hand to seek your targets.)"
 
@@ -659,7 +663,7 @@
 	. = ..()
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
-		if (!HAS_TRAIT(H, TRAIT_ASSASSIN)) // Non-assassins don't like holding the profane dagger.
+		if (!accepts_wielder(H)) // Non-assassins don't like holding the profane dagger.
 			H.add_stress(/datum/stressevent/profane)
 			to_chat(M, "<span class='danger'>Your breath chills as you pick up the dagger. You feel a sense of morbid wrongness!</span>")
 			var/message = pick(
