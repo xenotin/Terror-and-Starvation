@@ -177,7 +177,7 @@ GLOBAL_LIST_INIT(ww2_unstamped_classes, list(
 	)
 
 /datum/ww2_issue/warden
-	jobs = list("Warden", "Master Warden")
+	jobs = list("Warden")
 	arms = list(
 		"Springer (bolt-action, 7.62mmR)" = /obj/item/gun/ballistic/modern/action/rifle/springfield,
 		"Regal (bolt-action, holds 8, 7.62mmR)" = /obj/item/gun/ballistic/modern/action/rifle/lebel,
@@ -189,6 +189,17 @@ GLOBAL_LIST_INIT(ww2_unstamped_classes, list(
 		/obj/item/gun/ballistic/modern/action/rifle/lebel = list(/obj/item/ammo_box/modern/handful/rifle = 3),
 		/obj/item/gun/ballistic/modern/action/rifle/mondragon = list(/obj/item/ammo_box/modern/clip/mondragon = 3),
 		/obj/item/gun/ballistic/modern/action/rifle/reaper = list(/obj/item/ammo_box/modern/clip/reaper = 3),
+	)
+
+/datum/ww2_issue/master_warden
+	jobs = list("Master Warden")
+	arms = list(
+		"Reaper (semi-automatic, 7.62mmR, extra ammunition)" = /obj/item/gun/ballistic/modern/action/rifle/reaper,
+		"Patience (anti-materiel rifle, .50)" = /obj/item/gun/ballistic/modern/action/rifle/patience,
+	)
+	ammunition = list(
+		/obj/item/gun/ballistic/modern/action/rifle/reaper = list(/obj/item/ammo_box/modern/clip/reaper = 7),
+		/obj/item/gun/ballistic/modern/action/rifle/patience = list(/obj/item/ammo_box/modern/carton/amr = 3),
 	)
 
 /datum/ww2_issue/inquisitor
