@@ -3,7 +3,7 @@
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/maniac
 	name = "Waking Edge"
-	desc = "Cold light runs down a crack in the black blade, and splinters of it hang in the air beside the edge. The grip is wrapped in bloodied bandages. The eye in the guard is awake."
+	desc = "A heavy, black-hearted blade with blood dried along the edge. The guard is an old rune cast in bone-pale metal: a stave with two arms raised, and the blade standing between them."
 	icon = 'modular_ww2/icons/maniac_knife.dmi'
 	icon_state = "maniac_knife"
 	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/thrust, /datum/intent/peculate)
@@ -67,7 +67,7 @@
 	var/distance = get_dist(user, prey)
 	var/nearness = distance <= 5 ? "very close" : (distance <= 15 ? "nearby" : "far away")
 	var/level = prey.z > user.z ? ", somewhere above" : (prey.z < user.z ? ", somewhere below" : "")
-	to_chat(user, span_danger("The crack in the blade brightens toward the [dir2text(get_dir(user, prey))]. [prey.real_name] feels [nearness][level]."))
+	to_chat(user, span_danger("The blade pulls toward the [dir2text(get_dir(user, prey))]. [prey.real_name] feels [nearness][level]."))
 	COOLDOWN_START(src, seek_cooldown, 2 MINUTES)
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/maniac/afterattack(mob/living/carbon/human/target, mob/living/user = usr, proximity)
