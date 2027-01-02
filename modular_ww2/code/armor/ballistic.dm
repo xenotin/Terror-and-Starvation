@@ -53,6 +53,8 @@
 			bullet.struck_ward = TRUE
 			worn.take_damage(bullet.damage * bullet.armor_wear_mult, damage_flag = "piercing", sound_effect = FALSE, armor_penetration = 100)
 			return rating
+		if(istype(bullet, /obj/projectile/bullet/modern/spell))
+			rating = min(rating, 100)
 		if(rating && istype(bullet, /obj/projectile/bullet/modern/pellet))
 			rating += worn.fragment_rating_bonus
 		if(rating > best_rating)

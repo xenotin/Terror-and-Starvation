@@ -11,6 +11,10 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  07:17  Verevolf hide stops 7.62mmR and everything weaker, and lasts 3 times
+         longer. Their limbs have twice the health. They can't use firearms. Huh?
+  07:17  Swatting bullets aside with the Sleeping Carp costs half as much stamina:
+         about 5 for a 7.62mmR round, 2 for a 9mm.
   07:16  Migrant waves come armed: each wave's nobles, guards, soldiers and raiders
          have a gun that suits them. Raiders', slavers', heretics' and assassins'
          guns have no crown stamp.

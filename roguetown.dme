@@ -3965,6 +3965,7 @@
 #include "modular_ww2\code\testing.dm"
 #include "modular_ww2\code\splint.dm"
 #include "modular_ww2\code\sleeping_carp.dm"
+#include "modular_ww2\code\werevolf.dm"
 #include "modular_ww2\code\spell_demolition.dm"
 #include "modular_ww2\code\spell_shrapnel.dm"
 #include "modular_ww2\code\spellpower.dm"

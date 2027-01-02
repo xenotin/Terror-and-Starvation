@@ -884,7 +884,7 @@
 	ballistic_rating = 90
 
 /obj/item/clothing/suit/roguetown/armor/skin_armor/werewolf_skin
-	ballistic_rating = 70
+	ballistic_rating = 125 // enough to stop a 7.62mmR round. Above 100, which attack spells don't count
 
 /obj/item/clothing/suit/roguetown/armor/skin_armor/wolf_skin
 	ballistic_rating = 8

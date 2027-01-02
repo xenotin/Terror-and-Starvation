@@ -68,11 +68,13 @@
 #define CARP_PINCH_TIME (5 SECONDS)
 /// Share of their stamina somebody must have spent before the nerve pinch works.
 #define CARP_PINCH_EXHAUSTION 0.9
-/// Stamina it costs to swat a projectile aside, per point of its damage. At 0.1, a 7.62mmR round costs 9.
-#define CARP_DEFLECT_STAMINA 0.1
+/// Stamina it costs to swat a projectile aside, per point of its damage, and no less than 1. At 0.05, a 7.62mmR round costs 4.5.
+#define CARP_DEFLECT_STAMINA 0.05
 /// Taken off the 100% chance to swat a projectile aside.
 #define CARP_MEDIUM_ARMOR_PENALTY 40
 #define CARP_HEAVY_ARMOR_PENALTY 80
+/// Multiplies the health of a verevolf's limbs, which high Constitution has doubled already. See modular_ww2/code/werevolf.dm.
+#define WW2_WEREVOLF_LIMB_MULT 2
 /// Contracts against machines: the most that come at once, how much more they pay than others, and the share of a region's contracts of these kinds that is against them.
 #define MACHINE_CONTRACT_MAX 3
 #define MACHINE_CONTRACT_REWARD_MULT 5
