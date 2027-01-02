@@ -169,13 +169,13 @@
 	incoming.setAngle(rand(0, 359))
 	return TRUE
 
-// ---------- Recall Teachings
+// ---------- The Sleeping Carp tab
 
 /// Given as a verb to pugilists, see explain_firearm_aversion().
 /mob/living/carbon/human/proc/recall_teachings()
-	set name = "Recall Teachings"
-	set category = "IC"
-	set desc = "Recall the ways of the Sleeping Carp, if I know them."
+	set name = "Remember the Basics of Sleeping Carp"
+	set category = "Sleeping Carp"
+	set desc = "Remember the martial techniques of the Sleeping Carp."
 
 	if(!is_trained_pugilist())
 		to_chat(src, span_warning("I never learned the ways of the Sleeping Carp."))

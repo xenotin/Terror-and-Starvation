@@ -50,7 +50,7 @@
 		to_chat(src, span_notice("Firearms are inhibitors to a mage. I can't fire one, and no arcyne spell of mine works while I carry one, in hand or stowed."))
 	if(is_trained_pugilist())
 		add_verb(src, /mob/living/carbon/human/proc/recall_teachings)
-		to_chat(src, span_notice("I know the Sleeping Carp, and won't use firearms. Recall Teachings, in the IC tab, explains it."))
+		to_chat(src, span_notice("I know the Sleeping Carp, and won't use firearms. To remember the basics, see the Sleeping Carp tab."))
 
 // ---------- Graggar's plate. No bullet gets through it, but each wears it down.
 
