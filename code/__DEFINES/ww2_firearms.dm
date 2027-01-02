@@ -95,7 +95,7 @@
 /// Bullets with more damage than this left use their damage as the chance instead. Otherwise it is broken ribs, a lung and so on.
 #define WW2_WORST_WOUND_MIN_CHANCE 40
 /// Stamina lost per point of damage when armor stops the bullet dead.
-#define WW2_STOPPED_STAMINA_MULT 0.25
+#define WW2_STOPPED_STAMINA_MULT 0.1875
 /// Armor never stops a bullet completely: this share of its damage always comes through as a bruise, never as a wound.
 #define WW2_BLUNT_TRAUMA_SHARE 0.05
 #define WW2_BLUNT_TRAUMA_MIN 1

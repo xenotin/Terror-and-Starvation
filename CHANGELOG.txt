@@ -11,6 +11,7 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  04:04  Bullets stopped by armor drain 25% less stamina.
   04:04  The PILLBOX no longer appears in ambushes. Only admins can spawn it.
   03:59  All armor lasts 3 times longer. Metal armor soaks up more of any damage
          that gets past it, other than bullets and mage spells: iron 25%, steel 40%,
