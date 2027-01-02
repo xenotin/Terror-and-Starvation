@@ -11,6 +11,10 @@ errors in the console.
 
 2027-01-02 (Saturday)
 
+  04:45  Wards mages cast on themselves now stop every bullet completely, .50
+         included, with no bruise. Every bullet still wears the ward down. They have
+         blacksteel integrity: the Arcyne Ward 1200, Dragonhide and Crystalhide
+         1800.
   04:40  Wards mages cast on themselves stop bullets like blacksteel, and last 4
          times longer: the Arcyne Ward has 900 integrity (was 225), Dragonhide and
          Crystalhide 1200 (were 300).

@@ -699,10 +699,12 @@
 	ballistic_rating = 20
 
 /obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward
-	ballistic_rating = 90
+	ballistic_rating = 90 // what attack spells meet
+	stops_all_bullets = TRUE
 
 /obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward/bestowed
 	ballistic_rating = 40
+	stops_all_bullets = FALSE
 
 /obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward/bestowed/paint
 	ballistic_rating = 90

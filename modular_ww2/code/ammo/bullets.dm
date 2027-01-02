@@ -28,10 +28,12 @@
 	var/struck_rating = 0
 	/// The bullet just rang off steel or better, so a stopped one makes no flesh sound.
 	var/struck_steel = FALSE
+	/// The bullet hit a ward that lets no bullet through, see stops_all_bullets.
+	var/struck_ward = FALSE
 	muzzle_type = null // the gun draws the flash, see code/guns/gun_effects.dm
 	tracer_type = /obj/effect/projectile/tracer/ww2_bullet
 
-/// Ignores armor, shields, parries, guards, wards and reflection. Solid walls still stop it.
+/// Ignores armor, shields, parries, guards and reflection. Solid walls and wards that mages cast on themselves still stop it.
 /obj/projectile
 	var/unstoppable = FALSE
 
@@ -40,6 +42,8 @@
 	struck_rating = rating
 	var/softening = struck_softening
 	struck_softening = 0
+	if(struck_ward) // the only thing that stops a .50
+		return damage * 10
 	if(unstoppable)
 		return 0
 	. = max(0, rating - piercing)
@@ -59,14 +63,16 @@
 	var/penetrating_damage = damage - blocked
 	var/armor_rating = struck_rating
 	var/rang_steel = struck_steel
+	var/warded = struck_ward
 	struck_rating = 0
 	struck_steel = FALSE
+	struck_ward = FALSE
 	if(isliving(target))
 		train_shooter(target)
 	. = ..()
-	if(!shielded_zone && isliving(target) && (penetrating_damage > 0 || !rang_steel))
+	if(!shielded_zone && isliving(target) && !warded && (penetrating_damage > 0 || !rang_steel))
 		play_hit_sound(target, WW2_SOUND_FLESH_HIT, 60, "ww2_flesh_hit")
-	if(!shielded_zone && isliving(target) && penetrating_damage <= 0)
+	if(!shielded_zone && isliving(target) && !warded && penetrating_damage <= 0)
 		inflict_blunt_trauma(target, base_damage)
 	if(shielded_zone || !ishuman(target)) // a zone is only passed when a shield caught the bullet
 		return
@@ -78,6 +84,10 @@
 	if(victim.stat == DEAD)
 		return
 	victim.suppress(WW2_SUPPRESSION_PER_HIT, TRUE)
+	if(warded)
+		if(!istype(src, /obj/projectile/bullet/modern/pellet)) // one line per shot, not per pellet
+			to_chat(victim, span_notice("My ward stops the [caliber_name] round."))
+		return
 	if(penetrating_damage <= 0)
 		stopped_by_armor(victim, base_damage, armor_rating)
 	else

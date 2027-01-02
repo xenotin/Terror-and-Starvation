@@ -7,6 +7,8 @@
 	var/ballistic_wear_mult = 1
 	/// Added to the rating against buckshot and fragments. Mail and leather helmets have it.
 	var/fragment_rating_bonus = 0
+	/// No bullet gets through or even bruises, not even a .50, but each one takes its full damage off the integrity. Attack spells still go by the rating.
+	var/stops_all_bullets = FALSE
 
 /// Broken armor has its ratings wiped, so it stops nothing.
 /obj/item/clothing/proc/get_ballistic_rating()
@@ -43,6 +45,10 @@
 		if(worn.max_integrity && (worn.obj_integrity <= 0 || worn.obj_broken))
 			continue
 		var/rating = worn.get_ballistic_rating()
+		if(rating && worn.stops_all_bullets && !istype(bullet, /obj/projectile/bullet/modern/spell))
+			bullet.struck_ward = TRUE
+			worn.take_damage(bullet.damage * bullet.armor_wear_mult, damage_flag = "piercing", sound_effect = FALSE, armor_penetration = 100)
+			return rating
 		if(rating && istype(bullet, /obj/projectile/bullet/modern/pellet))
 			rating += worn.fragment_rating_bonus
 		if(rating > best_rating)
@@ -130,6 +136,8 @@
 
 /// Which rounds this piece stops, weakens or does nothing against.
 /obj/item/clothing/proc/get_ballistic_details()
+	if(stops_all_bullets && get_ballistic_rating())
+		return "<b>STOPS:</b> every bullet, but each one wears it down"
 	. = ww2_rating_summary(get_ballistic_rating())
 	if(fragment_rating_bonus && get_ballistic_rating())
 		. += "<br><b>PELLETS:</b> rated [get_ballistic_rating() + fragment_rating_bonus] against buckshot and grenade fragments"
